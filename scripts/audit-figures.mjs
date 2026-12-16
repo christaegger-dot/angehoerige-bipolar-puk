@@ -12,6 +12,7 @@ const output = path.resolve(root, process.env.AUDIT_FIGURES_OUTPUT || 'qa/output
 const screenshots = path.dirname(output);
 const port = Number(process.env.AUDIT_FIGURES_PORT || 4535);
 const baseURL = `http://127.0.0.1:${port}`;
+const toolNames = { belastungsverlauf: 'Belastungsverlauf', ee: 'Wenn Belastung Gespräche verändert', saeulen: 'Säulen-Check' };
 const targets = [
   { id: 'm2-eisberg', route: '/module/2' },
   { id: 'm2-hypervigilanz', route: '/module/2' },
@@ -111,7 +112,8 @@ async function openTarget(page, target) {
   await settle(page);
   if (target.tool) {
     await page.locator(`.tool-card-lg#${target.tool}`).click();
-    const dialog = page.getByRole('dialog');
+    // Wait for the named loaded tool, not its temporary loading dialog.
+    const dialog = page.getByRole('dialog', { name: toolNames[target.tool], exact: true });
     await dialog.waitFor();
     if (target.tool === 'belastungsverlauf' && target.state === 'multiple') {
       await dialog.getByRole('button', { name: 'Weitere mögliche Verläufe', exact: true }).click();

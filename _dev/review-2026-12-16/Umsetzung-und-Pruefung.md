@@ -50,3 +50,18 @@ Die bestehende GitHub-CI prüft die gebaute Anwendung im Browser, alle Werkzeuge
 - Abschliessender Produktionsaudit und bewusste Veröffentlichung der freigegebenen Fassung. Die geschützte bisherige Netlify-Veröffentlichung wird mit diesem Arbeitsbranch nicht automatisch als aktualisiert ausgegeben.
 
 Die gezielte Quellenprüfung ist keine neu eingeführte externe juristische Freigabepflicht. Eine spätere Erprobung mit Angehörigen bleibt getrennt von der KI-gestützten sprachlichen und didaktischen Gegenprüfung.
+
+## Ergänzung: Abhängigkeiten und erster CI-Lauf
+
+Der erste [CI-Lauf 49730166693](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49730166693) bestand Lint, 349 Tests, Release-Validator und Build. Die bestehende Abhängigkeitsprüfung stoppte anschliessend wegen inzwischen veröffentlichter Advisories; Browser- und Druckprüfungen wurden in diesem Lauf deshalb nicht ausgeführt.
+
+`npm audit fix --ignore-scripts` aktualisierte ausschliesslich vier aufgelöste Einträge in `package-lock.json`, ohne Hauptversionswechsel und ohne Änderung von `package.json`:
+
+| Paket | Vorher | Nachher |
+| --- | --- | --- |
+| cross-spawn | 7.0.6 | 7.1.2 |
+| minimatch | 11.0.9 | 11.0.13 |
+| semver, über make-dir | 7.8.5 | 7.8.6 |
+| semver | 6.3.1 | 6.3.2 |
+
+Primärbelege: [cross-spawn](https://github.com/advisories/GHSA-w3gc-668g-rf8f), [minimatch](https://github.com/advisories/GHSA-3924-r96c-gp9w), [node-semver](https://github.com/advisories/GHSA-rfgr-cjwv-66j6). Die Warnungen betreffen Entwicklungsabhängigkeiten; es wurde kein Angriff auf die bereitgestellte Website beobachtet oder behauptet. Der anschliessende npm-Audit meldete null bekannte Schwachstellen. Der Browserlauf wird mit diesem korrigierten Lockfile wiederholt.
