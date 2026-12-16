@@ -6,3 +6,7 @@ _dev/DATENSCHUTZ-ENTSCHEID-2026-10-06.md;Abgleich16.12.2026;Begrenzter technisch
 scripts/audit-website.mjs und scripts/audit-tools.mjs;Unverändert gegen Basis;Tatsächlicher Browser-Prüfumfang und Grenzen
 scripts/verify-release-evidence.mjs;Unverändert gegen Basis;Versionsbindung und weiterhin erforderliche Release-Nachweise
 src-Diff gegen Basis;422de732895b8fa5e442c24cc14387ce1824dff5eed2dfbf0b5d224f1e7a181e;Unabhängig geprüfter Anwendungscode
+https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49731035419;16.12.2026;Erster CI-Lauf: Lint/Tests/Build bestanden, Abhängigkeitscheck fehlgeschlagen
+https://github.com/advisories/GHSA-w3gc-668g-rf8f;Abgerufen16.12.2026;cross-spawn: Fixgrenze7.1.1
+https://github.com/advisories/GHSA-3924-r96c-gp9w;Abgerufen16.12.2026;minimatch: Fixgrenze11.0.10
+https://github.com/advisories/GHSA-rfgr-cjwv-66j6;Abgerufen16.12.2026;semver: Fixversionen6.3.2 und7.8.6

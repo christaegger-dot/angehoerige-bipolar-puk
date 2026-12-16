@@ -16,3 +16,7 @@ editorial;Fachliche Freigabe;Datum durch Fachstelle;editorial.approvedOn bleibt 
 global-profile;Vollständige neun Prüfstufen nach Profilwechsel;Unabhängige Websiteprüfung;Delta ersetzt diese Prüfung nicht;offen
 live;Live-Deployment;Gesondert zu prüfen;Nicht veröffentlicht/geprüft durch diesen Lauf;nicht geprüft
 release-evidence;verifyReleaseEvidence am endgültigen Build;Datenschutzbindung gültig, offene echte Freigaben blockiert;Privacy bestanden, Editorial und Screenreader weiterhin nicht bestanden;erwartete Sperre bestätigt
+dependency-audit;npm audit --audit-level=high nach Update;Keine verbleibenden Schwachstellen;0 Schwachstellen aller Stufen;bestanden
+dependency-coverage;npm run test:coverage nach Update;Tests und Coverage-Grenzen erfüllt;36/36 Dateien, 340/340 Tests;bestanden
+dependency-build;Unabhängiger Vorher-/Nachher-Vergleich vor Nachweisneubindung;Keine Veränderung der ausgelieferten Anwendung;41/41 Builddateien bytegleich;bestanden
+dependency-review;Unabhängiger Lockfile-/Registryvergleich;Nur kompatible Fixes in Entwicklungspaketen;4 Einträge, je version/resolved/integrity, kein Paket hinzugefügt/entfernt;bestanden

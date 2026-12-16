@@ -39,6 +39,14 @@ Nach den Werkzeugprüfungen änderte sich im Anwendungscode nur die Reservoir-Te
 
 Die abschliessende Nachweisprüfung am neu erzeugten Build bestätigt die technische Datenschutzbindung ohne Fehler. Die Gesamtprüfung bleibt erwartungsgemäss nicht bestanden: fachliches Freigabedatum fehlt, reale Screenreader-Läufe fehlen. Es wird weder ein grüner Gesamt-Releasecheck noch eine Veröffentlichung behauptet.
 
+## Ergänzung nach dem ersten GitHub-Prüflauf: Abhängigkeiten
+
+Der erste GitHub-Lauf zu PR #77 bestand Lint, 340 Tests mit Coverage, 23 Tests des Release-Nachweisprüfers und den Build. Danach stoppte `npm audit` wegen bekannter Schwachstellen in Entwicklungswerkzeugen. Der lokale Abgleich bestätigte drei betroffene Paketnamen. Vier Lockfileeinträge wurden kompatibel aktualisiert: `cross-spawn` 7.0.6 → 7.1.2, `minimatch` 11.0.9 → 11.0.13 sowie `semver` 6.3.1 → 6.3.2 und 7.8.5 → 7.8.6.
+
+Der getrennte Review bestätigt ausschliesslich Änderungen von `version`, `resolved` und `integrity` in diesen vier Einträgen. Paketbestand, Elternbereiche, Manifest, Anwendungscode und Produktionsabhängigkeiten bleiben gleich. Alle vier Pakete gehören zu Entwicklungswerkzeugen; Downloadadressen und Integritätswerte wurden unabhängig gegen die Registry geprüft.
+
+Nach dem Update bestehen `npm audit` mit **0 Schwachstellen aller Stufen**, Lint, erneut 340 Tests mit Coverage und der Build. Der unabhängige Vergleich ergibt **41 von 41 Builddateien bytegleich** vor und nach der reinen Lockfileänderung. Daher gelten die bereits geprüfte Darstellung und der Datenfluss weiter. Anschliessend wird nur die technische Nachweisdatei neu gebunden: Der Build-Inhaltshash bleibt gleich, der Quellhash berücksichtigt das aktualisierte Lockfile. Details und offizielle Advisory-Quellen stehen in den Tabellen dieses Ordners. Branchschutz, Audit-Schwellen und Release-Prüfregeln bleiben unverändert.
+
 ## Was weiterhin offen bleibt
 
 Diese Delta-Prüfung ersetzt weder die vollständigen unabhängigen Prüfstufen nach dem Profilwechsel noch eine fachliche Freigabe. `editorial.approvedOn` bleibt leer; tatsächliche VoiceOver-/NVDA-Läufe und die menschliche Schlussprüfung sind weiterhin ausstehend. Die Release-Prüfung muss diese fehlenden Nachweise weiterhin zurückweisen. Keine Freigabe wird durch einen künstlichen Statuswechsel hergestellt.

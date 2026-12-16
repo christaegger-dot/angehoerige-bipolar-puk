@@ -170,6 +170,14 @@ Nach dem Werkzeugaudit wurde ausschliesslich die Reservoir-Textfarbe von `--acce
 
 Die bestehende technische Acceptance wird an den endgültigen Quellen-/Buildstand gebunden: `sourceSha256` `abf0d5569d3c635ac3bf3aefe24e9cb7bcec04f8085dcfe212abcf83c78ec197`, `buildSha256` `010a3bf5909b7e53ccde059a84906f6e385ca1ce5137d6492090cf910917c1f3`, `sha256` `dadee5bcdabbcce2e1cd4518b8e1fe10d7c7eb227a98b0cc7d959e03fdcb2133`. Nur technisches Prüfdatum und technische Bindung werden erneuert. Das Inventardatum vom 07.10.2026, der Entscheidumfang und sämtliche Ausschlüsse bleiben bestehen. `editorial.approvedOn` und echte Screenreader-Ergebnisse bleiben unverändert offen. Dokumentierter Nachweis: `audit-results/2026-12-16-lesbarkeit-und-ressourcen/`.
 
+### Ergänzender Abgleich nach Sicherheitsupdates der Entwicklungswerkzeuge (16. Dezember 2026)
+
+Der erste GitHub-Prüflauf des neuen Stands meldete bekannte Schwachstellen in drei transitiven Entwicklungspaketen. Vier Einträge in `package-lock.json` wurden innerhalb bestehender Versionsbereiche aktualisiert: `cross-spawn` 7.1.2, `minimatch` 11.0.13 sowie `semver` 6.3.2 und 7.8.6. Manifest, Anwendungscode, Paketbestand und Produktionsabhängigkeiten bleiben unverändert. Der unabhängige Review bestätigt je Eintrag ausschliesslich geänderte Version, Registry-Adresse und Integrität; alle vier Einträge bleiben Entwicklungsabhängigkeiten.
+
+Nachprüfungen: npm-Audit ohne Schwachstellen aller Stufen, Lint bestanden, 340 Tests mit Coverage bestanden und Build erfolgreich. Vor und nach der reinen Lockfileänderung sind alle 41 Builddateien bytegleich. Es entsteht kein neuer Speicher-, Lösch-, Export-, Übermittlungs- oder Laufzeitumfang. Die bisherige begrenzte technische Datenflussprüfung gilt für den unveränderten Anwendungsbuild weiter; kein erneuter Browser- oder Hilfsmittellauf wird durch die Versionsbindung behauptet.
+
+Das Lockfile gehört zu den kanonischen Build-Eingaben. Die technische Acceptance wird deshalb bei unverändertem Prüfdatum an den neuen Quellhash gebunden: `sourceSha256` `0307e5c3f508b01543dbedc40d5c25691dc5e45459631a3420afd6fe6b610d4f`, unveränderter `buildSha256` `010a3bf5909b7e53ccde059a84906f6e385ca1ce5137d6492090cf910917c1f3`, Gesamt-`sha256` `9c8e0f2c5aa9e1dea60e9dc51e66d395c7f84cf1fba4f0408934fae55e337c88`. Geprüfter Lockfile-SHA-256: `de587874785e9030a410f364ea5331457b69614e58faa60765364f17498e1630`. Umfang, Inventardatum und Ausschlüsse bleiben unverändert; fachliche und reale Screenreader-Freigaben bleiben offen.
+
 ## Grenzen und weiterhin erforderliche Zuständigkeiten
 
 Nicht Gegenstand dieser technischen Acceptance sind institutionelle PUK-Verträge oder Genehmigungen, Hosting-/Auftragsbearbeitungsverträge, die rechtliche Bewertung internationaler Verbindungsdatenbearbeitung, E-Mail-Aufbewahrung und extern erzeugte Kopien. Der bestehende Hinweis auf Netlify und die öffentliche Datenschutzerklärung bleiben erhalten.

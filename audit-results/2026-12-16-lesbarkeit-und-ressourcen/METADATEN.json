@@ -18,9 +18,9 @@
   "release_fingerprint": {
     "version": 1,
     "algorithm": "sha256",
-    "sourceSha256": "abf0d5569d3c635ac3bf3aefe24e9cb7bcec04f8085dcfe212abcf83c78ec197",
+    "sourceSha256": "0307e5c3f508b01543dbedc40d5c25691dc5e45459631a3420afd6fe6b610d4f",
     "buildSha256": "010a3bf5909b7e53ccde059a84906f6e385ca1ce5137d6492090cf910917c1f3",
-    "sha256": "dadee5bcdabbcce2e1cd4518b8e1fe10d7c7eb227a98b0cc7d959e03fdcb2133"
+    "sha256": "9c8e0f2c5aa9e1dea60e9dc51e66d395c7f84cf1fba4f0408934fae55e337c88"
   },
   "css_sha256": "70d05f9647de12f5da30e35130e20e18825789126efccfa59f195e5d0e330876",
   "testgrenze": "Kein echter Screenreader-/Gerätetest und keine vollständige neue fachliche oder Profilfreigabe. 782er-Vollbericht vor reiner Farbkorrektur; danach acht gezielte Ansichten und unabhängiger Endstandsvergleich.",
@@ -30,5 +30,21 @@
     "screenreader_passed": false,
     "completed_real_screenreader_runs": 0,
     "overall_passed": false
+  },
+  "release_fingerprint_before_dependency_update": {
+    "version": 1,
+    "algorithm": "sha256",
+    "sourceSha256": "abf0d5569d3c635ac3bf3aefe24e9cb7bcec04f8085dcfe212abcf83c78ec197",
+    "buildSha256": "010a3bf5909b7e53ccde059a84906f6e385ca1ce5137d6492090cf910917c1f3",
+    "sha256": "dadee5bcdabbcce2e1cd4518b8e1fe10d7c7eb227a98b0cc7d959e03fdcb2133"
+  },
+  "dependency_followup": {
+    "scope": "Vier transitive Entwicklungs-Paketeinträge im Lockfile, kein Manifest-/App-Update",
+    "lock_sha256": "de587874785e9030a410f364ea5331457b69614e58faa60765364f17498e1630",
+    "independent_review": "gate_fix",
+    "audit_vulnerabilities": 0,
+    "test_files": 36,
+    "tests_passed": 340,
+    "build_files_identical_before_policy_rebinding": 41
   }
 }

@@ -214,6 +214,8 @@ Der bestehende begrenzte technische Datenschutzentscheid wurde unabhängig anhan
 
 Die abschliessende Release-Nachweisprüfung bestätigt den begrenzten Datenschutzteil. Der Gesamtstatus bleibt nicht bestanden wegen fehlender fachlicher Freigabe und nicht ausgeführter realer Screenreader-Läufe; die Prüfregeln wurden nicht verändert.
 
+**Ergänzung nach dem ersten GitHub-Lauf von PR #77:** Der Abhängigkeitscheck fand drei betroffene transitive Entwicklungspakete. Ausschliesslich vier Lockfileeinträge wurden innerhalb der bisherigen Versionsbereiche aktualisiert. Nachprüfung: npm-Audit 0 Schwachstellen, Lint und 340 Tests mit Coverage bestanden, Build erfolgreich; unabhängig alle 41 Builddateien vor/nach der reinen Paketänderung bytegleich. Kein neuer App-/Datenflussumfang. Technische Versionsbindung nach dokumentiertem Abgleich erneuert; Details im Delta-Bericht.
+
 Prüfumfang, Quellen, Testmatrix, Kontrastbefund und Grenzen: `audit-results/2026-12-16-lesbarkeit-und-ressourcen/`. Die folgende Checkliste und die neun globalen Prüfstufen bleiben der Auftrag für die vollständige unabhängige Websiteprüfung; dieses begrenzte Delta schliesst sie nicht pauschal.
 
 In Etappe 1 wurde keine Figur gebaut oder geändert. Der Check der ganzen Website nach dem
