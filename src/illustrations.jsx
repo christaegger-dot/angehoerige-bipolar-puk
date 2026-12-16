@@ -97,6 +97,8 @@ Ill.M4 = ({ size = 120 }) => (
 
 // Module 5 — Loyalitätskonflikt: two arrows from same point
 Ill.M5 = ({ size = 120 }) => (
+  <span className="loyalty-illustration" aria-hidden="true">
+  <span className="loyalty-illustration-labels"><span>er/sie</span><span>ich</span></span>
   <svg viewBox="0 0 200 160" width={size} height={size * 160/200} fill="none" className="illustration" aria-hidden="true">
     <circle cx="100" cy="80" r="6" fill="var(--ill-fill)" stroke="var(--ill-ink)" strokeWidth="1.4"/>
     <path d="M100 80 L40 35" stroke="var(--ill-ink)" strokeWidth="1.6" strokeLinecap="round"/>
@@ -104,9 +106,8 @@ Ill.M5 = ({ size = 120 }) => (
     <path d="M100 80 L160 35" stroke="var(--ill-ink)" strokeWidth="1.6" strokeLinecap="round"/>
     <path d="M160 35 L152 38 M160 35 L157 28" stroke="var(--ill-ink)" strokeWidth="1.6" strokeLinecap="round"/>
     <path d="M100 80 L100 140" stroke="var(--ill-ink)" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="3 5"/>
-    <text x="36" y="55" fontFamily="var(--serif)" fontSize="11" fill="var(--ill-ink)" opacity="0.7">er/sie</text>
-    <text x="148" y="55" fontFamily="var(--serif)" fontSize="11" fill="var(--ill-ink)" opacity="0.7">ich</text>
   </svg>
+  </span>
 );
 
 // Module 6 — Konkret tun: hand with a small key

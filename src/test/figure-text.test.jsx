@@ -27,7 +27,18 @@ describe('verständliche Textfassungen der erklärenden Figuren', () => {
       expect(within(text).getByText('Textfassung')).toBeVisible();
       expect(within(text).getByText(/Eigene didaktische Darstellung/)).toHaveAttribute('data-approval-status', 'ausstehend');
       expect(text).toHaveTextContent('fachliche Freigabe nicht dokumentiert');
+      expect(figure.querySelector('svg text')).toBeNull();
     });
+  });
+
+  it('shows all signal and reservoir labels as HTML rather than scaled image text', () => {
+    const { container } = render(<><Modul2Page onNavigate={() => {}} /><Modul4Page onNavigate={() => {}} /></>);
+    const signals = within(container).getByRole('list', { name: 'Alltagssignale' });
+    for (const label of ['Tür', 'Anruf', 'Zeit', 'Medikation', 'Schlaf', 'Tonfall']) {
+      expect(within(signals).getByText(label)).toBeVisible();
+    }
+    const levels = within(container).getByRole('list', { name: 'Beschreibungen von oben nach unten' });
+    expect([...levels.querySelectorAll('li')].map(label => label.textContent)).toEqual(['Voll', 'Getragen', 'Schmal', 'Reserve', 'Kaum Kraft']);
   });
 
   it('erklärt alle vier Stützen ausserhalb des ausgeblendeten SVG', () => {

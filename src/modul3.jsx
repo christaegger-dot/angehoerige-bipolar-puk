@@ -10,9 +10,8 @@ function ZweiLinien() {
   // Konzept: Zwei Linien beginnen ruhig parallel, geraten unter Druck,
   // kreuzen sich, finden teilweise wieder zusammen.
   // Editorial, monoline — gleiche Sprache wie Eisberg & Hypervigilanz.
-  const w = 560, h = 320;
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="zwei-linien-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="100%" viewBox="0 40 560 220" className="zwei-linien-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="line-a" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="var(--accent)" stopOpacity="0.9" />
@@ -23,13 +22,6 @@ function ZweiLinien() {
           <stop offset="1" stopColor="var(--ink)" stopOpacity="0.7" />
         </linearGradient>
       </defs>
-
-      <g fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">
-        <text x="80" y="28" textAnchor="middle">RUHE</text>
-        <text x="220" y="28" textAnchor="middle">EPISODE</text>
-        <text x="340" y="28" textAnchor="middle">DRUCK</text>
-        <text x="460" y="28" textAnchor="middle">ANNÄHERUNG</text>
-      </g>
 
       <g stroke="var(--paper-edge)" strokeWidth="1" strokeDasharray="2 4">
         <line x1="140" y1="44" x2="140" y2="248" />
@@ -57,8 +49,6 @@ function ZweiLinien() {
 
       <circle cx="40" cy="140" r="4" fill="var(--accent)" />
       <circle cx="40" cy="160" r="4" fill="var(--ink)" />
-      <text x="32" y="128" fontFamily="var(--serif-display)" fontSize="11" fill="var(--accent)" fontStyle="normal" textAnchor="start">erkrankte Person</text>
-      <text x="32" y="172" fontFamily="var(--serif-display)" fontSize="11" fill="var(--ink-soft)" fontStyle="normal" textAnchor="start">Sie</text>
 
       <circle cx="480" cy="140" r="4" fill="var(--accent)" />
       <circle cx="480" cy="168" r="4" fill="var(--ink)" />
@@ -67,15 +57,6 @@ function ZweiLinien() {
         <line x1="0" y1="-12" x2="0" y2="12" stroke="var(--ink-mute)" strokeWidth="0.6" />
         <line x1="-3" y1="-12" x2="3" y2="-12" stroke="var(--ink-mute)" strokeWidth="0.6" />
         <line x1="-3" y1="12" x2="3" y2="12" stroke="var(--ink-mute)" strokeWidth="0.6" />
-        <text x="6" y="3" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" fontStyle="normal">leichter</text>
-        <text x="6" y="14" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" fontStyle="normal">Versatz</text>
-      </g>
-
-      <g transform="translate(40 282)">
-        <text fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">LESEN</text>
-        <text x="62" y="0" fontFamily="var(--serif-display)" fontSize="11" fill="var(--ink-soft)" fontStyle="normal">
-          Das Beispiel zeigt Veränderungen bei beiden Personen.
-        </text>
       </g>
     </svg>
   );
@@ -85,7 +66,16 @@ function ZweiLinienFigur() {
   return (
     <figure className="zwei-linien-figure" data-visual-id="m3-zwei-linien" data-visual-type="figure" aria-labelledby="m3-zwei-linien-title" aria-describedby="m3-zwei-linien-text">
       <div className="zwei-linien-stage">
+        <p className="diagram-label-heading">Bildabschnitte von links nach rechts</p>
+        <ol className="diagram-phases">
+          <li>Ruhe</li><li>Episode</li><li>Druck</li><li>Annäherung</li>
+        </ol>
+        <ul className="diagram-legend">
+          <li><span className="diagram-line-sample diagram-line-person" aria-hidden="true" />erkrankte Person</li>
+          <li><span className="diagram-line-sample diagram-line-relative" aria-hidden="true" />Sie</li>
+        </ul>
         <ZweiLinien />
+        <p className="diagram-note">Leichter Versatz am Ende. Das Beispiel zeigt Veränderungen bei beiden Personen.</p>
       </div>
       <figcaption><strong id="m3-zwei-linien-title">Zwei Personen, unterschiedliche Erfahrungen.</strong> Fiktives Beispiel während und nach einer Episode. Die Linien bilden weder einen typischen Verlauf noch eine Prognose ab.</figcaption>
       <FigureText visualId="m3-zwei-linien">
