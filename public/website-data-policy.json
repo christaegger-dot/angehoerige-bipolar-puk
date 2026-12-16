@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "reviewedAt": "2026-10-07",
+  "reviewedAt": "2026-12-16",
   "reviewerRole": "KI-gestützte technische Datenschutzprüfung im ausdrücklichen Auftrag der Projektverantwortlichen; keine institutionelle Rechtsfreigabe",
   "inventoryVersion": 5,
   "profileCompatibility": {
@@ -258,16 +258,16 @@
   "technicalAcceptance": {
     "schemaVersion": 1,
     "status": "accepted",
-    "reviewedAt": "2026-11-26",
+    "reviewedAt": "2026-12-16",
     "reviewerRole": "KI-gestützte technische Datenschutzprüfung im ausdrücklichen Auftrag der Projektverantwortlichen; keine institutionelle Rechtsfreigabe",
     "authority": "delegated-project-decision",
     "scope": "memory-only-application-and-legacy-deletion",
     "releaseFingerprint": {
       "version": 1,
       "algorithm": "sha256",
-      "sourceSha256": "88e64cfc7f0c9fb119e3cb03d209e0c8d704ab3f274aa101ea432655aa9c3ab2",
-      "buildSha256": "5adc470f6ad7f8b8e053a70b05bb0cb627f1cb52342f9051b6946edebe7d7ecd",
-      "sha256": "5a4dde959550d92127791b1bc1486cb34b13e8c2937f2358218907419b70c27e"
+      "sourceSha256": "9fc18866885921e1ab4d46f6d87927099e1d8c4e771dfcb3a5561093d9b18a8c",
+      "buildSha256": "78e52b51b17f2257954a7d62481616adfa32ab5c050b37a512b346dcd12a2b2f",
+      "sha256": "917efabe095efdbbf3c30814d0bb95619aaceb4bf0a195024bab28598cd94f8e"
     },
     "evidence": [
       "_dev/DATENSCHUTZ-ENTSCHEID-2026-10-06.md",
@@ -277,7 +277,8 @@
       "_dev/W2-NACHREVIEW-UMSETZUNG-2026-10-06.md",
       "_dev/EVIDENZAUDIT-UMSETZUNG-2026-10-07.md",
       "_dev/CODE-AUDIT-2026-10-07.md",
-      "_dev/NAVIGATION-UND-DARSTELLUNG-2026-10-06.md"
+      "_dev/NAVIGATION-UND-DARSTELLUNG-2026-10-06.md",
+      "_dev/review-2026-12-16/Umsetzung-und-Pruefung.md"
     ],
     "excluded": [
       "institutionelle PUK-Freigabe",

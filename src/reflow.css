@@ -112,3 +112,109 @@
 .about-hero-function::before {
   flex: 0 0 5px;
 }
+
+/* Figure labels are HTML text: they grow and wrap independently of the SVG. */
+.zwei-linien-stage,
+.knoten-stage { aspect-ratio: auto; }
+.zwei-linien-svg,
+.knoten-svg { height: auto; }
+.zwei-linien-svg path,
+.knoten-svg path,
+.knoten-svg ellipse { vector-effect: non-scaling-stroke; }
+ol.figure-phase-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style-position: inside;
+  text-align: left;
+  font-size: var(--size-body-sm);
+  line-height: 1.4;
+}
+ol.figure-phase-labels li {
+  flex: 1 0 max-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+.knoten-stage { container: static-knoten / inline-size; }
+.figure-pair-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  text-align: center;
+}
+.figure-pair-labels p {
+  margin: var(--space-3) 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+}
+.figure-pair-labels span:not(.figure-line) { display: block; }
+.figure-pair-labels strong { font-size: var(--size-body); }
+@container static-knoten (width < 24rem) {
+  .figure-pair-labels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    text-align: left;
+  }
+}
+ul.figure-legend {
+  container: figure-key / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+ul.figure-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+  color: var(--text-default);
+}
+.figure-line {
+  display: inline-block;
+  width: 2rem;
+  flex: 0 0 2rem;
+  border-top: 3px solid var(--text-default);
+  vertical-align: middle;
+}
+.figure-line-accent { border-color: var(--text-accent); }
+.figure-line-burden { border-color: var(--status-danger-text); }
+.figure-line-dashed { border-top-style: dashed; }
+.figure-line-dotted { border-top-style: dotted; }
+@container figure-key (width < 20rem) {
+  ul.figure-legend li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    width: 100%;
+    text-align: left;
+  }
+}
+p.figure-label-note {
+  margin: var(--space-3) 0;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+  color: var(--text-default);
+}
+@media (forced-colors: active) {
+  .figure-line { border-color: CanvasText; }
+  .zwei-linien-svg path,
+  .knoten-svg path,
+  .knoten-svg ellipse,
+  .belastung-chart path { stroke: CanvasText; }
+  .zwei-linien-svg circle,
+  .knoten-svg circle { fill: CanvasText; }
+}

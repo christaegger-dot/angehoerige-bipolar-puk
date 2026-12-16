@@ -29,7 +29,7 @@ function HandlungsfelderGrid() {
 
 function GespraechsSkript() {
   const zeilen = [
-    { rolle: 'Eröffnung', text: 'Hast du heute Abend zehn Minuten? Ich möchte etwas Wichtiges mit dir besprechen. Es ist nicht dringend.', warum: 'Sie sagen, worum es geht, statt das Gespräch mit «Wir müssen reden» anzukündigen.' },
+    { rolle: 'Eröffnung', text: 'Hast du heute Abend zehn Minuten? Ich möchte mit dir über etwas sprechen, das mir Sorgen macht.', warum: 'Sie sagen, worum es geht, statt das Gespräch mit «Wir müssen reden» anzukündigen.' },
     { rolle: 'Beobachtung', text: 'Mir ist in den letzten drei Wochen aufgefallen, dass du nachts oft wach bist und tagsüber wenig isst.', warum: 'Sie beschreiben konkrete Beobachtungen und den Zeitraum, ohne sie zu deuten.' },
     { rolle: 'Wirkung auf mich', text: 'Ich mache mir Sorgen. Nachts liege ich oft wach und höre, ob du aufstehst.', warum: 'Sie schildern, wie es Ihnen geht, ohne der anderen Person einen Vorwurf zu machen.' },
     { rolle: 'Bitte', text: 'Wollen wir zusammen schauen, ob wir einen Termin bei der Ärztin vereinbaren?', warum: 'Sie fragen nach einem konkreten nächsten Schritt und lassen eine Antwort zu.' },
@@ -299,7 +299,7 @@ function Modul6Page({ onNavigate }) {
               </ul>
 
               <h3>Was Sie ansprechen und klären können</h3>
-              <p><strong>1. Benennen, was Sie sehen — nicht deuten.</strong> «Ich sehe, dass du seit drei Tagen jeden Abend trinkst» ist hilfreicher als «Du bist wieder süchtig». Beobachtungen lassen sich schwerer abstreiten als Bewertungen.</p>
+              <p><strong>1. Benennen, was Sie sehen — nicht deuten.</strong> «Ich sehe, dass du seit drei Tagen jeden Abend trinkst» ist hilfreicher als «Du bist wieder süchtig». Konkrete Beobachtungen machen verständlicher, was Ihnen aufgefallen ist, ohne den Grund schon festzulegen.</p>
               <p><strong>2. Nach einem abgestimmten Vorgehen fragen.</strong> Sprechen Sie bipolare Symptome und Substanzprobleme beim Behandlungsteam an. Welche Schritte wann nötig sind, wird fachlich und gemeinsam mit der betroffenen Person geklärt. Fragen Sie bei Bedarf nach einer passenden Suchtfachstelle oder einem Angebot, das beide Themen berücksichtigt.</p>
               <p><strong>3. Aufgaben und Grenzen klären.</strong> Hilfe anzubieten verpflichtet Sie nicht, Ausreden zu liefern oder Schulden zu übernehmen. Nicht jede Unterstützung erhält den Konsum aufrecht. Besprechen Sie mit einer Beratungsstelle, was in Ihrer Situation sinnvoll und für Sie tragbar ist.</p>
               <p><strong>4. Beobachtungen zum Konsum mitteilen.</strong> Sie können konkrete Beobachtungen und Sorgen beim Behandlungsteam ansprechen. Informationen mitzuteilen ist von einem Anspruch auf Auskunft über die Behandlung zu unterscheiden. Klären Sie, wie Ihre Angaben dokumentiert werden und welche Grenzen der Vertraulichkeit gelten.</p>
@@ -322,7 +322,7 @@ function Modul6Page({ onNavigate }) {
                 <div className="do-col">
                   <h3>Was hilft</h3>
                   <ul>
-                    <li>Einen ruhigen, bewusst gewählten Moment — nicht direkt nach einer Episode</li>
+                    <li>Einen Zeitpunkt, an dem beide ausreichend Ruhe, Zeit und Kraft haben</li>
                     <li>Konkrete, offene Fragen: «Was hat dir beim letzten Mal geholfen?»</li>
                     <li>Abmachungen schriftlich festhalten — das erhöht die Verbindlichkeit für beide Seiten</li>
                     <li>Ein Thema pro Gespräch — nicht alles auf einmal</li>
@@ -524,7 +524,7 @@ function Modul6Page({ onNavigate }) {
               <h2>Worauf es ankommt</h2>
               <ul className="key-points">
                 <li><strong>Die eigenen Aufgaben klären</strong> — Vorbereitung, Gespräche, Grenzen und vereinbarte Unterstützung können Sie gemeinsam besprechen.</li>
-                <li><strong>Vorbereitung entlastet später konkret</strong> — Krisenplan, geklärte Schweigepflicht und finanzielle Vorkehrungen helfen bei den nächsten Schritten, wenn sich die Situation verschlechtert.</li>
+                <li><strong>Vorbereitung kann Orientierung geben</strong> — Krisenplan, geklärte Schweigepflicht und finanzielle Vorkehrungen können bei den nächsten Schritten helfen, wenn sich die Situation verschlechtert.</li>
                 <li><strong>Manie und Depression brauchen unterschiedliche Sprache</strong> — kurz und mit wenig Reizen in der Manie, mit weniger Druck und mehr ruhiger Anwesenheit in der Depression.</li>
                 <li><strong>Fehlende Einsicht verändert Gespräche</strong> — Schwierigkeiten lassen sich nicht immer auf fehlenden guten Willen zurückführen.</li>
                 <li><strong>Grenzen dienen dem eigenen Schutz</strong> — sie benennen ein Verhalten und machen klar, was Sie selbst tun, ohne zu drohen.</li>

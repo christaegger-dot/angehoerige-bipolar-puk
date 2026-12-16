@@ -41,17 +41,13 @@
     min-height: var(--web-touch-target);
     padding: var(--space-3) var(--space-4);
   }
-}
-
-.saeulen-result {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-}
-
-.saeulen-result-col,
-.saeulen-result-label {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  .ee-detail { padding-inline: var(--space-2); }
+  .ee-detail-tabs { flex-wrap: wrap; }
+  .ee-detail-tab { flex: 1 0 100%; }
+  .ee-detail-tab.is-active {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
 }
 
 /* Complete phone numbers wrap at their existing spaces within the handout.
@@ -133,5 +129,67 @@
   .eisberg-tool-terms .eisberg-tool-btn.is-marked {
     color: var(--puk-blue-125) !important;
     background: var(--surface-accent);
+  }
+}
+
+/* The central explanation uses normal text instead of tiny SVG lettering. */
+.ee-center-label {
+  position: absolute;
+  inset: 40% 25% auto;
+  margin: 0;
+  text-align: center;
+  font-size: var(--size-body-sm);
+  line-height: 1.5;
+}
+.ee-center-label span { display: block; font-size: var(--size-caption); }
+@container tool-aspects (width < 24rem) {
+  .ee-center-label { display: none; }
+}
+
+/* Numbered markers retain their text size while the fictional curves scale. */
+.belastung-chart { position: relative; }
+.belastung-chart .phasen-svg { padding: 0; }
+.belastung-chart path { vector-effect: non-scaling-stroke; }
+.belastung-chart-marker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  min-width: 1.75em;
+  min-height: 1.75em;
+  border: 1px solid var(--text-default);
+  border-radius: 50%;
+  background: var(--surface-page);
+  color: var(--text-default);
+  font-size: var(--size-body-sm);
+  line-height: 1;
+  pointer-events: none;
+}
+.belastung-chart-marker[data-marker="0"] { left: 26.1905%; top: 30%; }
+.belastung-chart-marker[data-marker="1"] { left: 52.381%; top: 47.5%; }
+.belastung-chart-marker[data-marker="2"] { left: 78.5714%; top: 65%; }
+.belastung-chart-marker[data-selected="true"] { border-width: 2px; font-weight: var(--fw-medium); }
+
+/* The numbered buttons below remain available when large overlay markers
+   would obscure the fictional curves. No interaction or explanation is lost. */
+.phasen-figure[data-visual-id="tool-belastungsverlauf"] {
+  container: tool-burden / inline-size;
+}
+@container tool-burden (width < 20rem) {
+  .belastung-chart-marker { display: none; }
+}
+
+/* Let a long answer label use the next line instead of breaking its word. */
+.saeulen-focus { container: pillar-choice / inline-size; }
+@container pillar-choice (width < 20rem) {
+  .saeulen-choices label {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1);
+  }
+  .saeulen-choices label span {
+    flex: 1 0 auto;
+    max-width: 100%;
   }
 }

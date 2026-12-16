@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WerkzeugePage } from '../werkzeuge.jsx';
 import { KrisenplanTool, TOOL_COMPONENTS } from '../werkzeuge-tools.jsx';
@@ -386,7 +386,7 @@ it('completes the resource reflection with finite values and without health reas
   expect(dialog).toHaveTextContent('Die Darstellung kann nicht zeigen, ob gesundheitlich alles in Ordnung ist.');
 });
 
-describe('resource reflection comparisons', () => {
+describe('resource reflection without scoring', () => {
   function completeReflection(optionIndices) {
     render(<TOOL_COMPONENTS.saeulen onClose={() => {}} onNavigate={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /beginnen/i }));
@@ -396,26 +396,60 @@ describe('resource reflection comparisons', () => {
     return screen.getByRole('region', { name: 'Einordnung Ihrer Antworten' });
   }
 
-  it('does not single out a strongest or weakest area when all four are equal', () => {
-    const reflection = completeReflection([0, 0, 0, 0, 0, 0, 0, 0]);
-    expect(reflection).toHaveTextContent('in allen vier Bereichen gleich hoch');
-    expect(within(reflection).queryByText('Fachlicher Halt', { exact: true })).not.toBeInTheDocument();
-    expect(within(reflection).queryByText('Körper', { exact: true })).not.toBeInTheDocument();
+  it('keeps conflicting answers visible instead of averaging them into a pillar score', () => {
+    completeReflection([0, 3, 1, 2, 2, 1, 3, 0]);
+    const body = screen.getByRole('region', { name: 'Körper' });
+    expect(body).toHaveTextContent('Erholsam — meist gut durchgeschlafen');
+    expect(body).toHaveTextContent('Gar nicht');
+    expect(screen.getByRole('region', { name: 'Beziehungen' })).toHaveTextContent('Wöchentlich');
+    expect(screen.getByRole('region', { name: 'Beziehungen' })).toHaveTextContent('Eher nicht — ich behalte vieles für mich');
+    expect(screen.getByRole('region', { name: 'Fachlicher Halt' })).toHaveTextContent('Keine passende Hilfe erreichbar');
+    expect(screen.getByRole('region', { name: 'Fachlicher Halt' })).toHaveTextContent('Ja, ich weiss wohin');
+    const dialog = screen.getByRole('dialog', { name: 'Säulen-Check' });
+    expect(dialog).not.toHaveTextContent(/\d\/6|stärkste|schwächste|weniger Raum/);
+    expect(dialog.querySelector('svg.saeulen-result-bar')).not.toBeInTheDocument();
+    expect(dialog.querySelectorAll('dd')).toHaveLength(8);
   });
 
-  it('keeps every equally rated area visible in a partial tie', () => {
-    const reflection = completeReflection([0, 0, 0, 0, 3, 3, 3, 3]);
-    expect(within(reflection).getByText('Eigene Welt, Fachlicher Halt', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).getByText('Körper, Beziehungen', { exact: true })).toBeInTheDocument();
-    expect(reflection).toHaveTextContent('ihre Reihenfolge ist keine Rangfolge');
+  it('lets the person choose any focus without selecting one from their answers', () => {
+    completeReflection([0, 0, 1, 1, 3, 3, 2, 2]);
+    expect(screen.getAllByRole('radio').every(radio => !radio.checked)).toBe(true);
+    fireEvent.click(screen.getByRole('radio', { name: 'Körper' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Sie möchten Körper näher anschauen.');
+    fireEvent.click(screen.getByRole('radio', { name: 'Eigene Welt' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Sie möchten Eigene Welt näher anschauen.');
+    expect(screen.getByRole('radio', { name: 'Körper' })).not.toBeChecked();
   });
 
-  it('identifies unique lower and higher areas from the chosen answers', () => {
-    const reflection = completeReflection([0, 0, 1, 1, 3, 3, 2, 2]);
-    expect(within(reflection).getByText('Eigene Welt', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).getByText('Körper', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).queryByText('Fachlicher Halt', { exact: true })).not.toBeInTheDocument();
-    expect(within(reflection).queryByText('Beziehungen', { exact: true })).not.toBeInTheDocument();
-    expect(reflection).not.toHaveTextContent('gleich hoch');
+  it('clears the chosen focus on restart and keeps the responses out of browser storage', () => {
+    completeReflection([0, 0, 0, 0, 0, 0, 0, 0]);
+    fireEvent.click(screen.getByRole('radio', { name: 'Fachlicher Halt' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fragen erneut ansehen' }));
+    for (let i = 0; i < 8; i++) fireEvent.click(document.querySelectorAll('.selbsttest-opt')[3]);
+    expect(screen.getAllByRole('radio').every(radio => !radio.checked)).toBe(true);
+    expect(window.localStorage.length).toBe(0);
+    expect(window.sessionStorage.length).toBe(0);
   });
+});
+
+it('lets every reflection question have no matching answer without assigning distress', async () => {
+  const user = userEvent.setup();
+  render(<TOOL_COMPONENTS.selbsttest onClose={() => {}} onNavigate={() => {}} />);
+  await user.click(screen.getByRole('button', { name: /beginnen/i }));
+  for (let i = 0; i < 5; i++) await user.click(screen.getByRole('button', { name: 'Keine der Antworten passt für mich' }));
+  expect(screen.getAllByText('Keine der Antworten passt für mich')).toHaveLength(5);
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  expect(screen.queryByText(/Gesamtpunktzahl:/)).not.toBeInTheDocument();
+});
+
+it('includes a neutral wellbeing answer and preserves it in the reflection', async () => {
+  const user = userEvent.setup();
+  render(<TOOL_COMPONENTS.selbsttest onClose={() => {}} onNavigate={() => {}} />);
+  await user.click(screen.getByRole('button', { name: /beginnen/i }));
+  for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Keine der Antworten passt für mich' }));
+  await user.click(screen.getByRole('button', { name: 'Mir geht es überwiegend gut' }));
+  expect(screen.getByText('Mir geht es überwiegend gut')).toBeInTheDocument();
+  expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  expect(window.localStorage.length).toBe(0);
+  expect(window.sessionStorage.length).toBe(0);
 });

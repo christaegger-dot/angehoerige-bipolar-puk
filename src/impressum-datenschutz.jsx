@@ -27,7 +27,8 @@ function ImpressumDatenschutzPage() {
               Diese Website ist ein Angebot der <strong>Fachstelle Angehörigenarbeit</strong> der
               Psychiatrischen Universitätsklinik Zürich (PUK). Die Fachstelle stellt sie Angehörigen im
               Beratungskontext zur Verfügung. Die private Weitergabe an andere Angehörige ist ausdrücklich
-              erwünscht. Die Website ist über direkte Links ohne Anmeldung erreichbar; sie wird nicht
+              erwünscht. Derzeit ist die Website als Entwurf mit beschränktem Zugang bereitgestellt. Ein
+              persönliches Profil innerhalb der Anwendung wird nicht angelegt. Die Website wird nicht
               öffentlich beworben und soll nicht in Suchmaschinen erscheinen.
             </p>
 
@@ -70,7 +71,7 @@ function ImpressumDatenschutzPage() {
             </p>
 
             <p className="page-stand">
-              Redaktioneller Stand: Oktober 2026
+              Redaktioneller Stand: 16. Dezember 2026
             </p>
           </article>
         </div>
@@ -216,7 +217,7 @@ function ImpressumDatenschutzPage() {
             </p>
 
             <p className="page-stand">
-              Stand: Oktober 2026
+              Stand: 16. Dezember 2026
             </p>
           </article>
         </div>

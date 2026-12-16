@@ -135,3 +135,27 @@ describe('TriageFlow answer correction', () => {
     expect(screen.queryByRole('link', { name: 'Beratung und Entlastung' })).not.toBeInTheDocument();
   });
 });
+
+describe('self-directed entry points', () => {
+  const topics = ['Beziehung, Vertrauen, Nähe', 'Konkret handeln, Grenzen, Gespräche', 'Verstehen, was mit mir passiert'];
+  const paths = [
+    ['new diagnosis', ['Ja, die Diagnose ist neu'], 2],
+    ['own support', ['Nein, schon länger', 'Ja'], 2],
+    ['knowledge', ['Nein, schon länger', 'Nein', 'Ja'], 1],
+    ...['Sowohl als auch', 'Nein, eher Werkzeuge'].flatMap(format => topics.map(topic => [
+      `${format}: ${topic}`, ['Nein, schon länger', 'Nein', format, topic], format === 'Sowohl als auch' ? 3 : 2,
+    ])),
+  ];
+
+  it.each(paths)('offers one primary next step while retaining alternatives: %s', async (_name, answers, count) => {
+    const user = userEvent.setup();
+    render(<TriageFlow onNavigate={vi.fn()} />);
+    for (const answer of answers) await user.click(screen.getByRole('button', { name: answer, exact: true }));
+    const result = screen.getByRole('status');
+    expect(result).toHaveFocus();
+    expect(result.querySelectorAll('a.btn-primary')).toHaveLength(1);
+    expect(result.querySelectorAll('a')).toHaveLength(count);
+    expect(screen.getByRole('button', { name: 'Antwort ändern' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Nochmal beantworten' })).toBeVisible();
+  });
+});

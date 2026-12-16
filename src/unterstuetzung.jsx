@@ -103,7 +103,7 @@ const HANDOUTS = {
         doTitle: 'Was hilft',
         dontTitle: 'Was selten hilft',
         do: [
-          'Nur bleiben, solange Ihre eigene Sicherheit gewährleistet ist; Hilfeübergabe organisieren.',
+          'Bleiben Sie nur, solange Sie selbst sicher sind. Holen Sie professionelle Hilfe und schildern Sie, was Sie beobachten und wo Sie Unterstützung brauchen.',
           'Ehrlich Sorge zeigen: «Ich mache mir Sorgen um dich.»',
           'Gefährliche Gegenstände nicht gegen Widerstand wegnehmen und sich nicht selbst gefährden.',
           'Bei unmittelbarer Gefahr die Sanität rufen; zur Notfallaufnahme nur fahren, wenn dies sicher möglich ist.',
@@ -495,7 +495,7 @@ function HandoutOverlay({ id, onClose, onNavigate }) {
 
         <footer className="handout-foot">
           <p className="handout-credits">
-            Fachstelle Angehörigenarbeit der Psychiatrischen Universitätsklinik Zürich (PUK) · Inhaltliche Verantwortung: Ch. Egger · Redaktioneller Abgleich: Oktober 2026 · Diese Inhalte ersetzen keine fachliche Beratung.
+            Fachstelle Angehörigenarbeit der Psychiatrischen Universitätsklinik Zürich (PUK) · Inhaltliche Verantwortung: Ch. Egger · Redaktioneller Abgleich: 16. Dezember 2026 · Diese Inhalte ersetzen keine fachliche Beratung.
           </p>
         </footer>
       </div>
@@ -638,10 +638,10 @@ function UnterstuetzungPage({ onNavigate, anchor }) {
 
           <div className="resource-list">
             {[
-              { num: '01', title: 'Fachstelle Angehörigenarbeit PUK Zürich', desc: 'Beratung speziell für Angehörige psychisch erkrankter Menschen. Telefonisch, per Mail oder im persönlichen Gespräch.', tag: SITE.sender.email, href: SENDER_MAILTO, kind: 'mail' },
-              { num: '02', title: 'Pro Mente Sana — Beratungstelefon', desc: 'Rechtsberatung zu Fürsorgerischer Unterbringung (FU), Vorsorgeauftrag, Beistandschaften und Patientenrechten. Werktags.', tag: 'promentesana.ch', href: 'https://promentesana.ch/', kind: 'web' },
-              { num: '03', title: 'EQUILIBRIUM', desc: 'Verein der Schweizer Selbsthilfegruppen für Menschen mit Erkrankungen der Stimmung (affektiven Störungen) und ihre Angehörigen.', tag: 'depressionen.ch', href: 'https://www.depressionen.ch/', kind: 'web' },
-              { num: '04', title: 'VASK Schweiz', desc: 'Vereinigung der Angehörigen von schizophrenie- und psychisch Kranken — Selbsthilfegruppen in vielen Kantonen.', tag: 'vask.ch', href: 'https://www.vask.ch/', kind: 'web' },
+              { num: '01', title: 'Fachstelle Angehörigenarbeit PUK Zürich', desc: 'Beratung speziell für Angehörige psychisch erkrankter Menschen. Schreiben Sie uns per E-Mail, um Ihr Anliegen zu schildern.', tag: SITE.sender.email, href: SENDER_MAILTO, kind: 'mail' },
+              { num: '02', title: 'Pro Mente Sana — psychosoziale und rechtliche Beratung', desc: 'Kostenlose Beratung für Betroffene und Nahestehende zu psychischer Gesundheit, Alltagsfragen und rechtlichen Anliegen. Die Website erklärt die Kontaktmöglichkeiten.', tag: 'promentesana.ch', href: 'https://promentesana.ch/angebote/beratung/beratung-fuer-betroffene-nahestehende', kind: 'web' },
+              { num: '03', title: 'EQUILIBRIUM', desc: 'Verein zur Bewältigung von Depressionen mit Selbsthilfegruppen und Austausch für Betroffene und Angehörige.', tag: 'depressionen.ch', href: 'https://www.depressionen.ch/selbsthilfe', kind: 'web' },
+              { num: '04', title: 'Stand by You Schweiz', desc: 'Schweizer Dachverband der Angehörigen und Vertrauten von Menschen mit psychischen Erkrankungen, früher VASK Schweiz. Informationen und Zugang zu regionalen Angehörigenorganisationen.', tag: 'stand-by-you.ch', href: 'https://stand-by-you.ch/organisation/', kind: 'web' },
               { num: '05', title: 'Selbsthilfe Zürich', desc: 'Vermittelt regionale Selbsthilfegruppen — auch für Angehörige von Menschen mit bipolarer Störung.', tag: 'selbsthilfezuerich.ch', href: 'https://www.selbsthilfezuerich.ch/', kind: 'web' },
               { num: '06', title: 'Opferhilfe Zürich', desc: 'Unterstützung, wenn Sie Gewalt durch Angehörige erleben — kostenlos, vertraulich, auf Wunsch auch ohne Anzeige.', tag: 'zh.ch', href: 'https://www.zh.ch/de/sicherheit-justiz/opferhilfe.html', kind: 'web' },
             ].map(r => {
@@ -695,7 +695,7 @@ function UnterstuetzungPage({ onNavigate, anchor }) {
                   aria-haspopup="dialog"
                 >
                   <div className="download-meta">
-                    <span className="mono">{d.id} · Materialstand: Oktober 2026</span>
+                    <span className="mono">{d.id} · Materialstand: 16. Dezember 2026</span>
                     <span className="download-pdf-label">{d.metaLabel || meta.label}</span>
                   </div>
                   <h3>{d.title}</h3>
@@ -718,7 +718,7 @@ function UnterstuetzungPage({ onNavigate, anchor }) {
               <span className="eyebrow">Direkt zur Fachstelle</span>
             </div>
             <div>
-              <h2>Wenn Sie direkt mit der Fachstelle sprechen möchten.</h2>
+              <h2>Wenn Sie Kontakt zur Fachstelle aufnehmen möchten.</h2>
               <p className="lede">Die Fachstelle Angehörigenarbeit berät Sie zu Ihren eigenen Fragen als angehörige oder nahestehende Person. Sie können Kontakt aufnehmen, auch wenn Sie noch nicht sicher sind, ob Sie Unterstützung brauchen.</p>
             </div>
           </div>

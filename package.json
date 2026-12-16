@@ -22,7 +22,8 @@
     "audit:puk": "node scripts/puk-audit/run.mjs",
     "preaudit:puk:production": "npm run build",
     "audit:puk:production": "node scripts/puk-audit/run.mjs --production",
-    "audit:puk:logic": "node scripts/puk-audit/vendor/_tooling/audit/tools/verify-website-project-logic.mjs"
+    "audit:puk:logic": "node scripts/puk-audit/vendor/_tooling/audit/tools/verify-website-project-logic.mjs",
+    "audit:figures": "node scripts/audit-figures.mjs"
   },
   "dependencies": {
     "react": "^19.2.5",

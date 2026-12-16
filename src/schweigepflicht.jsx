@@ -171,7 +171,7 @@ function SchweigepflichtPage({ onNavigate }) {
             </ul>
 
             <h2>Amtliche Informationen und Formular</h2>
-            <p>Das verlinkte PUK-Formular wurde als Version 2026 geprüft. Die kantonale Broschüre ist die Ausgabe November 2018; ein neuer Abruf bestätigt keine unveränderte Gesetzeslage. Die BAG- und kantonalen Webseiten konnten beim Quellenabgleich nicht gelesen werden.</p>
+            <p>Das PUK-Formular Version 2026 und die BAG-Information zum Berufs- oder Arztgeheimnis wurden am 16. Dezember 2026 erneut abgeglichen. Die kantonale Broschüre ist die Ausgabe November 2018; ein neuer Abruf bestätigt keine unveränderte Gesetzeslage. Die verlinkte kantonale Webseite zum Berufsgeheimnis wurde in diesem Durchgang nicht erneut geprüft.</p>
             <ul className="reference-sources">
               <li><a href={BAG_GEHEIMNIS_URL}>Bundesamt für Gesundheit: Berufs- oder Arztgeheimnis</a></li>
               <li><a href={ZH_GEHEIMNIS_URL}>Kanton Zürich: Berufliche Schweigepflicht und Entbindung</a></li>
@@ -183,7 +183,7 @@ function SchweigepflichtPage({ onNavigate }) {
             <p className="reference-status">
               Diese Seite gibt allgemeine Orientierung und bietet keine Rechtsberatung. Massgeblich sind
               die geltenden Rechtsgrundlagen und die Einwilligung im konkreten Fall. Redaktioneller Stand:
-              Oktober 2026.
+              16. Dezember 2026.
             </p>
           </article>
         </div>

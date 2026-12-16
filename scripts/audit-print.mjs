@@ -218,7 +218,7 @@ const observation = Array.from({ length: 45 }, (_, index) => `COMM_OBSERVATION_$
 const feeling = 'COMM_FEELING_CURRENT: Ich fuehle mich mit dieser Abmachung ruhiger.';
 const request = 'COMM_REQUEST_CURRENT: Koennen wir am Dienstag eine Pause planen?';
 const toolsPageText = ['Werkzeuge im Überblick.', 'Wenn Sie lieber lesen als klicken'];
-const supportPageText = ['Wenn Sie etwas Konkretes zum Mitnehmen brauchen.', 'Pro Mente Sana — Beratungstelefon'];
+const supportPageText = ['Wenn Sie etwas Konkretes zum Mitnehmen brauchen.', 'Pro Mente Sana — psychosoziale und rechtliche Beratung'];
 
 async function communication(page, boundary = false) {
   await open(page, '/werkzeuge#kommunikation', 'Kommunikations-Trainer');

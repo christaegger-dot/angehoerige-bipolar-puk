@@ -32,17 +32,17 @@ function BarrierefreiheitPage() {
               <li><strong>Tastaturbedienung</strong>: Navigation, Werkzeuge, Modulübersicht und Orientierungsfragen sind für die Bedienung ohne Maus ausgelegt. Ein sichtbarer Rahmen zeigt, welches Element gerade ausgewählt ist.</li>
               <li><strong>Unterstützung für Screenreader</strong>: Überschriften, Links und Bedienelemente sind im HTML gekennzeichnet und beschriftet. Ein Sprunglink führt zum Hauptinhalt. In Dialogen wird der Tastaturfokus gezielt geführt.</li>
               <li><strong>Kontrast</strong>: Für normalen Text gilt der WCAG-AA-Zielwert 4.5:1. Die intern geprüften Eingabefelder im Krisenplan haben auch ohne Fokus eine Begrenzung mit mindestens 3:1 zum Hintergrund. Eine vollständige externe Kontrastprüfung steht noch aus.</li>
-              <li><strong>Vergrösserung</strong>: Die Darstellung bleibt bei 200 % Zoom nutzbar. Die Schriftgrössen sind so angegeben, dass sie sich vergrössern lassen.</li>
+              <li><strong>Vergrösserung</strong>: Die Schriftgrössen lassen sich vergrössern. Die Darstellung wird intern bei verschiedenen Bildschirmbreiten und bei 200 % Textvergrösserung geprüft.</li>
               <li><strong>Bedienflächen</strong>: Bei Schaltflächen und eigenständigen Bedienelementen achten wir auf ausreichend grosse Bedienflächen. Eine vollständige Prüfung mit Hilfsmitteln steht noch aus.</li>
               <li><strong>Bewegung</strong>: Es gibt keine automatisch startenden Videos oder Audios. Das offizielle PUK-Logo wird statisch angezeigt. Bei reduzierter Bewegung werden Übergänge und Einblendeffekte abgeschaltet.</li>
-              <li><strong>Druckfassungen</strong>: Seiten, Handouts, der Krisenplan und der ausgefüllte Kommunikationsentwurf können über die Druckfunktion des Browsers gedruckt oder als PDF gespeichert werden. Für die Notfallkarte gibt es eine kompakte Druckfassung zum Falten.</li>
+              <li><strong>Druckfassungen</strong>: Seiten, Handouts, der Krisenplan und der ausgefüllte Kommunikationsentwurf können über die Druckfunktion des Browsers gedruckt oder als PDF gespeichert werden.</li>
             </ul>
 
             <h2>Bekannte Einschränkungen</h2>
             <ul>
               <li>Die Anwendung wurde intern getestet, aber noch nicht in einer vollständigen externen WCAG-AA-Prüfung bewertet.</li>
-              <li>Einzelne interaktive Visualisierungen werden laufend auf noch stärkere Tastatur- und Screenreader-Unterstützung nachgerüstet.</li>
-              <li>Kontrastwerte werden bei jeder Farb- oder Typografie-Anpassung erneut überprüft, sind aber noch nicht separat dokumentiert oder veröffentlicht.</li>
+              <li>Reale Prüfungen mit VoiceOver und NVDA stehen noch aus. Automatisierte Prüfungen ersetzen diese Tests mit Hilfsmitteln nicht.</li>
+              <li>Automatisierte Kontrast- und Darstellungsprüfungen erfassen nicht jede individuelle Nutzungssituation. Eine vollständige manuelle Prüfung bleibt offen.</li>
             </ul>
             <p>Wenn Sie auf ein Hindernis stossen, melden Sie es uns bitte. Das kann etwa ein unleserlicher Bereich, eine nicht erreichbare Funktion oder ein Text sein, den der Screenreader falsch ausspricht.</p>
 
@@ -70,7 +70,7 @@ function BarrierefreiheitPage() {
             </p>
 
             <p className="page-stand">
-              Redaktioneller Stand: Oktober 2026 · Selbstbewertung
+              Redaktioneller Stand: 16. Dezember 2026 · Selbstbewertung
             </p>
           </article>
         </div>

@@ -3,12 +3,12 @@ import { navHandler, navHref } from './nav-handler.js';
 import { Icon } from './icon.jsx';
 
 const TRIAGE_RESULTS = {
-  'q1b-yes': { label: 'Empfehlung', text: 'Modul 1 — Die bipolare Störung verstehen', target: 'modul1' },
-  'q2-yes': { label: 'Empfehlung', text: 'Beratung und Entlastung', target: 'unterstuetzung', secondary: true },
-  'q3-yes': { label: 'Empfehlung', text: 'Modul 1 — Grundlagen verstehen', target: 'modul1' },
-  'q4-beziehung': { label: 'Empfehlung', text: 'Modul 3 — Wie Beziehungen unter Druck geraten', target: 'modul3' },
-  'q4-handeln': { label: 'Empfehlung', text: 'Modul 6 — Was Sie konkret tun können', target: 'modul6' },
-  'q4-selbst': { label: 'Empfehlung', text: 'Modul 2 — Die eigene Belastung verstehen', target: 'modul2' },
+  'q1b-yes': { label: 'Ein möglicher Einstieg', text: 'Modul 1 — Die bipolare Störung verstehen', target: 'modul1' },
+  'q2-yes': { label: 'Ein möglicher Einstieg', text: 'Beratung und Entlastung', target: 'unterstuetzung', secondary: true },
+  'q3-yes': { label: 'Ein möglicher Einstieg', text: 'Modul 1 — Grundlagen verstehen', target: 'modul1' },
+  'q4-beziehung': { label: 'Ein möglicher Einstieg', text: 'Modul 3 — Wie Beziehungen unter Druck geraten', target: 'modul3' },
+  'q4-handeln': { label: 'Ein möglicher Einstieg', text: 'Modul 6 — Was Sie konkret tun können', target: 'modul6' },
+  'q4-selbst': { label: 'Ein möglicher Einstieg', text: 'Modul 2 — Die eigene Belastung verstehen', target: 'modul2' },
 };
 
 const TRIAGE_STEPS = {
@@ -22,7 +22,7 @@ const TRIAGE_STEPS = {
   },
   q2: {
     progress: 'Frage 2 von höchstens 4',
-    question: 'Sind Sie gerade so erschöpft oder überfordert, dass Sie an Ihre Grenzen kommen?',
+    question: 'Möchten Sie jetzt Beratung oder Entlastung für sich finden?',
     options: [
       { action: 'q2-yes', label: 'Ja' },
       { action: 'q2-no', label: 'Nein' },
@@ -189,16 +189,31 @@ function TriageFlow({ onNavigate }) {
         >
           <span className="triage-result-label">{result.label}</span>
           {result.note && <p>{result.note}</p>}
-          {result.links.map(link => (
+          <div className="triage-primary-step">
             <a
-              key={`${link.target}-${link.anchor || ''}`}
-              className="triage-result-link"
-              href={navHref(link.target, link.anchor)}
-              onClick={navHandler(link.target, onNavigate, link.anchor)}
+              className="btn btn-primary triage-primary-link"
+              data-primary-next-step="true"
+              href={navHref(result.links[0].target, result.links[0].anchor)}
+              onClick={navHandler(result.links[0].target, onNavigate, result.links[0].anchor)}
             >
-              {link.text} <Icon name="arrow-right" />
+              {result.links[0].text} <Icon name="arrow-right" />
             </a>
-          ))}
+          </div>
+          {result.links.length > 1 && (
+            <div className="triage-alternatives" role="group" aria-label="Weitere Möglichkeiten">
+              <p className="triage-alternatives-label">Weitere Möglichkeiten</p>
+              {result.links.slice(1).map(link => (
+                <a
+                  key={`${link.target}-${link.anchor || ''}`}
+                  className="triage-result-link"
+                  href={navHref(link.target, link.anchor)}
+                  onClick={navHandler(link.target, onNavigate, link.anchor)}
+                >
+                  {link.text} <Icon name="arrow-right" />
+                </a>
+              ))}
+            </div>
+          )}
           {result.secondary && <p>Sie können sich direkt beraten lassen. Wenn Sie auch etwas zu Ihrer Situation lesen möchten: <a href={navHref('modul4')} onClick={navHandler('modul4', onNavigate)}>Wenn die Kraft nachlässt</a>.</p>}
           <div className="triage-controls">
             <button type="button" className="triage-restart" onClick={goBack}>Antwort ändern</button>
