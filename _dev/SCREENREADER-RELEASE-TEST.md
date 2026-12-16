@@ -1,6 +1,6 @@
 # Reale Screenreader-Prüfung vor einer Produktionsfreigabe
 
-Stand der technischen Vorbereitung: 7. Oktober 2026, nach den Ergänzungen aus dem Evidenzaudit. Die Datei `website-screenreader-test.json` bleibt bis zur tatsächlichen Ausführung **prepared-not-executed**; beide Läufe bleiben **pending**. Diese Anleitung und automatische Tests sind keine reale Screenreader-Abnahme.
+Stand der technischen Vorbereitung: 16. Dezember 2026, nach der fachlichen, sprachlichen und visuellen Gegenprüfung. Die Datei `website-screenreader-test.json` bleibt bis zur tatsächlichen Ausführung **prepared-not-executed**; beide Läufe bleiben **pending**. Diese Anleitung und automatische Tests sind keine reale Screenreader-Abnahme.
 
 Das bereitgestellte PUK-Websiteprofil verlangt mindestens zwei menschliche Läufe mit der konkreten Website, realistischen Seitenfolgen sowie Formular- und Fehlerzuständen. Verbindliche Quellen sind `src/puk-design/profile.json`, Abschnitt `qualityGates`, und `scripts/puk-audit/vendor/templates/website/website-screenreader-test.example.json`. Der unveränderte Vendor-Vertrag wird durch `scripts/verify-release-evidence.mjs` projektbezogen ergänzt. Der Prüfer kann die Vollständigkeit, Systemangaben, Inhaltsbindung und Belegdateien prüfen; die tatsächliche menschliche Ausführung bleibt eine ehrliche, überprüfbare Aufgabe der Testenden.
 
@@ -9,7 +9,7 @@ Das bereitgestellte PUK-Websiteprofil verlangt mindestens zwei menschliche Läuf
 1. Den endgültigen Produktionsbuild mit `npm ci` und `npm run build` erstellen. Alle nachfolgenden Tests müssen exakt diesen Build betreffen, vorzugsweise eine geschützte Deploy-Preview. Keine Entwicklungsansicht mit Hot Reload verwenden. Adresse der Testansicht und zugehörigen Inhaltsfingerprint im Bericht festhalten. Der Fingerprint enthält keine Commit-ID: Quellen, Build-Eingaben, öffentliche App-Assets und der vollständige gebaute Inhalt werden mit SHA256 gebunden. Testdateien und die beiden Freigabedokumente sind ausgeschlossen, damit das Ausfüllen einer Freigabe ihren eigenen Hash nicht verändert.
 2. Einen tatsächlichen Lauf mit **VoiceOver + Safari + macOS oder iOS** und einen mit **NVDA + Firefox oder Chrome + Windows** planen. Pro Lauf genau eine konkrete Kombination sowie Versionen notieren. Chromium auf Linux, axe, Playwright, emulierte Accessibility Trees und vorgelesene Testskripte ersetzen diese Läufe nicht. Für den vollständigen Tastaturteil empfiehlt sich macOS; bei iOS eine externe Tastatur verwenden und die Kombination im Bericht dokumentieren.
 3. Nur erfundene Daten eingeben, etwa «Testkontakt», «000 000 00 00» und «Beispielvereinbarung». Keine Patientendaten, Familiennamen, realen Telefonnummern, Gesundheitsangaben oder sonstigen personenbezogenen Inhalte aufzeichnen. Testende nur über menschliche **Rolle und Initialen** benennen. Bericht und Screenshots vor Ablage auf persönliche Inhalte prüfen; eine Audioaufnahme ist nicht erforderlich.
-4. Einen Textbericht pro Lauf unter `_dev/screenreader-evidence/` anlegen, zum Beispiel `voiceover-2026-10-06.md` und `nvda-2026-10-06.md`. Darin konkrete Ansagen, Fokusorte, Erfolg/Misserfolg und eventuelle Probleme für jede Route und jeden Zustand protokollieren. Keine pauschale Aussage «alles getestet» verwenden.
+4. Einen Textbericht pro Lauf unter `_dev/screenreader-evidence/` anlegen, zum Beispiel `voiceover-2026-12-16.md` und `nvda-2026-12-16.md`. Darin konkrete Ansagen, Fokusorte, Erfolg/Misserfolg und eventuelle Probleme für jede Route und jeden Zustand protokollieren. Keine pauschale Aussage «alles getestet» verwenden.
 5. Den aktuellen Fingerprint und bei Bedarf eine neue **pending**-Vorlage erzeugen:
 
 ```sh
@@ -25,7 +25,7 @@ In jedem System die Website vollständig ohne Maus bedienen und zusätzlich mit 
 
 Ein Prüfschritt besteht, wenn Inhalt und Zweck verständlich hörbar sind, Name/Rolle/Zustand von Bedienelementen zutreffen, eine sinnvolle Reihenfolge und ein nachvollziehbarer Fokus bestehen und die vorgesehene Aktion ohne Maus erfolgreich möglich ist. Änderungen und Fehler müssen wahrnehmbar sein, ohne dass der Benutzer ihren Ort erraten muss. Sichtbarer Tastaturfokus darf nicht durch feste Elemente verdeckt sein. Wenn ein Fehler auftritt, den konkreten Schritt und die tatsächliche Ansage/Fokusposition festhalten, `failed` eintragen und den Lauf nicht freigeben.
 
-### Alle 15 Routen in jedem Lauf
+### Alle 14 Routen in jedem Lauf
 
 Jede Route direkt öffnen **und** über die Website-Navigation erreichen. Seitentitel, genau eine inhaltliche H1, Hauptbereich, Navigationsname/aktuellen Eintrag, verständliche Linktexte und die Überschriftenfolge prüfen. Mit Tab den Skip-Link aktivieren, danach den Hauptinhalt lesen. Auf längeren Seiten mindestens einen Abschnitt und vorhandene interaktive Elemente bis zum Ende bedienen. Der Prüfer verlangt je Route eine eigene konkrete Beobachtung in `routeChecks`.
 
@@ -34,7 +34,7 @@ Jede Route direkt öffnen **und** über die Website-Navigation erreichen. Seiten
 | `/` | Einstiege zu Modulen, Werkzeugen und Hilfe; verständliche nächste Schritte. |
 | `/module` | Sieben Module als Liste; jedes Modul erreichbar. |
 | `/werkzeuge` | Vier Zweckgruppen mit Sprunglinks und neun Werkzeugauslösern; verständliche Überschriften/Dialogzwecke, Speicherhinweis und globale Löschaktion. |
-| `/unterstuetzung` | Beratungsangebote (E-Mail- und Weblinks, zwei Einträge ohne Link), FAQ, sechs Handouts mit Quellen und Druckaktionen. |
+| `/unterstuetzung` | Beratungsangebote mit E-Mail- und Weblinks, FAQ, sechs Handouts mit Quellen und Druckaktionen. |
 | `/module/1` | Inhaltsnavigation, Figuren/Textalternativen, Quellen-Details und Modulfolge. |
 | `/module/2` | Inhaltsnavigation, Krisenbezug, Quellen-Details und Modulfolge. |
 | `/module/3` | Fiktive Verläufe/Zitate hörbar als Beispiele erkennbar; Quellen-Details. |
@@ -72,8 +72,8 @@ Die IDs entsprechen `scenarioChecks` der Vorlage. Für jeden Schritt mindestens 
 | `storage-notices-and-memory-only` | Vor Eingabe Speicher-/Exporthinweise lesen, Beispiele eingeben, Dialog schliessen/erneut öffnen und Seite neu laden. Leerer Start statt stiller Wiederherstellung; Verlust-/Exportgrenzen vor Eingabe verständlich. |
 | `legacy-deletion-confirm-cancel` | Historische Testkopien in beiden Stores anlegen; Einzel- und globale Löschaktion erst abbrechen, dann bestätigen. Abbruch erhält Eingaben, Bestätigung leert den vorgesehenen Entwurf, Ergebnis und Begrenzung sind hörbar. |
 | `legacy-deletion-failure` | In isolierter Sitzung Löschung mindestens eines Stores blockieren, Einzel- und globale Löschung bestätigen. Aktueller Entwurf wird geleert; keine vollständige Altbestands-Löschung behauptet; Browser-Einstellungsalternative wird wahrnehmbar genannt. |
-| `reflection-results-and-announcements` | Selbstreflexion und Stützen vollständig mit Tastatur bearbeiten; vor/zurück und Ergebnis bedienen. Frage, Auswahl/Zustand, Fortschritt und neue Ergebnisansicht verständlich; Ergebnis ist keine Diagnose. |
-| `tabs-keyboard-and-selected-state` | Im Phasenwerkzeug und EE-Werkzeug Tabs mit vorgesehenen Pfeiltasten/Tab bedienen. Name, ausgewählter Zustand und zugehöriger Inhalt passen zusammen; Inhalt ohne Maus erreichbar. |
+| `reflection-results-and-announcements` | Selbstreflexion und Säulen-Check vollständig mit Tastatur bearbeiten; vor/zurück und Ergebnis bedienen. Neutrale Antwort und «Keine der Antworten passt für mich» erkunden. Acht Säulen-Antworten stehen unverrechnet unter vier Überschriften; zunächst ist kein Schwerpunkt ausgewählt. Einen freiwilligen Schwerpunkt mit Pfeil-/Leertasten wählen, Rückmeldung hören, neu beginnen und gelöschte Auswahl prüfen. Frage, Auswahl/Zustand, Fortschritt und Ergebnis sind verständlich; keine Diagnose oder automatische Rangfolge. |
+| `tabs-keyboard-and-selected-state` | Im Phasenwerkzeug und EE-Werkzeug Tabs mit vorgesehenen Pfeiltasten/Tab bedienen. Im Belastungsverlauf beide Modusbuttons aktivieren und den angesagten Auswahlzustand prüfen. Name, ausgewählter Zustand und zugehöriger Inhalt passen zusammen; Inhalt ohne Maus erreichbar. |
 | `breathing-live-announcements-and-stop` | Atemübung beginnen, mindestens einmal 70 Sekunden vollständig durchlaufen und zusätzlich abbrechen. Bei tatsächlicher Vorlesegeschwindigkeit sind Phasen/Ende verständlich, kein unbrauchbarer Ansagestau; Abbrechen jederzeit erreichbar. |
 | `handout-dialog-sources-print` | Alle sechs Handouts öffnen, Quellen lesen, Linkzwecke prüfen und echten Druckdialog öffnen/abbrechen. Keine fehlenden Pflichtinformationen; danach wieder vollständig bedienbar. |
 | `handout-return-module-focus` | Handout DL06 öffnen und Fortsetzung zum Modul/Abschnitt aktivieren, danach Browser-Zurück. Zielinhalt und Fokus sind nachvollziehbar; wieder geöffneter Dialog hat brauchbaren Fokus. |
@@ -115,8 +115,8 @@ Ein Lauf darf nur `passed` erhalten, wenn **alle** seine Routen, neun Werkzeuge,
 Nach Abschluss den SHA256 jedes Berichts ermitteln, zum Beispiel:
 
 ```sh
-sha256sum _dev/screenreader-evidence/voiceover-2026-10-06.md
-sha256sum _dev/screenreader-evidence/nvda-2026-10-06.md
+sha256sum _dev/screenreader-evidence/voiceover-2026-12-16.md
+sha256sum _dev/screenreader-evidence/nvda-2026-12-16.md
 ```
 
 Unter `runs[n].evidence` den jeweiligen Bericht mit `kind: "human-test-report"`, `path` und `sha256` eintragen. Die Pfade in den Checklisten verweisen auf diese verifizierten Dateien. Bei einer späteren Änderung des Berichts den Hash nach erneuter Sichtprüfung aktualisieren. Keine Dateiinhalte mit sensiblen Angaben aufnehmen.

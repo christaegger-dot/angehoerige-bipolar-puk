@@ -1439,7 +1439,7 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
     <ToolOverlay onClose={onClose} ariaLabel="Belastungsverlauf" cardClass="phasen-card">
       <span className="kicker">Werkzeug · Verlauf</span>
         <h2 className="tool-step-title">Mögliche Belastungsverläufe</h2>
-        <p className="ee-intro">Die eigene Kraft kann nach Krisen abnehmen, sich erholen oder weitgehend stabil bleiben. Drei fiktive Beispiele zeigen diese Unterschiede. Die Linien sind keine Messwerte und belegen nicht die Wirkung einer bestimmten Behandlung. Wählen Sie eine der nummerierten Stellen, um eine mögliche Erfahrung zu lesen.</p>
+        <p className="ee-intro">Die eigene Kraft kann nach Krisen abnehmen, sich erholen oder weitgehend stabil bleiben. Drei fiktive Beispiele zeigen diese Unterschiede. Die Linien sind keine Messwerte und belegen nicht die Wirkung einer bestimmten Behandlung. Über die nummerierten Auswahltasten unter dem Bild können Sie mögliche Erfahrungen lesen.</p>
 
         <div className="belastung-toggle">
           <button
@@ -1488,7 +1488,7 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
             {showSupport && <li><span className="figure-line figure-line-accent figure-line-dashed" aria-hidden="true" />B: erneute Erholung · gestrichelt</li>}
             {showSupport && <li><span className="figure-line figure-line-dotted" aria-hidden="true" />C: weitgehend stabil · gepunktet</li>}
           </ul>
-          <figcaption>Die Beispiele sind fiktiv. Verlauf und Unterstützungsbedarf sind individuell. Die nummerierten Stellen zeigen mögliche Erfahrungen, keine Entwicklungsstufen.</figcaption>
+          <figcaption>Die Beispiele sind fiktiv. Verlauf und Unterstützungsbedarf sind individuell. Die drei auswählbaren Erfahrungen sind keine Entwicklungsstufen.</figcaption>
         </figure>
 
         <ol className="belastung-marker-actions" aria-label="Mögliche Erfahrungen auswählen">

@@ -12,9 +12,9 @@ Die Gegenprüfung bestätigte drei wesentliche Probleme im Ausgangsstand: berech
 
 Im bearbeiteten Stand sind die Säulen-Punktwerte, Ergebnisbalken und automatische Rangfolge entfernt. Modul 3, Modul 5 und Belastungsverlauf verwenden lesbar skalierende HTML-Beschriftungen; das Aspekte-Werkzeug hat keine kleinen zentralen SVG-Texte mehr. Der Belastungsverlauf besitzt eine sichtbare Legende und drei verschiedene Linienmuster. Der Navigator fragt ausdrücklich nach dem Wunsch nach Beratung und bietet je Ergebnis einen vorrangig gestalteten Einstieg mit ergänzenden Alternativen. Die Belastungsverlauf-Modusbuttons erhalten `aria-pressed`.
 
-**Diese Feststellungen sind eine Quellcode-Gegenprüfung, noch keine gerenderte Sichtfreigabe.** In dieser Review-Umgebung konnte kein verwendbarer Browser für die lokale Vorschau gestartet werden. Der reguläre Chromium-Download scheiterte an einer Zugriffsbeschränkung. Der Cloudbrowser erreichte die lokale Vorschau nicht; danach blockierte seine URL-Sicherheitsrichtlinie den Zugriff auf die Fehlerseite. Diese Grenzen wurden nicht umgangen. Es wurden hier keine Bilder der Website gesehen, keine Screenreader-Prüfungen ausgeführt und keine bestandenen Browsermessungen erfunden.
+**Diese Feststellungen sind zunächst eine Quellcode-Gegenprüfung, noch keine gerenderte Sichtfreigabe.** In dieser Review-Umgebung konnte kein verwendbarer Browser für die lokale Vorschau gestartet werden. Der reguläre Chromium-Download scheiterte an einer Zugriffsbeschränkung. Der Cloudbrowser erreichte die lokale Vorschau nicht; danach blockierte seine URL-Sicherheitsrichtlinie den Zugriff auf die Fehlerseite. Diese Grenzen wurden nicht umgangen. Die Erstfassung enthielt deshalb keine lokale Bildsichtung. Anschliessend bereitgestellte echte CI-Bilder wurden unabhängig gesichtet; Ergebnisse und neu bestätigte Layoutbefunde stehen in Abschnitt 7. Screenreader-Prüfungen wurden weiterhin nicht ausgeführt.
 
-Für den nachfolgenden CI-Lauf wurde `scripts/audit-figures.mjs` geschrieben und statisch geprüft. Erst das Ergebnis dieses Laufs und die Sichtung seiner Bilder ergänzen die vorliegende Quellprüfung. Reale Assistenztechnik und Laienverständlichkeit bleiben weitere eigenständige Nachweise. Eine fachliche Freigabe oder Produktionsfreigabe wird mit diesem Bericht nicht erteilt.
+Für den CI-Lauf wurde `scripts/audit-figures.mjs` geschrieben und statisch geprüft. Der erste Figurenlauf lieferte Bilder und zeigte zugleich einen zu früh messenden Schriftvergrösserungsnachweis. Dieser Messablauf wird korrigiert, ohne Prüfschwellen zu senken; sein neuer Lauf steht noch aus. Reale Assistenztechnik und Laienverständlichkeit bleiben eigenständige Nachweise. Eine fachliche Freigabe oder Produktionsfreigabe wird mit diesem Bericht nicht erteilt.
 
 ## 1. Geprüfter Umfang
 
@@ -160,7 +160,7 @@ Datei: `scripts/audit-figures.mjs`. Es baut die Website nicht selbst, sondern pr
 | Bilder | Figuren als Ausschnitt mit Bildunterschrift/Textfassung; Werkzeuge als reale Dialogansichten an benannten Scrollpositionen. Keine künstlich entfernte Höhenbegrenzung und keine langen Vollseitenbilder. |
 | Ergebnis | `qa/output/figures/figures.json` und PNG-Dateien im gleichen Verzeichnis; Fehler, Beobachtungen und erfolgreiche Einzelprüfungen getrennt. |
 
-**Lokal tatsächlich erfolgreich:** `node --check scripts/audit-figures.mjs` und ESLint für dieses Skript. Ein Browserlauf dieses Skripts wurde hier noch nicht erfolgreich ausgeführt. Die Hauptsitzung berichtete separat für den Ausgangsstand erfolgreiche Lint-/Build-Prüfungen und 338 bestandene Tests mit Coverage; diese Mitteilung wird nicht als eigener gerenderter Nachweis dieses Reviews umetikettiert. Die nach Änderungen gültigen Gesamtzahlen und CI-Artefakte werden von der Hauptsitzung dokumentiert.
+**Lokal tatsächlich erfolgreich:** `node --check scripts/audit-figures.mjs` und ESLint für dieses Skript, einschliesslich der anschliessenden Messkorrektur. Ein lokaler Browserlauf dieses Skripts war weiterhin nicht möglich. Der externe erste CI-Figurenlauf ist in Abschnitt 7 dokumentiert. Die Hauptsitzung berichtete separat für den Ausgangsstand erfolgreiche Lint-/Build-Prüfungen und 338 bestandene Tests mit Coverage; diese Mitteilung wird nicht als eigener gerenderter Nachweis dieses Reviews umetikettiert. Die nach Änderungen gültigen Gesamtzahlen und CI-Artefakte werden von der Hauptsitzung dokumentiert.
 
 ## 5. Offene Nachweise und gezielte nächste Prüfung
 
@@ -178,4 +178,60 @@ Diese offenen Punkte sind präzise Prüfgrenzen. Sie sind kein Anlass, bereits a
 - Das reproduzierbare zusätzliche Browserwerkzeug ist `scripts/audit-figures.mjs`.
 - Bestandsregeln und offene Stufen stehen in `PRUEFBERICHT.md` und `_dev/PROFILWECHSEL-2026-10-2.md`.
 - Website-Befunde beziehen sich auf die in diesem Bericht benannten lokalen Quelldateien und die von der Hauptsitzung eingearbeiteten Änderungen.
-- Zum Zeitpunkt dieser Erstfassung liegen aus dieser Review-Umgebung keine erfolgreichen Website-Screenshots, Screenreader-Protokolle oder Laienprüfungen vor. Spätere CI-Ergebnisse sind mit ihrer tatsächlichen Herkunft zu ergänzen.
+- Zum Zeitpunkt der Erstfassung lagen aus dieser Review-Umgebung keine erfolgreichen Website-Screenshots vor. Die später extern erzeugten CI-Bilder sind in Abschnitt 7 mit ihrer Herkunft ergänzt. Screenreader-Protokolle und Laienprüfungen fehlen weiterhin.
+
+## 7. Nachtrag: tatsächliche CI-Bildsichtung und Messkorrektur
+
+### Herkunft und Ergebnis des ersten Figurenlaufs
+
+Der GitHub-CI-Lauf **49730628912** lieferte `figures.json` und 120 PNG-Dateien unter `qa/output/ci-49730628912/figures/`. Gemäss JSON lief Chromium 153.0.8010.12 am 16. Dezember 2026 von 06:02:44 bis 06:05:37 UTC. Der Build-Fingerprint vor und nach dem Lauf war identisch: `36c193bc87ed2c484834e794f6bb2b84215e6f3a9e561e116756602e0664ac80` bei 41 Dateien.
+
+Der Lauf meldete **703 Prüfungen und 67 Fehler**: 60 sofortige Schriftvergrösserungsnachweise, fünf Messungen einer noch 13 px grossen Creditzeile und zwei horizontale Eisberg-Messungen bei 360 px/200 %. Diese Zahlen werden nicht als erfolgreiches Audit dargestellt. Die allgemeineren Website- und Werkzeugprüfungen liefen nach Mitteilung der Hauptsitzung erfolgreich; das ersetzt die Prüfung der abweichenden Figurenbefunde nicht.
+
+### M01 — Messung erfolgte während sehr kurzer CSS-Transitions
+
+Die JSON-Messung des Eisbergs meldet bei 360/200 mehrere links herausragende Wörter, darunter «Erschöpfung» mit etwa −100 px linker Kante. Das danach erzeugte PNG zeigt dieselben Begriffe geordnet und vollständig innerhalb der Figur. Die im JSON als 13 px erfasste Creditzeile ist im PNG deutlich vergrössert. Bei Hypervigilanz zeigt sich dieselbe Differenz für die Creditzeile.
+
+Der relevante gemeinsame CSS-Code setzt bei reduzierter Bewegung auf allen Elementen eine Transitiondauer von 0,01 ms. Ohne ausdrücklich begrenzte Transitioneigenschaft kann auch eine Schrift- oder Positionsänderung kurzzeitig in einem Übergang stehen. Der Helper prüfte die berechneten Schriftgrössen unmittelbar nach dem Schreiben der neuen Werte. Der bisherige Screenshot-Aufruf stellte endliche Animationen dagegen mit `animations: 'disabled'` fertig. Damit konnten JSON und Bild verschiedene Zustände derselben Änderung erfassen. Die hohen, über sämtliche 200%-Zustände systematischen Sofortfehler und die anschliessend korrekten Bilder stützen diese Erklärung.
+
+**Gezielte Korrektur nur im Prüfskript:** Vor der Vergrösserung werden unabhängig Elementidentitäten und Originalschriftgrössen festgehalten. Der gemeinsame `resizeHtmlText`-Helper wird weiterhin genau einmal ausgeführt. Danach wartet das Skript auf tatsächliches Ende endlicher Animationen/Transitions, einschliesslich neu ausgelöster Container-Neuberechnungen und zweier ruhiger Frame-Pässe. Erst dann vergleicht es dieselben Elemente mit exakt dem doppelten Ausgangswert. Toleranz von 0,1 px, Mindestschriftgrade und Reflowgrenzen bleiben unverändert. Neu hinzugekommene sichtbare Elemente ohne Baseline werden nicht stillschweigend als geprüft ausgegeben. Die Sofortmessung bleibt zusätzlich im JSON unter `immediateHelperMeasurement` erhalten.
+
+**Status:** Die Ursache ist im Source und im Unterschied zwischen JSON und PNG nachvollziehbar; der korrigierte Nachlauf muss bestätigen, welche Fehler damit tatsächlich entfallen. Daraus wird noch kein bestandener Nachlauf abgeleitet. Allein wegen der bisherigen Credit-/Eisberg-Messungen wurde keine Website-CSS-Regel geändert.
+
+### M02 — Lange Figurenbilder enthielten eine versetzte mobile Navigation
+
+Die ursprünglichen vollständigen Locator-Screenshots der langen Modulfiguren zeigen die mitlaufende Modulnavigation mitten in der exportierten Figur. Das Bild kombiniert dabei ein Element, das höher als der Viewport ist, mit dem zum Aufnahmezeitpunkt sichtbaren sticky Element. Diese Position ist kein Nachweis, dass die Navigation dauerhaft an genau dieser Stelle im Bildinhalt steht.
+
+Das Prüfskript nimmt nun aufeinanderfolgende echte Viewport-Ausschnitte der Figur unterhalb der sichtbaren Navigation auf und dokumentiert Ausschnitt und Scrollposition. Weder CSS noch die Navigation werden dafür ausgeblendet; Figur und Text werden nicht künstlich verkleinert. Die Aufnahmen erzwingen auch kein vorzeitiges Fertigstellen von Animationen mehr. Ihre Inhalte stammen aus demselben stabilisierten Zustand wie die Messungen.
+
+### V08 — Bestätigte Wortzerstückelung bei Modul 3 und 5
+
+Die Bilder `m3-zwei-linien-360-200-normal.png` und `m5-loyalitaetsknoten-360-200-normal.png` zeigen eine tatsächliche Layoutschwäche trotz grosserer Schrift: Die vier starren Phasenspalten teilen «Ruhe» in «Ruh/e», «Druck» in «Druc/k» und «Annäherung» in mehrere kurze Bruchstücke. Im Knoten werden die Hauptwörter ebenfalls mitten im Wort geteilt.
+
+Diese Befunde sind keine Überlauf-Messartefakte und werden durch einen bestandenen Reflowtest nicht widerlegt. An die umsetzende Sitzung ging die konkrete Korrektur: die M3-Phasen bei wenig relativem Platz als native nummerierte, normal umbrechende Folge anordnen; M5 bei wenig Platz als einspaltige Legende mit klar benannten Linienmustern darstellen. Die inhaltliche Textfassung bleibt bestehen. Die nachfolgende Bildprüfung muss die Wirkung bestätigen.
+
+### V09 — Belastungsverlauf: Linien gut unterscheidbar, Marker und Legende bei 200 % zu eng
+
+Gesichtet wurden die Chart- und Legendenansichten des mehrfachen Verlaufs bei 360/200, die Forced-Colors-Chartansicht sowie der Chart bei 1440/100. Die drei Muster sind auch in der Schwarz-Weiss-Ansicht unterscheidbar; die normal grosse Desktopdarstellung erklärt die Zuordnung klar. Bei 360/200 verdecken die stark mitvergrösserten Zahlenkreise jedoch einen erheblichen Teil der kleinen Kurvenfläche. Daneben verkürzt das links neben dem Legendentext stehende Muster die verfügbare Zeilenbreite; «durchgezogen» wird als «durchgezoge/n» getrennt.
+
+Die gezielte Korrektur betrifft nur den engen Container: redundante nicht interaktive Kreisziffern aus der Kurvenfläche nehmen, die vorhandenen nummerierten Auswahlbuttons beibehalten und im Wortlaut ausdrücklich auf diese verweisen; Legendenmuster oberhalb des Texts anordnen, damit die volle Zeilenbreite nutzbar bleibt. Kurven, Bedeutungen und Schriftvergrösserung bleiben unverändert.
+
+### V10 — Aspekte-Werkzeug: gute Auswahlbuttons, zu enge Detail-Tabs
+
+Die vier Aspekte sind bei 360/200 gut untereinander angeordnet. Die Reihenfolge und die Beschriftungen bleiben auch in Forced Colors sichtbar. Die anschliessenden zwei Detail-Tabs stehen dagegen weiterhin in schmalen Spalten. Die Bilder zeigen «Mögli/che Erfah/rung» sowie «Was helf/en kann». Bei normaler Schrift ist die Ansicht lesbar, bei 200 % unnötig mühsam.
+
+An die umsetzende Sitzung ging die begrenzte Korrektur, die Tabs bei wenig relativem Platz in voller Breite umbrechen zu lassen und die seitlichen Innenabstände des schmalen Detailbereichs zu verringern. Tastaturbedienung, Auswahlzustand und Aktivmarkierung ohne Farbe müssen dabei erhalten bleiben. Die Schriftgrade werden nicht verkleinert, um den Test zu bestehen.
+
+### V11 — Säulen-Ergebnis bestätigt; kleines Platzproblem im freiwilligen Radiolabel
+
+Die gesichteten ersten und letzten Antwortgruppen sowie die freiwillige Wahl in normaler und erzwungener Farbansicht bestätigen das scorefreie Ergebnis: Fragen und Originalantworten sind klar voneinander getrennt; es gibt keine Balken oder Rangfolge. Die freiwillige Wahl «Beziehungen» ist als eigene Auswahl sichtbar. In der 360/200-Ansicht zerlegt der Platzbedarf von Radiobutton, Abstand und Innenrand dieses Wort in «Beziehung/en», während es in der anschliessenden Statuszeile ungeteilt passt.
+
+Hier genügt eine kleine Verringerung von Abstand und Innenrand des Radiolabels im engen Container. Die übrige Darstellung wird nicht anhand hypothetischer weiterer Probleme ausgeweitet. Lange deutsche Antwortwörter können bei sehr grosser Schrift umbrechen; ein einzelner Umbruch ist nicht automatisch ein technischer Fehler.
+
+### Tatsächlich gemessene verbleibende SVG-Schriftgrössen
+
+Die Quellprognosen aus V06 wurden durch den ersten CI-Lauf bei 320 px und normaler Schrift bestätigt: Hypervigilanz **16,8 px**, Reservoir **17,78 px**, Stützenziffern **16,27 px** effektive Schriftgrösse. Das JSON enthält keine Beobachtung unter der Projektgrenze von 13 px. Diese SVG-Schriften wachsen weiterhin nicht wie HTML-Text mit; die sichtbaren HTML-Textfassungen bleiben daher wesentlich. Die Werte allein sind keine Laienverständlichkeitserklärung.
+
+### Stand nach dieser Sichtung
+
+Die echte Bildsichtung hat gezielte zusätzliche Layoutbefunde erbracht und zugleich gezeigt, warum der erste Messablauf korrigiert werden muss. Website-Korrekturen werden von der Hauptsitzung umgesetzt; dieses Review ändert ausschliesslich das Audit-Skript und seine Dokumentation. Der nächste Lauf ist eine konkrete Nachprüfung der genannten Fehlerursachen. Die fachliche Freigabe, reale Assistenztechnik und Prüfung mit Angehörigen werden dadurch weiterhin nicht ersetzt.

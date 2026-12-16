@@ -41,6 +41,13 @@
     min-height: var(--web-touch-target);
     padding: var(--space-3) var(--space-4);
   }
+  .ee-detail { padding-inline: var(--space-2); }
+  .ee-detail-tabs { flex-wrap: wrap; }
+  .ee-detail-tab { flex: 1 0 100%; }
+  .ee-detail-tab.is-active {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
 }
 
 /* Complete phone numbers wrap at their existing spaces within the handout.
@@ -163,3 +170,26 @@
 .belastung-chart-marker[data-marker="1"] { left: 52.381%; top: 47.5%; }
 .belastung-chart-marker[data-marker="2"] { left: 78.5714%; top: 65%; }
 .belastung-chart-marker[data-selected="true"] { border-width: 2px; font-weight: var(--fw-medium); }
+
+/* The numbered buttons below remain available when large overlay markers
+   would obscure the fictional curves. No interaction or explanation is lost. */
+.phasen-figure[data-visual-id="tool-belastungsverlauf"] {
+  container: tool-burden / inline-size;
+}
+@container tool-burden (width < 20rem) {
+  .belastung-chart-marker { display: none; }
+}
+
+/* Let a long answer label use the next line instead of breaking its word. */
+.saeulen-focus { container: pillar-choice / inline-size; }
+@container pillar-choice (width < 20rem) {
+  .saeulen-choices label {
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1);
+  }
+  .saeulen-choices label span {
+    flex: 1 0 auto;
+    max-width: 100%;
+  }
+}

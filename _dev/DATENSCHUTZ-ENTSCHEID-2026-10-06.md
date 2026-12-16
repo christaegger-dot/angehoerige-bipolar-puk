@@ -158,6 +158,16 @@ Die zehnte Anpassung vom selben Tag setzt die fünfte Etappe des Profilwechsels 
 
 Eingabeverarbeitung, Speicher-, Lösch-, Export- und Übermittlungslogik sind unverändert; die Hinweise zu Speicherung und Löschung stehen unverändert vor den Werkzeugen und in den Dialogen. Am neu gebauten Stand bestanden die 225 Werkzeugchecks, die nun 782 Website-Browserchecks einschliesslich der Prüfung auf externe Laufzeitanfragen und der CSP-Prüfung, die 71 PDF-Prüfungen und der kanonische PUK-Audit im Entwurfsmodus. Die begrenzte technische Acceptance wird wie in den vorangehenden Durchgängen an den neuen Fingerprint gebunden (`sourceSha256` `88e64cfc7f0c9fb119e3cb03d209e0c8d704ab3f274aa101ea432655aa9c3ab2`, `buildSha256` `5adc470f6ad7f8b8e053a70b05bb0cb627f1cb52342f9051b6946edebe7d7ecd`, `sha256` `5a4dde959550d92127791b1bc1486cb34b13e8c2937f2358218907419b70c27e`).
 
+### Abgleich nach der gezielten Gegenprüfung (16. Dezember 2026)
+
+Die begrenzte technische Entscheidung wurde anhand des aktuellen Quelltexts erneut geprüft. Der Säulen-Check hält seine acht Antwortindizes und den freiwillig gewählten Schwerpunkt ausschliesslich in `useState`; Punkte und automatische Rangfolgen entfallen. Die zusätzlichen neutralen Antwortmöglichkeiten des Belastungswerkzeugs ändern keinen Datenfluss. Schliessen hängt die Werkzeugkomponente weiterhin aus; ein späteres Öffnen stellt keine Antworten wieder her.
+
+Unverändert geprüft wurden `src/storage.js`, `src/werkzeuge.jsx`, `src/tool-overlay.jsx`, `src/unterstuetzung.jsx`, `src/use-browser-navigation.js` sowie die Kopier- und Druckpfade in `src/werkzeuge-tools.jsx`: nur bestätigtes Entfernen historischer Schlüssel, kein Lesen oder Schreiben neuer Browser-Entwürfe, kein Netzwerkpfad für Eingaben. Kopien in Zwischenablage, Druck und externen Dateien bleiben getrennt zu behandeln. Neue Anbieterlinks werden erst bei bewusster Navigation geöffnet.
+
+Die Quellkontrolle erfolgte zusätzlich in einer unabhängigen Prüfsitzung. Am Zwischencommit `e73bda070e5e10b79e4b3e917a456ce6a6d32fd0` bestanden 782 Website- und 225 Werkzeug-Browserchecks, einschliesslich der vorhandenen Speicherprüfungen. Die anschliessenden Änderungen an HTML-Beschriftungen, Umbruch und Diagrammmarken enthalten keine Speicher-, Export- oder Netzwerkänderung. Die erneute CI-Prüfung dieses Endstands wird im [aktuellen Umsetzungsbericht](review-2026-12-16/Umsetzung-und-Pruefung.md) dokumentiert.
+
+Die bestehende technische Acceptance wird an den neu gebauten App-Inhaltsstand gebunden. Der Umfang bleibt `memory-only-application-and-legacy-deletion`; institutionelle, rechtliche und Hosting-Freigaben werden weiterhin nicht behauptet. Die Screenreader-Vorlage erhält denselben Fingerprint, bleibt aber vollständig `pending` und ohne menschliche Testergebnisse. `editorial.approvedOn` bleibt leer.
+
 ## Grenzen und weiterhin erforderliche Zuständigkeiten
 
 Nicht Gegenstand dieser technischen Acceptance sind institutionelle PUK-Verträge oder Genehmigungen, Hosting-/Auftragsbearbeitungsverträge, die rechtliche Bewertung internationaler Verbindungsdatenbearbeitung, E-Mail-Aufbewahrung und extern erzeugte Kopien. Der bestehende Hinweis auf Netlify und die öffentliche Datenschutzerklärung bleiben erhalten.

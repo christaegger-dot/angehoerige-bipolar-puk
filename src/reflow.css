@@ -121,16 +121,28 @@
 .zwei-linien-svg path,
 .knoten-svg path,
 .knoten-svg ellipse { vector-effect: non-scaling-stroke; }
-.figure-phase-labels {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
-  text-align: center;
+ol.figure-phase-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style-position: inside;
+  text-align: left;
   font-size: var(--size-body-sm);
   line-height: 1.4;
-  overflow-wrap: anywhere;
-  hyphens: auto;
 }
+ol.figure-phase-labels li {
+  flex: 1 0 max-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+  hyphens: manual;
+}
+.knoten-stage { container: static-knoten / inline-size; }
 .figure-pair-labels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -144,7 +156,15 @@
 }
 .figure-pair-labels span:not(.figure-line) { display: block; }
 .figure-pair-labels strong { font-size: var(--size-body); }
+@container static-knoten (width < 24rem) {
+  .figure-pair-labels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    text-align: left;
+  }
+}
 ul.figure-legend {
+  container: figure-key / inline-size;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-6);
@@ -174,6 +194,15 @@ ul.figure-legend li {
 .figure-line-burden { border-color: var(--status-danger-text); }
 .figure-line-dashed { border-top-style: dashed; }
 .figure-line-dotted { border-top-style: dotted; }
+@container figure-key (width < 20rem) {
+  ul.figure-legend li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    width: 100%;
+    text-align: left;
+  }
+}
 p.figure-label-note {
   margin: var(--space-3) 0;
   font-size: var(--size-body-sm);

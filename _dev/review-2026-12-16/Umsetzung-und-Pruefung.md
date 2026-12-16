@@ -65,3 +65,14 @@ Der erste [CI-Lauf 49730166693](https://github.com/christaegger-dot/angehoerige-
 | semver | 6.3.1 | 6.3.2 |
 
 Primärbelege: [cross-spawn](https://github.com/advisories/GHSA-w3gc-668g-rf8f), [minimatch](https://github.com/advisories/GHSA-3924-r96c-gp9w), [node-semver](https://github.com/advisories/GHSA-rfgr-cjwv-66j6). Die Warnungen betreffen Entwicklungsabhängigkeiten; es wurde kein Angriff auf die bereitgestellte Website beobachtet oder behauptet. Der anschliessende npm-Audit meldete null bekannte Schwachstellen. Der Browserlauf wird mit diesem korrigierten Lockfile wiederholt.
+
+## Zweiter Browserlauf und gezielte Nachbesserung
+
+Der [CI-Lauf 49730628912](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49730628912) bestand die lokalen Prüfschritte erneut sowie **782 Website- und 225 Werkzeugprüfungen** im Browser. Der zusätzliche Figurenlauf meldete 67 Fehler in 703 Prüfungen; die nachfolgende Druckprüfung wurde dadurch noch nicht ausgeführt.
+
+Die unabhängige Betrachtung von 16 ausgewählten Bildschirmaufnahmen trennte zwei Befundarten:
+
+- Die sofortige Schriftmessung lief teilweise vor dem Abschluss kurzer CSS-Transitions. Dadurch passten gemeldete Schriftgrössen und Positionen nicht zur späteren Bildschirmaufnahme. Das Skript wartet jetzt auf stabile Geometrie und prüft die Verdopplung gegen eine eigene Baseline; die Schwellen bleiben unverändert.
+- Tatsächlich zu enge Beschriftungen in Modul 3, Modul 5, den Details des Aspekte-Werkzeugs und der freiwilligen Säulen-Auswahl wurden für schmale relative Breiten neu angeordnet. Beim Belastungsverlauf verdecken grosse Kreisziffern jetzt nicht mehr die Linien; die nummerierten Auswahltasten bleiben zugänglich. Legenden geben langen Beschriftungen die volle Breite.
+
+Lint und Build des nachgebesserten Stands sind erfolgreich. Der Freigabenachweis wurde mit dem neu gebauten Inhalt abgeglichen: Die begrenzte technische Datenschutzprüfung besteht; die tatsächlichen menschlichen Screenreader-Läufe und das Datum der fachlichen Freigabe bleiben offen. Der erneute Browser- und Drucklauf ist vor dem Abschluss noch auszuwerten.

@@ -49,7 +49,7 @@ function KnotenFigurWrap() {
         Das Bild zeigt einen möglichen Konflikt zwischen Nähe zur erkrankten Person und eigenen Bedürfnissen. Für beides soll Platz sein. Das Bild bewertet weder Ihre Gefühle noch Ihre Entscheidung.
       </figcaption>
       <FigureText visualId="m5-loyalitaetsknoten">
-        <p>Von links führt eine Linie mit der Bezeichnung «Verpflichtung zur anderen Person» zu einem Knoten. Von rechts kommt die Linie «Selbstschutz für sich selbst». Im Knoten treffen beide zusammen. Beide Bedürfnisse sind berechtigt und können in unterschiedliche Richtungen ziehen.</p>
+        <p>Von links führt die durchgezogene Linie «Verpflichtung zur anderen Person» zu einem Knoten. Von rechts kommt die gestrichelte Linie «Selbstschutz für sich selbst». Im Knoten treffen beide zusammen. Beide Bedürfnisse sind berechtigt und können in unterschiedliche Richtungen ziehen.</p>
         <p>Das Bild zeigt einen möglichen inneren Konflikt, keinen festgelegten Ablauf. Es schreibt nicht vor, ob Sie bleiben oder gehen sollen.</p>
       </FigureText>
     </figure>

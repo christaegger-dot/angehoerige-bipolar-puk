@@ -68,9 +68,9 @@ function ZweiLinienFigur() {
   return (
     <figure className="zwei-linien-figure" data-visual-id="m3-zwei-linien" data-visual-type="figure" aria-labelledby="m3-zwei-linien-title" aria-describedby="m3-zwei-linien-text">
       <div className="zwei-linien-stage">
-        <div className="figure-phase-labels" role="group" aria-label="Bildabschnitte von links nach rechts">
-          <span>Ruhe</span><span>Episode</span><span>Druck</span><span>Annäherung</span>
-        </div>
+        <ol className="figure-phase-labels" aria-label="Bildabschnitte von links nach rechts">
+          <li>Ruhe</li><li>Episode</li><li>Druck</li><li>Annäherung</li>
+        </ol>
         <ZweiLinien />
         <ul className="figure-legend" aria-label="Bedeutung der Linien">
           <li><span className="figure-line figure-line-accent" aria-hidden="true" />Erkrankte Person: durchgezogen</li>
