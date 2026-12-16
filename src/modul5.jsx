@@ -7,9 +7,8 @@ import { Icon } from './icon.jsx';
 import { ReadingProgress } from './shared.jsx';
 
 function KnotenFigur() {
-  const w = 560, h = 360;
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="knoten-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="100%" viewBox="0 95 560 170" className="knoten-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <marker id="dotA" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8">
           <circle cx="4" cy="4" r="3" fill="var(--ink)" />
@@ -19,14 +18,8 @@ function KnotenFigur() {
         </marker>
       </defs>
 
-      <text x="40" y="28" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">NÄHE UND EIGENE BEDÜRFNISSE</text>
-
-      <text x="60" y="78" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="14" fill="var(--ink)">Verpflichtung</text>
-      <text x="60" y="96" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0">zur anderen Person</text>
       <path d="M 90,110 C 180,150 240,210 280,240" fill="none" stroke="var(--ink)" strokeWidth="1.5" markerStart="url(#dotA)" />
 
-      <text x="500" y="78" textAnchor="end" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="14" fill="var(--accent)">Selbstschutz</text>
-      <text x="500" y="96" textAnchor="end" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0">für sich selbst</text>
       <path d="M 470,110 C 380,150 320,210 280,240" fill="none" stroke="var(--accent)" strokeWidth="1.5" markerStart="url(#dotB)" />
 
       <g transform="translate(280, 240)">
@@ -35,8 +28,6 @@ function KnotenFigur() {
         <circle cx="0" cy="0" r="3" fill="var(--ink)" />
       </g>
 
-      <text x="280" y="290" textAnchor="middle" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="13" fill="var(--ink-soft)">der Konflikt</text>
-      <text x="280" y="306" textAnchor="middle" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0">beide Bedürfnisse sind berechtigt</text>
     </svg>
   );
 }
@@ -45,7 +36,13 @@ function KnotenFigurWrap() {
   return (
     <figure className="knoten-figure" data-visual-id="m5-loyalitaetsknoten" data-visual-type="illustration" aria-labelledby="m5-loyalitaetsknoten-title" aria-describedby="m5-loyalitaetsknoten-text">
       <div className="knoten-stage">
+        <p className="diagram-label-heading">Nähe und eigene Bedürfnisse</p>
+        <div className="knoten-labels">
+          <p className="diagram-label"><span>Linke Linie</span><strong>Verpflichtung</strong><span>zur anderen Person</span></p>
+          <p className="diagram-label"><span>Rechte Linie</span><strong>Selbstschutz</strong><span>für sich selbst</span></p>
+        </div>
         <KnotenFigur />
+        <p className="knoten-conflict diagram-label"><strong>der Konflikt</strong><span>beide Bedürfnisse sind berechtigt</span></p>
       </div>
       <figcaption>
         <strong id="m5-loyalitaetsknoten-title">Der Loyalitätsknoten.</strong>{' '}

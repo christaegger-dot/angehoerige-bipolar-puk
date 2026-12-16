@@ -74,6 +74,15 @@ function EisbergFigur() {
   );
 }
 
+const HV_SIGNALS = [
+  { key: 'tuer', label: 'Tür' },
+  { key: 'anruf', label: 'Anruf' },
+  { key: 'zeit', label: 'Zeit' },
+  { key: 'medikation', label: 'Medikation' },
+  { key: 'schlaf', label: 'Schlaf' },
+  { key: 'tonfall', label: 'Tonfall' },
+];
+
 function Hypervigilanz() {
   // Editorial illustration: ein zentraler Mensch mit feinen "Aufmerksamkeitsfäden"
   // zu Alltagssignalen — Tür, Telefon, Uhr, Stimme, Tablette, Handy.
@@ -111,13 +120,11 @@ function Hypervigilanz() {
         <rect x="0" y="0" width="22" height="32" />
         <circle cx="17" cy="16" r="1.2" fill="var(--ink)" />
       </g>
-      <text x="71" y="128" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Tür</text>
 
       {/* Telefon oben rechts */}
       <g transform="translate(440 50)" stroke="var(--ink)" strokeWidth="1" fill="none" strokeLinejoin="round">
         <path d="M 4 4 Q 4 0 8 2 L 14 8 Q 16 10 14 14 L 12 18 Q 16 24 22 28 L 26 26 Q 30 24 32 26 L 38 32 Q 40 36 36 36 Q 18 36 4 22 Q 0 8 4 4 Z" />
       </g>
-      <text x="450" y="118" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Anruf</text>
 
       {/* Uhr Mitte rechts */}
       <g transform="translate(440 180)" stroke="var(--ink)" strokeWidth="1" fill="none">
@@ -125,26 +132,22 @@ function Hypervigilanz() {
         <line x1="12" y1="12" x2="12" y2="4" strokeWidth="1" />
         <line x1="12" y1="12" x2="18" y2="14" strokeWidth="1" />
       </g>
-      <text x="452" y="239" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Zeit</text>
 
       {/* Tablette unten rechts */}
       <g transform="translate(400 295)" stroke="var(--ink)" strokeWidth="1" fill="none">
         <ellipse cx="12" cy="6" rx="14" ry="6" />
         <path d="M 12 0 L 12 12" />
       </g>
-      <text x="412" y="342" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Medikation</text>
 
       {/* Schlaf-Indikator unten links — Mond */}
       <g transform="translate(70 270)" stroke="var(--ink)" strokeWidth="1" fill="none">
         <path d="M 18 4 Q 6 6 6 16 Q 6 26 20 26 Q 12 22 12 16 Q 12 8 18 4 Z" />
       </g>
-      <text x="78" y="330" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Schlaf</text>
 
       {/* Stimme links Mitte — Sprechblasen-Welle */}
       <g transform="translate(50 175)" stroke="var(--ink)" strokeWidth="1" fill="none">
         <path d="M 0 8 Q 0 0 8 0 L 18 0 Q 26 0 26 8 L 26 14 Q 26 22 18 22 L 10 22 L 4 28 L 6 22 Q 0 22 0 14 Z" />
       </g>
-      <text x="63" y="239" fontFamily="var(--sans)" fontSize="28" fill="var(--ink)" textAnchor="middle">Tonfall</text>
 
       {/* Zentrale Figur — sehr reduziert, derselbe Stil wie Werkzeug-Illus */}
       <g transform="translate(260 180)">
@@ -165,6 +168,9 @@ function HypervigilanzFigur() {
     <figure className="hv-figure" data-visual-id="m2-hypervigilanz" data-visual-type="illustration" aria-labelledby="m2-hypervigilanz-title" aria-describedby="m2-hypervigilanz-text">
       <div className="hv-stage">
         <Hypervigilanz />
+        <ul className="hv-labels" aria-label="Alltagssignale" role="list">
+          {HV_SIGNALS.map(signal => <li key={signal.key} data-signal={signal.key} className="diagram-label">{signal.label}</li>)}
+        </ul>
       </div>
       <figcaption><strong id="m2-hypervigilanz-title">Viele Signale gleichzeitig wahrnehmen.</strong> Ein Bild dafür, wie erhöhte Wachsamkeit Aufmerksamkeit binden kann.</figcaption>
       <FigureText visualId="m2-hypervigilanz">

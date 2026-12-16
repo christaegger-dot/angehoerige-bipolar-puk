@@ -1,0 +1,34 @@
+{
+  "projekt": "angehoerige-bipolar-puk",
+  "datum": "2026-12-16",
+  "zeitzone": "Europe/Zurich",
+  "modus": "delta",
+  "basis_commit": "b3eeecd474731c27dd74605ea1c95bdce52aa127",
+  "branch": "codex/bipolar-lesbarkeit-2026-12-16",
+  "zielgruppe": "Angehörige von Menschen mit bipolarer Störung",
+  "deployment_geprueft": false,
+  "test_url": "lokaler Produktionsbuild, keine geprüfte Live-URL",
+  "umsetzung": "Sitzung bipolar_status; dokumentierter Abschluss durch root",
+  "unabhaengige_pruefung": {
+    "code": "Sitzung gate_fix, keine Anwendungscode-Edits",
+    "visuell": "Sitzung website_status, keine Anwendungscode-Edits"
+  },
+  "browser": "Chromium 158.0.8127.0, Playwright, headless, Linux",
+  "src_diff_sha256": "422de732895b8fa5e442c24cc14387ce1824dff5eed2dfbf0b5d224f1e7a181e",
+  "release_fingerprint": {
+    "version": 1,
+    "algorithm": "sha256",
+    "sourceSha256": "abf0d5569d3c635ac3bf3aefe24e9cb7bcec04f8085dcfe212abcf83c78ec197",
+    "buildSha256": "010a3bf5909b7e53ccde059a84906f6e385ca1ce5137d6492090cf910917c1f3",
+    "sha256": "dadee5bcdabbcce2e1cd4518b8e1fe10d7c7eb227a98b0cc7d959e03fdcb2133"
+  },
+  "css_sha256": "70d05f9647de12f5da30e35130e20e18825789126efccfa59f195e5d0e330876",
+  "testgrenze": "Kein echter Screenreader-/Gerätetest und keine vollständige neue fachliche oder Profilfreigabe. 782er-Vollbericht vor reiner Farbkorrektur; danach acht gezielte Ansichten und unabhängiger Endstandsvergleich.",
+  "release_nachweispruefung": {
+    "technical_privacy_passed": true,
+    "editorial_passed": false,
+    "screenreader_passed": false,
+    "completed_real_screenreader_runs": 0,
+    "overall_passed": false
+  }
+}

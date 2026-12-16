@@ -162,14 +162,14 @@ Diese Etappe deckt «Absenderin», «Zuständigkeit statt Krisenzugang», «ein 
 | Eine Seite «Impressum und Datenschutz» | umgesetzt in Etappe 5 (`/impressum-datenschutz`, mit dem Punkt der Vorlage zu Links auf andere Websites); «Barrierefreiheit» bleibt eine eigene Seite |
 | Veröffentlichte `404.html` | umgesetzt in Etappe 5; Netlify antwortet für unbekannte Adressen mit Status 404 (am Vorschau-Deploy zu prüfen) |
 | Redaktionsstatus «Fachlich freigegeben am TT.MM.JJJJ» | Format umgesetzt in Etappe 5; bis zur fachlichen Freigabe steht «Entwurf, fachliche Freigabe ausstehend», und die Release-Prüfung blockiert |
-| Keine Unicode-Symbole als Icons | umgesetzt in Etappe 3; offen bleibt der Pfeil in der Achsenbeschriftung der Figur «Belastungsverlauf» |
+| Keine Unicode-Symbole als Icons | umgesetzt in Etappe 3; der verbleibende Achsenpfeil ist seit 16.12.2026 ein Icon neben dem HTML-Text «Zeit» |
 | Ein Fokussystem | umgesetzt in Etappe 3 |
 | Nur semantische Tokens | Alt-Aliasse und Primitiven im App-CSS |
-| Schriftgrade aus der Skala | umgesetzt in Etappe 2 (siehe unten); offen bleiben die Beschriftungen in den SVG-Figuren |
-| Lesetext in Seitenschrift (21 px, schmal 19 px) | umgesetzt für Fliesstext der Module und die Fusszeile; Karten, Listen, Fragen und Handouts stehen weiter in UI-Grösse |
+| Schriftgrade aus der Skala | umgesetzt in Etappe 2; die früheren SVG-Beschriftungen stehen seit 16.12.2026 als HTML in Token-Schriftgrössen |
+| Lesetext in Seitenschrift (21 px, schmal 19 px) | seit 16.12.2026 auch für die Erklärungen in Karten, Listen, Fragen, Werkzeugen und Handouts gezielt umgesetzt; kurze UI-Labels und Quellenmetadaten behalten ihre Stufen |
 | Abstände aus der Skala | umgesetzt in Etappe 4 (siehe unten); offen bleiben Positionen von Markierungen und die Werte des Kits |
 | Keine `style`-Attribute | umgesetzt in Etappe 5; die CSP kommt ohne `'unsafe-inline'` aus. Zur Laufzeit bleibt die gemessene Höhe der Modulnavigation auf dem Telefon als CSS-Variable am Wurzelelement |
-| Visualisierungsplan je Abschnitt, drei Ebenen je Figur | nur der ältere `_dev/PUK-VISUALISIERUNGSPLAN.md` |
+| Visualisierungsplan je Abschnitt, drei Ebenen je Figur | betroffene aktuelle Abschnitte am 16.12.2026 in `_dev/PUK-VISUALISIERUNGSPLAN.md` ergänzt; unabhängige und vollständige Websiteprüfung bleibt offen |
 | Erzwungene Farben, Theme «Hoher Kontrast» | nicht geprüft |
 | Tokenwerte `surface-brand`, `action-accent-bg` | umgesetzt in Etappe 3 (#3C64FF wie im Profil) |
 
@@ -465,8 +465,9 @@ und der neue Punkt zu Links.
 
 - Netlify: Status 404 und die beiden 301-Weiterleitungen am Vorschau-Deploy nachprüfen; die
   Prüfungen hier laufen auf `vite preview`, das `netlify.toml` nicht liest.
-- Im Säulen-Check bricht die Bezeichnung «Beziehungen» in der schmalen Spalte des Ergebnisses
-  mitten im Wort um («Beziehunge / n»), vorher wie nachher.
+- Der frühere Wortumbruch «Beziehunge / n» im Säulen-Check entfällt mit den schmalen
+  Balkenspalten: Seit 16.12.2026 stehen die eigenen Antworten in vier vollständigen
+  Textabschnitten. Berechnete Werte und Rangfolgen sind entfernt.
 
 ## Vorschlag zu den Webadressen (nicht eingebaut)
 

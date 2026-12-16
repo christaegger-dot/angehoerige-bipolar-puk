@@ -1,0 +1,18 @@
+ID;Prüfung;Soll;Ist;Status
+lint;npm run lint;Kein ESLint-Befund;bestanden;bestanden
+unit;npm test;Funktionsvertrag erfüllt;340/340 Tests in 36 Dateien;bestanden
+build;npm run build;Build erfolgreich;Erfolgreich, vorbestehende target-current-Warnung;bestanden
+website;node scripts/audit-website.mjs;Keine offene neue Regression;782 Prüfungen, ein Kontrastbefund, siehe A05-201 und Nachlauf;Befund nachgetestet
+reservoir;Gezielter Nachlauf nach Farbkorrektur;Kontrast, Reflow und Labelgrenzen korrekt;8/8 Ansichten, keine Axe-Verstösse oder Überläufe;bestanden
+tools;node scripts/audit-tools.mjs;Bedienung und Datenfluss korrekt;225/225 Prüfungen vor reiner Farbkorrektur;bestanden
+print;node scripts/audit-print.mjs;Inhalte korrekt ausgegeben;71/71 Prüfungen;bestanden
+independent-content;Quellvergleich gegen b3eeecd;Fragen und Optionen erhalten, Scorelogik entfernt;8 Fragen, 32 Optionen und 4 Bereichenamen wortgleich, keine Scores;bestanden
+independent-flow;Eigener DOM-Komponentenlauf;Fokus, Antwortzuordnung, Neustart, Navigation und Schliessen korrekt;Alle gezielt geprüften Übergänge bestanden;bestanden
+independent-visual;Gerenderte geänderte Figuren, Werkzeuglegenden und alle Ergebnisabschnitte;Lesbar und korrekt zugeordnet;Kein weiterer Befund in den im Prüfumfang genannten Ansichten;bestanden
+privacy-source;Unabhängiger Endstandsvergleich;Keine neue Persistenz, Wiederherstellung oder Übermittlung;Nur Antworttexte statt Scores im flüchtigen Zustand;bestanden
+privacy-browser;Auswertung tatsächlich ausgeführter Speicher-/Netzwerkfälle;Begrenzten bestehenden technischen Scope bestätigen;12 Werkzeug-Privacychecks, 8 Prüfungen externer Laufzeitanfragen, 4 Website-Speicherchecks bestanden;bestanden
+real-at;VoiceOver/NVDA und menschliche Schlussprüfung;Tatsächlich ausgeführte Läufe erforderlich;Nicht durchgeführt, Nachweis bleibt offen;nicht geprüft
+editorial;Fachliche Freigabe;Datum durch Fachstelle;editorial.approvedOn bleibt null;offen
+global-profile;Vollständige neun Prüfstufen nach Profilwechsel;Unabhängige Websiteprüfung;Delta ersetzt diese Prüfung nicht;offen
+live;Live-Deployment;Gesondert zu prüfen;Nicht veröffentlicht/geprüft durch diesen Lauf;nicht geprüft
+release-evidence;verifyReleaseEvidence am endgültigen Build;Datenschutzbindung gültig, offene echte Freigaben blockiert;Privacy bestanden, Editorial und Screenreader weiterhin nicht bestanden;erwartete Sperre bestätigt

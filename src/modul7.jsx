@@ -7,7 +7,7 @@ import { ResponsibilityInline, ReadingProgress } from './shared.jsx';
 import { Icon } from './icon.jsx';
 
 function SaeulenFigur() {
-  const w = 600, h = 400;
+  const w = 600;
   const baseY = 300;
   const topBarY = 130;
   const cols = [
@@ -18,7 +18,7 @@ function SaeulenFigur() {
   ];
 
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="saeulen-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="100%" viewBox="0 110 600 210" className="saeulen-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <pattern id="bar-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
           <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" strokeWidth="0.5" strokeOpacity="0.4" />
@@ -33,7 +33,6 @@ function SaeulenFigur() {
           <rect x={c.x - 22} y={topBarY + 14} width="44" height="6" fill="var(--ink)" />
           <rect x={c.x - 22} y={baseY - 6} width="44" height="6" fill="var(--ink)" />
           <line x1={c.x} y1={topBarY + 24} x2={c.x} y2={baseY - 10} stroke="var(--accent)" strokeWidth="0.6" strokeOpacity="0.5" />
-          <text x={c.x} y={baseY + 54} textAnchor="middle" fontFamily="var(--sans)" fontSize="40" fill="var(--accent)" fontWeight="500">{i + 1}</text>
         </g>
       ))}
 
@@ -47,6 +46,7 @@ function SaeulenFigurWrap() {
     <figure className="saeulen-figure" data-visual-id="m7-stuetzen" data-visual-type="illustration" aria-labelledby="m7-stuetzen-title" aria-describedby="m7-stuetzen-text">
       <div className="saeulen-stage">
         <SaeulenFigur />
+        <div className="saeulen-keys diagram-label" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
       </div>
       <figcaption>
         <strong id="m7-stuetzen-title">Vier mögliche Stützen.</strong>{' '}

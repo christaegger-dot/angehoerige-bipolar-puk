@@ -23,7 +23,9 @@ hier nicht. Die Regeln der umgesetzten Abschnitte prüfen `npm test`,
 ## Status
 
 Stand der Website: Etappen 1 bis 5 des Wechsels auf das Fachstellen-Profil 2026.10.2
-(26. November 2026). Entscheide und geänderte Wortlaute: `_dev/PROFILWECHSEL-2026-10-2.md`.
+(26. November 2026), ergänzt um HTML-Beschriftungen, Leseschrift und Ressourcenreflexion
+vom 16. Dezember 2026. Entscheide und geänderte Wortlaute: `_dev/PROFILWECHSEL-2026-10-2.md`;
+aktualisierte Darstellungen: `_dev/PUK-VISUALISIERUNGSPLAN.md`.
 
 | Stufe | Status | Datum | Geprüft durch | Ergebnis |
 | --- | --- | --- | --- | --- |
@@ -185,12 +187,41 @@ Arbeitsstand vom 26. November 2026, keine Prüfstufe. Geprüft ist nur, was Etap
 
 ## Visualisierungs-Check
 
+### Ergänzende Selbstprüfung · 16. Dezember 2026
+
+Diese Ergänzung dokumentiert die Umsetzung durch die bauende Sitzung. Sie schliesst
+keine unabhängige Prüfstufe. Ausgangspunkt: `b3eeecd` nach PR #75.
+
+| Prüfpunkt | Ergebnis / Beleg |
+| --- | --- |
+| Beschriftungen als mitwachsender HTML-Text | Die bislang als SVG-Text ausgegebenen Wörter und Zahlen in Modulen 2, 3, 4, 5, 7, der Modulillustration 5 sowie Beziehungs- und Belastungsverlauf-Werkzeug stehen in HTML. Keine `<text>`-Elemente bleiben in `src/*.jsx`. SVG-Formen, vorhandene Textfassungen und Kennzeichnungen bleiben erhalten. |
+| Leseschrift für Erklärungen | 78 gezielte Deklarationen in 77 Selektoren auf `--web-size-body` umgestellt (21/19 px). Bildunterschriften, Listen, Antwortaussagen und Handout-Lesetext sind eingeschlossen; Navigation, Quellenmetadaten und kurze Aktionslabels bleiben in den UI-Stufen. |
+| Ressourcenreflexion ohne Scores | Vier benannte Abschnitte geben die gewählten Antworten unter der jeweiligen Frage wieder. Summen, Min/Max-Vergleich, Balkenhöhen und Rangfolgesätze sind entfernt. |
+| Erhalt des Fragenbestands | Quellvergleich mit `main`: 44 Fragen-, Antwort- und Bereichstexte sind wortgleich (8 Fragen, 32 Optionen, 4 Bereichenamen). |
+| Funktionsprüfung | `npm test`: 36 Testdateien, 340 Tests bestanden. Neue Ergebnisprüfung bestätigt vollständige und richtig zugeordnete Antworttexte, keine automatische Bewertung und Übernahme einer geänderten Antwort nach «Frage zurück». Bestehende Fokus-/Doppelklick-Prüfungen bleiben grün. |
+| Lint und Build | `npm run lint` bestanden; `npm run build` bestanden. Bestehende Build-Warnung zum Pseudoselektor `:target-current`; keine neue Build-Abbruchursache. |
+| Website-Prüfung | Vollständiger Lauf: 782 Prüfungen, ein Kontrastbefund beim neuen Reservoir-HTML-Label «Schmal» (4,28:1). Auf den bestehenden dunkleren Farbtoken `--accent-on-sand` korrigiert. Gezielter Nachlauf für Modul 4 bei 320, 360, 768 und 1440 px, jeweils 100/200 % Text: acht Ansichten ohne Axe-Verstoss, Kontrastprüfung bestanden, keine abgeschnittenen Labels oder horizontaler Überlauf. Der ursprüngliche Vollbericht bleibt unverändert unter `qa/output/website-audit.json`; Nachlauf: `qa/output/reservoir-contrast-followup.json`. |
+| Werkzeug- und Druckprüfung | `audit-tools.mjs`: 225 Prüfungen, 0 Befunde (`qa/output/tools.json`). `audit-print.mjs`: 71 von 71 Prüfungen (`qa/output/print/report.json`). Die Browserprüfungen verwendeten Chromium 158; sie belegen keinen realen VoiceOver-/NVDA-Lauf. |
+| Unabhängige Prüfung / Freigabe | Delta durch getrennte Sitzungen nachgeprüft, siehe folgenden Nachtrag. Die vollständigen Prüfstufen, `editorial.approvedOn` und reale Screenreader-Nachweise bleiben offen. |
+
+Neue kurze UI-Wortlaute sind im aktualisierten Visualisierungsplan wörtlich als
+redaktionelle Entwürfe dokumentiert. Daraus wird keine fachliche Freigabe abgeleitet.
+### Unabhängiger Nachtrag zum Delta · 16. Dezember 2026
+
+Die getrennten Sitzungen `gate_fix` (Code und eigener Komponentenlauf) und `website_status` (gerenderte Zielansichten) haben den geprüften Anwendungscode nicht verändert. Sie bestätigen den wortgleichen Erhalt aller acht Fragen, 32 Antwortoptionen und vier Bereichenamen, die vollständige Ergebniszuordnung, Fokus-/Neustart-/Schliesspfade und die lesbaren geänderten Figuren bei schmaler Ansicht und 200 Prozent Schrift. Kein weiterer bestätigter Fehler dieses Deltas bleibt offen. Der Reservoir-Kontrastbefund ist nach dem beschriebenen gezielten Nachlauf abgeschlossen. Geprüfter `src`-Diff: SHA-256 `422de732895b8fa5e442c24cc14387ce1824dff5eed2dfbf0b5d224f1e7a181e`.
+
+Der bestehende begrenzte technische Datenschutzentscheid wurde unabhängig anhand des veränderten flüchtigen Antwortzustands, unveränderter Speicher-/Übermittlungswege und der tatsächlich ausgeführten Prüfungen erneut abgeglichen. Technisches Datum und Fingerprint werden nach dem Endstandsabgleich aktualisiert; keine institutionelle oder Produktionsfreigabe wird ergänzt.
+
+Die abschliessende Release-Nachweisprüfung bestätigt den begrenzten Datenschutzteil. Der Gesamtstatus bleibt nicht bestanden wegen fehlender fachlicher Freigabe und nicht ausgeführter realer Screenreader-Läufe; die Prüfregeln wurden nicht verändert.
+
+Prüfumfang, Quellen, Testmatrix, Kontrastbefund und Grenzen: `audit-results/2026-12-16-lesbarkeit-und-ressourcen/`. Die folgende Checkliste und die neun globalen Prüfstufen bleiben der Auftrag für die vollständige unabhängige Websiteprüfung; dieses begrenzte Delta schliesst sie nicht pauschal.
+
 In Etappe 1 wurde keine Figur gebaut oder geändert. Der Check der ganzen Website nach dem
 Profil 2026.10.2 steht aus; ein Punkt ohne Beleg gilt als nicht geprüft.
 
 | Nr. | Prüfpunkt | Ergebnis | Beleg | Massnahme |
 | --- | --- | --- | --- | --- |
-| 1 | Visualisierungsplan liegt vor; die Seiten entsprechen ihm | nicht geprüft | Es gibt nur `_dev/PUK-VISUALISIERUNGSPLAN.md` vom Oktober 2026, keinen Plan mit einer Zeile je Abschnitt | Prüfsitzung |
+| 1 | Visualisierungsplan liegt vor; die Seiten entsprechen ihm | nicht unabhängig geprüft | `_dev/PUK-VISUALISIERUNGSPLAN.md` enthält seit 16.12.2026 die betroffenen aktuellen Abschnitte; Vollständigkeit über alle Websiteabschnitte bleibt zu prüfen | Prüfsitzung |
 | 2 | Jeder Abschnitt hat eine Zeile im Plan; Begründungen für reinen Text passen zum Inhalt | nicht geprüft | | Prüfsitzung |
 | 3 | Prüffrage je Darstellung konkret beantwortet; die Darstellung zeigt, was die Antwort verspricht | nicht geprüft | | Prüfsitzung |
 | 4 | Jede Figur hat Kernaussage und Erklärtext; die Hauptaussage für Angehörige steht nicht nur in der Vertiefung | nicht geprüft | | Prüfsitzung |
@@ -219,7 +250,7 @@ Einzelheiten stehen in `_dev/PROFILWECHSEL-2026-10-2.md`.
 
 - 14 geänderte Sätze (Nummern durch «Sanität», «Polizei» oder die E-Mail-Adresse ersetzt).
 - Orte des Verweises im Text, auch die drei bewusst ausgelassenen Stellen.
-- Das Werkzeug «Säulen-Check» zählt Punktwerte je Säule (das Profil lässt keine Scores zu); der Selbsttest ist nicht betroffen. Einstieg der Startseite als Situationsnavigator prüfen.
+- Das Werkzeug «Säulen-Check» gibt seit 16.12.2026 die gewählten Antworttexte je Bereich wieder; berechnete Scores und Rangfolgen sind entfernt. Die neue Ergebnisdarstellung und ihre kurzen Texte unabhängig prüfen. Der Selbsttest ist inhaltlich nicht geändert. Einstieg der Startseite als Situationsnavigator prüfen.
 - Etappe 5: Seite «Impressum und Datenschutz»: neuer Kopf, Abschnittstitel und der Punkt «Links auf andere Websites» aus der Vorlage des Profils. Datum der fachlichen Freigabe für den Redaktionsstatus (`src/site-config.js`).
 
 ### W2 Gesamtkohärenz
@@ -245,6 +276,8 @@ Einzelheiten stehen in `_dev/PROFILWECHSEL-2026-10-2.md`.
 - Etappe 4: Abstände nach der Umstellung, besonders der schmalere Textkasten in Handouts auf dem Telefon und der Einstieg auf hohen Bildschirmen (fluide Abstände jetzt bis 96 px).
 
 ### W3 Code-Review
+
+- Ergänzung 16.12.2026: HTML-Beschriftungen und responsive Zuordnung zu den bestehenden SVG-Formen; gezielte Leseschrift-Selektoren; Antworttexte statt Score-Berechnung in `SaeulenCheckTool`; angepasste Verhaltenstests und weiterhin flüchtiger Werkzeugzustand.
 
 - Etappe 5: Klassen statt `style` in `src/puk-website.css`, `ReadingProgress`, Lage der Eisberg-Wörter und Teufelskreis-Knoten im CSS, Plugin für `404.html` in `vite.config.js`, Regeln in `netlify.toml`, CSP ohne `'unsafe-inline'`, Adressen in `src/routes.js` (`MOVED`), Prüfung `editorial` in `scripts/verify-release-evidence.mjs`, Ausschluss von `404.html` im Adapter `scripts/puk-audit/run.mjs`.
 - Etappe 4: Zuordnung der Abstände (Skript-Ergebnis in vier Stylesheets, 638 Deklarationen), Ausnahmenliste in `src/test/spacing-scale.test.js`, eigene Abstände der Quellenangaben, entfernte Initialen-Regel und Altaliasse `--space-7`/`--space-9`.

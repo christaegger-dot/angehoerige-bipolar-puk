@@ -1,5 +1,55 @@
 # Visualisierungsplan und Langform-Abgleich
 
+## Aktualisierung der betroffenen Abschnitte · 16. Dezember 2026
+
+Ausgangspunkt ist `main` nach PR #75 (`b3eeecd`). Die folgende Tabelle beschreibt die
+technische Überarbeitung der Lesbarkeit und Ressourcenreflexion im Auftrag der
+Projektverantwortlichen. Es ist die Selbstprüfung der bauenden Sitzung, keine fachliche
+Freigabe und kein unabhängiger Visualisierungs- oder Verständlichkeitstest. Das
+Fachstellen-Profil **2026.10.2** gilt. Die historischen Krisenzugänge im weiter unten
+erhaltenen Oktober-Plan beschreiben einen früheren Stand; sie werden nicht wieder eingebaut.
+
+SVG enthält jetzt die Formen und Linien; alle bisherigen Textbeschriftungen stehen in
+HTML und verwenden die Schrift-Tokens. Titel, fiktive Beispiele, Modellgrenzen und
+vollständige `FigureText`-Fassungen bleiben erhalten. Die Kurven, der Knoten, die
+Aufmerksamkeitsverbindungen und die vier Stützen behalten ihre inhaltliche Aussage.
+Der Plan legt keine zusätzliche Mindestzahl von Bildern fest.
+
+| Abschnitt / Darstellung | Prüffrage und Kernaussage | Umsetzung und Erklärtext | Schmale Ansicht / grosse Schrift | Quelle, Grenze und Status |
+| --- | --- | --- | --- | --- |
+| Modul 2, `s3`, `m2-hypervigilanz` | Wie kann Aufmerksamkeit an vielen Alltagssignalen gleichzeitig gebunden sein? | Person, sechs Signale und ihre Verbindungen bleiben als Grafik. Tür, Anruf, Zeit, Medikation, Schlaf und Tonfall stehen als HTML an den bisherigen Orten. Die vorhandene Textfassung erklärt die Verbindung zur Person. | Unter 24 rem Darstellungsbreite stehen die sechs Namen vollständig im normalen Textfluss unter dem Bild. | Eigene didaktische Darstellung; kein Überwachungsauftrag, kein fester Ablauf. Fachfreigabe weiterhin ausstehend. |
+| Modul 3, `s1`, `m3-zwei-linien` | Wie können sich die Erfahrungen zweier Personen unterscheiden? | Die bestehende durchgezogene und gestrichelte Kurve bleibt. HTML benennt die Bildabschnitte, beide Linien und den leichten Versatz am Ende. Die sichtbare Textfassung bleibt vollständig. | Die Namen der Bildabschnitte und die Legende können umbrechen; sie werden nicht mit dem SVG verkleinert. | Fiktives Beispiel, keine Zeit- oder Belastungsmessung, keine feste Phasenfolge oder Prognose. Neue kurze Beschriftungen sind redaktioneller Entwurf. |
+| Modul 4, `s2`, `m4-reservoir` | Welche unterschiedlichen Beschreibungen können beim Benennen der eigenen Kraft helfen? | Behälter, fiktive Füllhöhe und Zuordnungslinien bleiben. Die fünf Bezeichnungen sind HTML; die vollständigen Erläuterungen stehen weiterhin in der Textfassung. | Unter 24 rem stehen die Bezeichnungen in derselben Reihenfolge im Textfluss unter dem Bild. | Fiktive Metapher ohne geprüfte Schwellen für Belastung oder Dringlichkeit. Fachfreigabe weiterhin ausstehend. |
+| Modul 5, `s2`, `m5-loyalitaetsknoten` | Wie können Zuwendung und Selbstschutz gleichzeitig berechtigt sein? | Beide Äste und der gemeinsame Knoten bleiben. HTML bezeichnet linke und rechte Linie, Verpflichtung, Selbstschutz und den Konflikt. Die alte Aussage und Textfassung bleiben vollständig. | Die beiden Beschriftungsgruppen wechseln bei geringer Breite untereinander; «Linke Linie» und «Rechte Linie» erhalten die Zuordnung. | Eigene Metapher, keine Vorgabe zum Bleiben oder Gehen. Die beiden Richtungslabels sind redaktioneller Entwurf. |
+| Modul 7, `s4`, `m7-stuetzen` | Welche unterschiedlichen Ressourcen können im eigenen Leben tragen? | Das Tragwerk und die vier Stützen bleiben; Nummern stehen als HTML unter dem Bild. Die vorhandene nummerierte Textfassung mit Körper, Beziehungen, eigener Welt und fachlichem Halt bleibt erhalten. | Die kurzen Nummern wachsen als HTML mit; die vollständigen Bereichsnamen stehen in der umbrechenden Textfassung. | Eigene Metapher ohne gemessene Tragfähigkeit oder geprüfte Mindestzahl. Fachfreigabe weiterhin ausstehend. |
+| Modulillustration 5 | Welche zwei Perspektiven gehören zum inneren Konflikt? | Die bereits vorhandenen Wörter «er/sie» und «ich» stehen oberhalb der unveränderten Pfeilillustration als HTML. | Schrift mindestens in der Caption-Stufe, unabhängig von der SVG-Skalierung. | Redaktionelle Einstiegsillustration; kein neues Erklärmodell. |
+| Werkzeug «Wenn Belastung Gespräche verändert» | Welche Erfahrungen möchte die Person selbst anschauen? | «Vier Aspekte / Frei auswählbar» steht als HTML zwischen den vorhandenen vier Auslösern. Auswahl, Erklärtexte und Bedienung bleiben erhalten. | Der vorhandene Container-Fallback ordnet den Mitteltext und die Auslöser im Textfluss an. | Vier frei wählbare Erfahrungen; kein Test und keine feste Reihenfolge. |
+| Werkzeug «Belastungsverlauf» | Welche unterschiedlichen, fiktiven Verläufe sind dargestellt? | Die bisherigen Kurven bleiben. Achsenbegriffe, A/B/C-Legende, Krankheitsverlauf und Markerzahlen sind HTML. Die drei auswählbaren Erfahrungen und die gesamte Einordnung bleiben erhalten. | Legende und Achsenbeschriftung umbrechen ausserhalb des Zeichenfelds; Zahlen wachsen mit der Schrift. | Fiktive Beispiele ohne Zeitmassstab oder Wirksamkeitsnachweis. Keine neue Aussage zur Behandlung. |
+| Werkzeug «Säulen-Check», Ergebnis | Was hat die Person in jedem der vier Bereiche selbst angegeben? | Alle acht Fragen und alle 32 Antwortoptionen bleiben wortgleich. Vier Abschnitte zeigen die acht gewählten Antworttexte bei der jeweiligen Frage. Berechnete Punkte, Balken und Rangfolgen entfallen. | Abschnitte und Frage-Antwort-Paare haben natürliche Höhe und volle Textbreite. | Persönliche Reflexion, keine klinische Auswertung. Die beiden neuen Ergebnisabsätze sind redaktioneller Entwurf; keine Fachfreigabe behauptet. |
+| Lesetext in Modul-Vergleichen, Listen, Karten, Fragen, Werkzeugerklärungen und Handouts | Kann die Erklärung auch bei kleinen oder vergrösserten Ansichten gelesen werden? | 78 vorhandene CSS-Deklarationen in 77 ausdrücklich ausgewählten Selektoren verwenden `--web-size-body` (21 px, unter 760 px 19 px). Erklärende Bildunterschriften gehören dazu. | Vorhandene Umbrüche und natürliche Höhen bleiben; die Breitenprüfung gehört zur technischen Selbstprüfung. | Reine Darstellungsänderung. Kurze Navigation, Quellenmetadaten und Aktionslabels behalten ihre UI-Stufen. |
+
+### Neue kurze Wortlaute
+
+Als redaktionelle Entwürfe dokumentiert, ohne fachliche Abnahme einzutragen:
+
+- «Bildabschnitte von links nach rechts»; «Leichter Versatz am Ende.»
+- «Linke Linie» und «Rechte Linie».
+- Zugängliche Gruppenbezeichnungen: «Alltagssignale», «Beschreibungen von oben nach unten»
+  und «Verläufe im Bild».
+- «Hier sehen Sie Ihre Antworten in vier Bereichen. Was möchten Sie bewahren, und wo
+  wünschen Sie sich Unterstützung?»
+- «Sie entscheiden, welcher Bereich für Sie gerade wichtig ist. Ihre Antworten sind eine
+  Momentaufnahme.»
+
+Bestehende Kennzeichnungen, Modellgrenzen, Fragen, Antwortoptionen, Quellenzuordnungen
+und Hilfshinweise wurden nicht gekürzt. Die geänderten Risikostellen wurden anschliessend
+durch eine getrennte Sitzung visuell nachgeprüft; kein zusätzlicher Blocker. Der vollständige
+Visualisierungs-Check der Website, die Vollständigkeitsprüfung des Plans über alle Abschnitte
+und die bisherigen Freigabestufen bleiben offen. Umfang und Grenzen der Delta-Prüfung stehen
+im `PRUEFBERICHT.md` und unter `audit-results/2026-12-16-lesbarkeit-und-ressourcen/`.
+
+## Historischer Plan · 5. Oktober 2026
+
 Stand: **5. Oktober 2026**. Technische und redaktionelle Bestandsprüfung: **Codex**. Vorgesehene Inhaltsverantwortung: **Ch. Egger**, bereits im Projekt genannt. Fachliche Prüfung, Kommunikationsfreigabe der Sicherheitsvariante und Freigabe der Zeichnungen sind **nicht dokumentiert**. Dieser Plan und die technischen Anpassungen stellen keine solche Freigabe dar.
 
 Grundlage: vom Nutzer bereitgestelltes **PUK Website Kit 1.10.1-r4**, `guidelines/web-pattern-psychoeducation-longform.prompt.md`, `guidelines/visual-strategy-longform.prompt.md`, `templates/website/longform-pattern.json` und `templates/website/profile.json#safetyAccess`. Die Langformregel ist laut Kit ein systemeigenes Webmuster, keine zusätzliche offizielle PUK-CD-Vorgabe. Die Quellen medizinischer und rechtlicher Aussagen bleiben die bereits im Projekt zugeordneten Quellen; das Designkit ist keine medizinische Quelle.

@@ -6,15 +6,16 @@ import { navHandler, navHref } from './nav-handler.js';
 import { Icon } from './icon.jsx';
 import { ReadingProgress } from './shared.jsx';
 
+const RESERVOIR_STAGES = [
+  { from: 95, to: 100, key: 'voll', label: 'Voll', labelY: 50 },
+  { from: 70, to: 95, key: 'getragen', label: 'Getragen', labelY: 115 },
+  { from: 35, to: 70, key: 'schmal', label: 'Schmal', labelY: 180 },
+  { from: 12, to: 35, key: 'reserve', label: 'Reserve', labelY: 255 },
+  { from: 0, to: 12, key: 'notlage', label: 'Kaum Kraft', labelY: 330 },
+];
+
 function Reservoir() {
   const w = 560, h = 380;
-  const stages = [
-    { from: 95, to: 100, key: 'voll', label: 'Voll', labelY: 50 },
-    { from: 70, to: 95, key: 'getragen', label: 'Getragen', labelY: 115 },
-    { from: 35, to: 70, key: 'schmal', label: 'Schmal', labelY: 180 },
-    { from: 12, to: 35, key: 'reserve', label: 'Reserve', labelY: 255 },
-    { from: 0, to: 12, key: 'notlage', label: 'Kaum Kraft', labelY: 330 },
-  ];
   const top = 50, bot = 320;
   const yFor = (val) => bot - ((val / 100) * (bot - top));
 
@@ -35,19 +36,15 @@ function Reservoir() {
       </g>
 
       <g>
-        {stages.map((s, i) => {
+        {RESERVOIR_STAGES.map((s, i) => {
           const yMid = (yFor(s.from) + yFor(s.to)) / 2;
           const yHi = yFor(s.to);
-          const isCurrent = s.key === 'schmal';
           return (
             <g key={s.key}>
               {i > 0 && (
                 <line x1="100" y1={yHi} x2="180" y2={yHi} stroke="var(--paper-edge)" strokeWidth="1" strokeDasharray="2 3" />
               )}
               <path d={`M 180 ${yMid} L 205 ${yMid} L 225 ${s.labelY - 12}`} fill="none" stroke="var(--ink-mute)" strokeWidth="1" />
-              <text x="240" y={s.labelY} fontFamily="var(--sans)" fontSize="36" fontWeight={isCurrent ? '500' : '400'} fill={isCurrent ? 'var(--accent)' : 'var(--ink)'}>
-                {s.label}
-              </text>
             </g>
           );
         })}
@@ -61,6 +58,9 @@ function ReservoirFigur() {
     <figure className="reservoir-figure" data-visual-id="m4-reservoir" data-visual-type="figure" aria-labelledby="m4-reservoir-title" aria-describedby="m4-reservoir-text">
       <div className="reservoir-stage">
         <Reservoir />
+        <ol className="reservoir-labels" aria-label="Beschreibungen von oben nach unten" role="list">
+          {RESERVOIR_STAGES.map(stage => <li key={stage.key} data-level={stage.key} className="diagram-label">{stage.label}</li>)}
+        </ol>
       </div>
       <figcaption>
         <strong id="m4-reservoir-title">Das Kraft-Reservoir.</strong>{' '}

@@ -1,0 +1,8 @@
+Quelle;Stand;Verwendung
+https://github.com/christaegger-dot/angehoerige-bipolar-puk/commit/b3eeecd474731c27dd74605ea1c95bdce52aa127;Basis nach PR #75;Inhaltserhalt und Quellvergleich
+_dev/PROFILWECHSEL-2026-10-2.md;2026.10.2, aktualisiert16.12.2026;Beauftragte technische Restarbeiten und globale Prüfstufen
+_dev/PUK-VISUALISIERUNGSPLAN.md;16.12.2026;Figuren, Modellgrenzen und neue Wortlaute
+_dev/DATENSCHUTZ-ENTSCHEID-2026-10-06.md;Abgleich16.12.2026;Begrenzter technischer Scope und Neubindung
+scripts/audit-website.mjs und scripts/audit-tools.mjs;Unverändert gegen Basis;Tatsächlicher Browser-Prüfumfang und Grenzen
+scripts/verify-release-evidence.mjs;Unverändert gegen Basis;Versionsbindung und weiterhin erforderliche Release-Nachweise
+src-Diff gegen Basis;422de732895b8fa5e442c24cc14387ce1824dff5eed2dfbf0b5d224f1e7a181e;Unabhängig geprüfter Anwendungscode

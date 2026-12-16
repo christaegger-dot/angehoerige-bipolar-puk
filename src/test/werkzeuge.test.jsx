@@ -373,49 +373,60 @@ describe('fachreview safety regressions', () => {
 });
 
 
-it('completes the resource reflection with finite values and without health reassurance', () => {
-  render(<TOOL_COMPONENTS.saeulen onClose={() => {}} onNavigate={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: /beginnen/i }));
-  for (let i = 0; i < 8; i++) {
-    const options = document.querySelectorAll('.selbsttest-opt');
-    fireEvent.click(options[0]);
-  }
-  const dialog = screen.getByRole('dialog', { name: 'Säulen-Check' });
-  expect(dialog).not.toHaveTextContent('NaN');
-  expect(dialog).not.toHaveTextContent('undefined');
-  expect(dialog).toHaveTextContent('Die Darstellung kann nicht zeigen, ob gesundheitlich alles in Ordnung ist.');
-});
-
-describe('resource reflection comparisons', () => {
+describe('resource reflection answers', () => {
   function completeReflection(optionIndices) {
     render(<TOOL_COMPONENTS.saeulen onClose={() => {}} onNavigate={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: /beginnen/i }));
+    const selected = [];
     for (const index of optionIndices) {
-      fireEvent.click(document.querySelectorAll('.selbsttest-opt')[index]);
+      const option = document.querySelectorAll('.selbsttest-opt')[index];
+      selected.push(option.textContent);
+      fireEvent.click(option);
     }
-    return screen.getByRole('region', { name: 'Einordnung Ihrer Antworten' });
+    return { dialog: screen.getByRole('dialog', { name: 'Säulen-Check' }), selected };
   }
 
-  it('does not single out a strongest or weakest area when all four are equal', () => {
-    const reflection = completeReflection([0, 0, 0, 0, 0, 0, 0, 0]);
-    expect(reflection).toHaveTextContent('in allen vier Bereichen gleich hoch');
-    expect(within(reflection).queryByText('Fachlicher Halt', { exact: true })).not.toBeInTheDocument();
-    expect(within(reflection).queryByText('Körper', { exact: true })).not.toBeInTheDocument();
+  it('shows every chosen answer verbatim in its own resource area', () => {
+    const { dialog, selected } = completeReflection([0, 1, 2, 1, 3, 0, 2, 3]);
+    const areas = ['Körper', 'Beziehungen', 'Eigene Welt', 'Fachlicher Halt'];
+    areas.forEach((name, index) => {
+      const area = within(dialog).getByRole('region', { name });
+      expect([...area.querySelectorAll('dd')].map(answer => answer.textContent)).toEqual(selected.slice(index * 2, index * 2 + 2));
+      expect(area.querySelectorAll('dt')).toHaveLength(2);
+    });
+    expect(dialog).toHaveTextContent('Die Darstellung kann nicht zeigen, ob gesundheitlich alles in Ordnung ist.');
   });
 
-  it('keeps every equally rated area visible in a partial tie', () => {
-    const reflection = completeReflection([0, 0, 0, 0, 3, 3, 3, 3]);
-    expect(within(reflection).getByText('Eigene Welt, Fachlicher Halt', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).getByText('Körper, Beziehungen', { exact: true })).toBeInTheDocument();
-    expect(reflection).toHaveTextContent('ihre Reihenfolge ist keine Rangfolge');
+  it.each([[0, 0, 0, 0, 0, 0, 0, 0], [3, 3, 3, 3, 3, 3, 3, 3]])('keeps the chosen answers without turning them into a rating: %s', (...indices) => {
+    const { dialog, selected } = completeReflection(indices);
+    expect([...dialog.querySelectorAll('dd')].map(answer => answer.textContent)).toEqual(selected);
+    expect(dialog).not.toHaveTextContent(/\d+\s*\/\s*\d+/);
+    expect(dialog).not.toHaveTextContent(/stärkste|schwächste|gleich hoch|weniger Raum|mehr Raum/);
+    expect(dialog).toHaveTextContent('Sie entscheiden, welcher Bereich für Sie gerade wichtig ist.');
   });
 
-  it('identifies unique lower and higher areas from the chosen answers', () => {
-    const reflection = completeReflection([0, 0, 1, 1, 3, 3, 2, 2]);
-    expect(within(reflection).getByText('Eigene Welt', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).getByText('Körper', { exact: true })).toBeInTheDocument();
-    expect(within(reflection).queryByText('Fachlicher Halt', { exact: true })).not.toBeInTheDocument();
-    expect(within(reflection).queryByText('Beziehungen', { exact: true })).not.toBeInTheDocument();
-    expect(reflection).not.toHaveTextContent('gleich hoch');
+  it('uses the replacement answer after going back to an earlier question', () => {
+    render(<TOOL_COMPONENTS.saeulen onClose={() => {}} onNavigate={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /beginnen/i }));
+    fireEvent.click(document.querySelectorAll('.selbsttest-opt')[0]);
+    fireEvent.click(document.querySelectorAll('.selbsttest-opt')[2]);
+    fireEvent.click(screen.getByRole('button', { name: /frage zurück/i }));
+    fireEvent.click(document.querySelectorAll('.selbsttest-opt')[1]);
+    for (let i = 0; i < 6; i++) fireEvent.click(document.querySelectorAll('.selbsttest-opt')[0]);
+    const body = screen.getByRole('region', { name: 'Körper' });
+    expect(body).toHaveTextContent('Etwas — wenn es sich ergeben hat');
+    expect(body).not.toHaveTextContent('Wenig — meist nur das Nötigste');
   });
+});
+
+it('keeps the load-curve legend readable outside the SVG when alternatives are shown', () => {
+  render(<TOOL_COMPONENTS.belastungsverlauf onClose={() => {}} onNavigate={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Weitere mögliche Verläufe' }));
+  const legend = screen.getByRole('list', { name: 'Verläufe im Bild' });
+  for (const label of ['Krankheitsverlauf', 'A: länger belastet', 'B: erneute Erholung', 'C: weitgehend stabil']) {
+    const text = within(legend).getByText(label);
+    expect(text).toBeVisible();
+    expect(text.closest('svg')).toBeNull();
+  }
+  expect(screen.getByRole('img', { name: /Möglicher Belastungsverlauf/ }).querySelector('text')).toBeNull();
 });

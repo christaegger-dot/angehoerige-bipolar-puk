@@ -432,19 +432,19 @@ const SAEULEN_DEF = [
       {
         q: 'Wie ist Ihr Schlaf in den letzten zwei Wochen?',
         opts: [
-          { label: 'Erholsam — meist gut durchgeschlafen', score: 3 },
-          { label: 'Meist in Ordnung, aber mit unruhigen Nächten', score: 2 },
-          { label: 'Oberflächlich — ich werde oft wach', score: 1 },
-          { label: 'Gestört — kaum Erholung', score: 0 },
+          { label: 'Erholsam — meist gut durchgeschlafen' },
+          { label: 'Meist in Ordnung, aber mit unruhigen Nächten' },
+          { label: 'Oberflächlich — ich werde oft wach' },
+          { label: 'Gestört — kaum Erholung' },
         ],
       },
       {
         q: 'Wie viel Bewegung oder Pause hatten Sie diese Woche?',
         opts: [
-          { label: 'Regelmässig — bewusst eingeplant', score: 3 },
-          { label: 'Etwas — wenn es sich ergeben hat', score: 2 },
-          { label: 'Wenig — meist nur das Nötigste', score: 1 },
-          { label: 'Gar nicht', score: 0 },
+          { label: 'Regelmässig — bewusst eingeplant' },
+          { label: 'Etwas — wenn es sich ergeben hat' },
+          { label: 'Wenig — meist nur das Nötigste' },
+          { label: 'Gar nicht' },
         ],
       },
     ],
@@ -457,19 +457,19 @@ const SAEULEN_DEF = [
       {
         q: 'Wie regelmässig haben Sie Kontakt zu Menschen, bei denen die Erkrankung nicht im Vordergrund steht?',
         opts: [
-          { label: 'Mehrfach pro Woche', score: 3 },
-          { label: 'Wöchentlich', score: 2 },
-          { label: 'Alle paar Wochen', score: 1 },
-          { label: 'Kaum noch', score: 0 },
+          { label: 'Mehrfach pro Woche' },
+          { label: 'Wöchentlich' },
+          { label: 'Alle paar Wochen' },
+          { label: 'Kaum noch' },
         ],
       },
       {
         q: 'Gibt es jemanden, mit dem Sie auch über Schweres sprechen können?',
         opts: [
-          { label: 'Ja, mehrere Personen', score: 3 },
-          { label: 'Eine Person', score: 2 },
-          { label: 'Eher nicht — ich behalte vieles für mich', score: 1 },
-          { label: 'Niemand', score: 0 },
+          { label: 'Ja, mehrere Personen' },
+          { label: 'Eine Person' },
+          { label: 'Eher nicht — ich behalte vieles für mich' },
+          { label: 'Niemand' },
         ],
       },
     ],
@@ -482,19 +482,19 @@ const SAEULEN_DEF = [
       {
         q: 'Haben Sie Aktivitäten, die nichts mit der Erkrankung zu tun haben?',
         opts: [
-          { label: 'Ja, regelmässig', score: 3 },
-          { label: 'Manchmal', score: 2 },
-          { label: 'Selten', score: 1 },
-          { label: 'Kaum bis gar nicht', score: 0 },
+          { label: 'Ja, regelmässig' },
+          { label: 'Manchmal' },
+          { label: 'Selten' },
+          { label: 'Kaum bis gar nicht' },
         ],
       },
       {
         q: 'Gibt es eine Zeit oder einen Ort, der nur Ihnen gehört?',
         opts: [
-          { label: 'Ja, fest verankert', score: 3 },
-          { label: 'Manchmal — wenn ich es schaffe', score: 2 },
-          { label: 'Selten', score: 1 },
-          { label: 'Nicht wirklich', score: 0 },
+          { label: 'Ja, fest verankert' },
+          { label: 'Manchmal — wenn ich es schaffe' },
+          { label: 'Selten' },
+          { label: 'Nicht wirklich' },
         ],
       },
     ],
@@ -507,19 +507,19 @@ const SAEULEN_DEF = [
       {
         q: 'Ist passende Unterstützung für Ihre eigenen Anliegen erreichbar und für Sie ausreichend?',
         opts: [
-          { label: 'Ja, erreichbar und ausreichend — bei Bedarf', score: 3 },
-          { label: 'Teilweise — ich wünsche mir mehr Unterstützung', score: 2 },
-          { label: 'Ich bin unsicher, welche Hilfe passen würde', score: 1 },
-          { label: 'Keine passende Hilfe erreichbar', score: 0 },
+          { label: 'Ja, erreichbar und ausreichend — bei Bedarf' },
+          { label: 'Teilweise — ich wünsche mir mehr Unterstützung' },
+          { label: 'Ich bin unsicher, welche Hilfe passen würde' },
+          { label: 'Keine passende Hilfe erreichbar' },
         ],
       },
       {
         q: 'Kennen Sie eine Anlaufstelle, an die Sie sich bei Bedarf wenden würden?',
         opts: [
-          { label: 'Ja, ich weiss wohin', score: 3 },
-          { label: 'Ungefähr — ich müsste nachsehen', score: 2 },
-          { label: 'Eher nicht', score: 1 },
-          { label: 'Nein, ich kenne noch keine passende Anlaufstelle', score: 0 },
+          { label: 'Ja, ich weiss wohin' },
+          { label: 'Ungefähr — ich müsste nachsehen' },
+          { label: 'Eher nicht' },
+          { label: 'Nein, ich kenne noch keine passende Anlaufstelle' },
         ],
       },
     ],
@@ -529,19 +529,19 @@ const SAEULEN_DEF = [
 // Hoist: alle Fragen einmal flatten, statt per Render.
 const SAEULEN_ALL_QUESTIONS = SAEULEN_DEF.flatMap((s) =>
   s.questions.map((q) => ({ saeule: s.key, ...q }))
-);
+).map((q, answerIndex) => ({ ...q, answerIndex }));
 const SAEULEN_BY_KEY = Object.fromEntries(SAEULEN_DEF.map((s) => [s.key, s]));
 
 function SaeulenCheckTool({ onClose, onNavigate }) {
   const [phase, setPhase] = React.useState('intro'); // intro | running | result
-  const [answers, setAnswers] = React.useState([]); // flat array of scores
+  const [answers, setAnswers] = React.useState([]); // selected answer texts, in question order
   const stepRef = useToolStepFocus(`${phase}-${answers.length}`);
 
 
   const start  = () => { setAnswers([]); setPhase('running'); };
-  const answer = (score, event) => {
+  const answer = (label, event) => {
     if (event.detail > 1) return;
-    const next = [...answers, score];
+    const next = [...answers, label];
     setAnswers(next);
     if (next.length === SAEULEN_ALL_QUESTIONS.length) setPhase('result');
   };
@@ -550,23 +550,6 @@ function SaeulenCheckTool({ onClose, onNavigate }) {
   const qIdx = answers.length;
   const cur  = SAEULEN_ALL_QUESTIONS[qIdx];
   const curSaeule = cur && SAEULEN_BY_KEY[cur.saeule];
-
-  // Pillar scores nur in der Ergebnisphase berechnen.
-  let saeuleScores = null, leastRoom = [], mostRoom = [];
-  if (phase === 'result') {
-    saeuleScores = SAEULEN_DEF.map((s) => {
-      const total = answers.reduce(
-        (sum, score, i) => SAEULEN_ALL_QUESTIONS[i].saeule === s.key ? sum + score : sum,
-        0
-      );
-      return { ...s, score: total, max: s.questions.length * 3 };
-    });
-    const proportions = saeuleScores.map(s => s.score / s.max);
-    const minimum = Math.min(...proportions);
-    const maximum = Math.max(...proportions);
-    leastRoom = saeuleScores.filter(s => s.score / s.max === minimum);
-    mostRoom = saeuleScores.filter(s => s.score / s.max === maximum);
-  }
 
   return (
     <ToolOverlay onClose={onClose} ariaLabel="Säulen-Check" cardClass="selbsttest-card">
@@ -593,7 +576,7 @@ function SaeulenCheckTool({ onClose, onNavigate }) {
             <h2 ref={stepRef} tabIndex={-1} className="selbsttest-q">{cur.q}</h2>
             <div className="selbsttest-options">
               {cur.opts.map((o, i) => (
-                <button key={i} className="selbsttest-opt" onClick={(event) => answer(o.score, event)}>
+                <button key={i} className="selbsttest-opt" onClick={(event) => answer(o.label, event)}>
                   {o.label}
                 </button>
               ))}
@@ -609,37 +592,28 @@ function SaeulenCheckTool({ onClose, onNavigate }) {
             <div className="selbsttest-zone">
               <span className="selbsttest-zone-kicker">Ihre Einschätzungen jetzt</span>
               <h2 ref={stepRef} tabIndex={-1}>Meine Ressourcen</h2>
-              <p className="selbsttest-zone-sub">Die Höhe der Balken fasst Ihre Antworten vereinfacht zusammen. Sie zeigt keinen gemessenen Wert Ihrer Belastbarkeit.</p>
+              <p className="selbsttest-zone-sub">Hier sehen Sie Ihre Antworten in vier Bereichen. Was möchten Sie bewahren, und wo wünschen Sie sich Unterstützung?</p>
             </div>
 
-            <div className="saeulen-result">
-              {saeuleScores.map((s) => {
-                const pct = (s.score / s.max) * 100;
-                return (
-                  <div className="saeulen-result-col" key={s.key}>
-                    <div className="saeulen-result-bar-wrap">
-                      <svg className="saeulen-result-bar" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <rect x="20" y={100 - Math.max(pct, 6)} width="60" height={Math.max(pct, 6)} />
-                      </svg>
-                    </div>
-                    <div className="saeulen-result-label">{s.label}</div>
-                    <div className="saeulen-result-score">{s.score}/{s.max}</div>
-                  </div>
-                );
-              })}
+            <div className="saeulen-reflection">
+              {SAEULEN_DEF.map((s) => (
+                <section key={s.key} className="saeulen-reflection-section" aria-labelledby={`resource-${s.key}`}>
+                  <h3 id={`resource-${s.key}`}>{s.label}</h3>
+                  <dl className="saeulen-reflection-answers">
+                    {SAEULEN_ALL_QUESTIONS.filter(q => q.saeule === s.key).map(q => (
+                      <React.Fragment key={q.q}>
+                        <dt>{q.q}</dt>
+                        <dd>{answers[q.answerIndex]}</dd>
+                      </React.Fragment>
+                    ))}
+                  </dl>
+                </section>
+              ))}
             </div>
 
             <section aria-label="Einordnung Ihrer Antworten">
               <p className="selbsttest-body">
-                {leastRoom.length === SAEULEN_DEF.length ? (
-                  <>Ihre Einschätzungen sind in allen vier Bereichen gleich hoch. Es gibt keine stärkste oder schwächste Säule. Welchen Bereich möchten Sie näher anschauen?</>
-                ) : (
-                  <>
-                    Nach Ihren Antworten gibt es derzeit weniger Raum für <strong className="saeulen-emphasis">{leastRoom.map(s => s.label).join(', ')}</strong> und mehr für <strong className="saeulen-emphasis">{mostRoom.map(s => s.label).join(', ')}</strong>.
-                    {(leastRoom.length > 1 || mostRoom.length > 1) && <> Gleich hoch eingeschätzte Bereiche stehen nebeneinander; ihre Reihenfolge ist keine Rangfolge.</>}
-                    {' '}Was möchten Sie bewahren, und wo wünschen Sie sich Unterstützung? Sie entscheiden, welcher Bereich für Sie gerade wichtig ist.
-                  </>
-                )}
+                Sie entscheiden, welcher Bereich für Sie gerade wichtig ist. Ihre Antworten sind eine Momentaufnahme.
               </p>
               <p className="selbsttest-body">Kleine Schritte können helfen. Bei starker oder anhaltender Belastung brauchen Sie möglicherweise zusätzliche Entlastung und fachliche Hilfe. Die Darstellung kann nicht zeigen, ob gesundheitlich alles in Ordnung ist.</p>
             </section>
@@ -1236,15 +1210,7 @@ function EeKreislaufTool({ onClose, onNavigate }) {
         <p className="ee-intro">Hier finden Sie vier mögliche Erfahrungen, mit denen Sie Ihre eigene Belastung anschauen können. Sie sind keine Testfragen und geben keine feste Reihenfolge vor. Wählen Sie, was Sie wiedererkennen.</p>
 
         <div className="ee-stage">
-          <svg viewBox="0 0 400 400" className="ee-svg" aria-hidden="true">
-            {/* Vier unabhängig auswählbare Aspekte ohne gerichtete Folge. */}
-            <text x="200" y="195" textAnchor="middle" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="14" fill="var(--ink-mute)">
-              Vier Aspekte
-            </text>
-            <text x="200" y="215" textAnchor="middle" fontFamily="var(--sans)" fontSize="10" letterSpacing="0" fill="var(--ink-mute)">
-              FREI AUSWÄHLBAR
-            </text>
-          </svg>
+          <p className="ee-center diagram-label"><span>Vier Aspekte</span><span>Frei auswählbar</span></p>
 
           {EE_ASPEKTE.map((p) => (
             <button
@@ -1475,12 +1441,11 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
           </button>
         </div>
 
-        <figure className="phasen-figure">
+        <figure className="phasen-figure belastung-figure">
+          <div className="belastung-axis-start diagram-label">VOLL</div>
+          <div className="belastung-plot">
           <svg viewBox="0 0 420 200" className="phasen-svg" role="img" aria-label="Möglicher Belastungsverlauf von Angehörigen über mehrere Episoden, mit drei nummerierten Stellen. Die zugehörigen Erfahrungen können unterhalb der Abbildung ausgewählt werden.">
             {/* Achsen */}
-            <text x="6" y="14" fontFamily="var(--sans)" fontSize="9" letterSpacing="0" fill="var(--ink-mute)" fontWeight="500">VOLL</text>
-            <text x="6" y="178" fontFamily="var(--sans)" fontSize="9" letterSpacing="0" fill="var(--ink-mute)" fontWeight="500">RESERVE</text>
-            <text x="395" y="100" fontFamily="var(--sans)" fontSize="9" letterSpacing="0" fill="var(--ink-mute)" textAnchor="end">Zeit →</text>
 
             {/* Hilfslinien */}
             <line x1="10" y1="40" x2="400" y2="40" stroke="var(--paper-edge)" strokeWidth="0.5" strokeDasharray="2 4" />
@@ -1495,7 +1460,6 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
               strokeOpacity="0.45"
               strokeDasharray="3 3"
             />
-            <text x="60" y="84" fontFamily="var(--sans)" fontSize="8" fill="var(--accent)" opacity="0.6">Krankheitsverlauf</text>
 
             {/* Belastbarkeits-Linie ohne Unterstützung — fällt kumulativ */}
             <path
@@ -1507,9 +1471,6 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
               opacity={showSupport ? 0.25 : 1}
               className="bv-line-a"
             />
-            <text x="380" y="158" textAnchor="end" fontFamily="var(--sans)" fontSize="9" fill="var(--alert)" opacity={showSupport ? 0.5 : 1}>
-              A: länger belastet
-            </text>
 
             {/* Belastbarkeits-Linie mit Unterstützung — kommt zurück */}
             {showSupport && (
@@ -1522,11 +1483,7 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
                   strokeLinejoin="round"
                   className="bv-line-b"
                 />
-                <text x="380" y="62" textAnchor="end" fontFamily="var(--sans)" fontSize="9" fill="var(--accent)" fontWeight="500">
-                  B: erneute Erholung
-                </text>
                 <path d="M 10,48 Q 90,42 150,52 T 280,48 T 400,46" fill="none" stroke="var(--ink)" strokeWidth="2" strokeDasharray="7 4" />
-                <text x="380" y="35" textAnchor="end" fontFamily="var(--sans)" fontSize="9" fill="var(--ink)">C: weitgehend stabil</text>
               </>
             )}
 
@@ -1536,12 +1493,20 @@ function BelastungsverlaufTool({ onClose, onNavigate }) {
                 key={i}
               >
                 <circle cx={ep.x} cy={ep.y} r="14" fill="var(--bg)" stroke={activeEpisode === i ? 'var(--accent)' : 'var(--ink-mute)'} strokeWidth={activeEpisode === i ? 2 : 1.2} />
-                <text x={ep.x} y={ep.y + 4} textAnchor="middle" fontFamily="var(--mono)" fontSize="11" fill={activeEpisode === i ? 'var(--accent)' : 'var(--ink)'} fontWeight={activeEpisode === i ? 500 : 400}>
-                  {i + 1}
-                </text>
               </g>
             ))}
           </svg>
+          {episoden.map((ep, i) => <span key={ep.label} className="belastung-point diagram-label" data-point={i + 1} data-active={activeEpisode === i} aria-hidden="true">{i + 1}</span>)}
+          </div>
+          <div className="belastung-axis-end diagram-label"><span>RESERVE</span><span>Zeit <Icon name="arrow-right" /></span></div>
+          <ul className="diagram-legend belastung-legend" aria-label="Verläufe im Bild" role="list">
+            <li><span className="diagram-line-sample diagram-line-illness" aria-hidden="true" />Krankheitsverlauf</li>
+            <li><span className="diagram-line-sample diagram-line-a" aria-hidden="true" />A: länger belastet</li>
+            {showSupport && <>
+              <li><span className="diagram-line-sample diagram-line-b" aria-hidden="true" />B: erneute Erholung</li>
+              <li><span className="diagram-line-sample diagram-line-c" aria-hidden="true" />C: weitgehend stabil</li>
+            </>}
+          </ul>
           <figcaption>Die Beispiele sind fiktiv und haben keinen Zeitmassstab. Verlauf und Unterstützungsbedarf sind individuell. Die nummerierten Stellen zeigen mögliche Erfahrungen, keine Entwicklungsstufen.</figcaption>
         </figure>
 

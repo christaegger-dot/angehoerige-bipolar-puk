@@ -32,7 +32,12 @@
     max-width: none;
     aspect-ratio: auto;
   }
-  .ee-stage .ee-svg { display: none; }
+  .ee-stage .ee-center {
+    position: static;
+    transform: none;
+    width: auto;
+    grid-column: 1 / -1;
+  }
   .ee-stage .ee-node {
     position: static;
     transform: none;
@@ -41,17 +46,6 @@
     min-height: var(--web-touch-target);
     padding: var(--space-3) var(--space-4);
   }
-}
-
-.saeulen-result {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
-}
-
-.saeulen-result-col,
-.saeulen-result-label {
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: anywhere;
 }
 
 /* Complete phone numbers wrap at their existing spaces within the handout.
