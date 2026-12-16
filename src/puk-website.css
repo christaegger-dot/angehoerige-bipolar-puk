@@ -397,7 +397,6 @@ strong.footer-credit-name { color: var(--ink); font-weight: var(--fw-medium); }
 dd.selbsttest-answer { margin: var(--space-1) 0 var(--space-5); }
 span.saeulen-progress-pillar { color: var(--accent); }
 span.saeulen-progress-count { color: var(--ink-mute); font-size: var(--size-caption); }
-strong.saeulen-emphasis { color: var(--accent); }
 
 /* Atemübung: Grösse und Dauer je Phase. Die Dauern stimmen mit ATEM_PHASEN in
    src/werkzeuge-tools.jsx überein (Test «breathing phases»). */
@@ -427,14 +426,7 @@ progress.selbsttest-progress-bar::-webkit-progress-value { background: var(--acc
 progress.reading-progress::-moz-progress-bar,
 progress.selbsttest-progress-bar::-moz-progress-bar { background: var(--accent); }
 
-/* Säulen-Check: Balken als SVG-Rechteck; die Höhe steht als Attribut im Markup. */
-svg.saeulen-result-bar {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-svg.saeulen-result-bar rect { fill: var(--accent); stroke: var(--ink); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+
 
 /* Lage der Wörter im Eisberg (Modul 2 und Werkzeug) und der Knoten im Teufelskreis, in Prozent der Bühne. */
 .eisberg-word[data-word="sorge"] { left: 50%; top: 18%; }

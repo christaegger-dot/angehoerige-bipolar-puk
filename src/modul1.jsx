@@ -94,7 +94,7 @@ function Modul1Page({ onNavigate }) {
                   <h3>Was hingegen helfen kann</h3>
                   <ul>
                     <li>Mit einer Vertrauensperson sprechen</li>
-                    <li>Die Fachstelle anrufen — auch wenn Sie noch nicht wissen, was Sie fragen sollen</li>
+                    <li>Sich bei der Fachstelle melden — auch wenn Sie noch nicht wissen, was Sie fragen sollen</li>
                     <li>Einen kleinen nächsten Schritt wählen</li>
                   </ul>
                 </div>

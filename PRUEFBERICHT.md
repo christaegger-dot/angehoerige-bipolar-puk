@@ -20,7 +20,11 @@ hier nicht. Die Regeln der umgesetzten Abschnitte prüfen `npm test`,
 - **Status:** «offen», «erledigt» oder «entfällt: Begründung». Fachliche Freigaben trägt
   nur die Fachstelle ein.
 
-## Status
+## Aktuelle Gegenprüfung · 16. Dezember 2026
+
+Die gezielte fachliche und sprachliche Gegenprüfung sowie bestätigte Korrekturen sind im [Umsetzungs- und Prüfbericht](./_dev/review-2026-12-16/Umsetzung-und-Pruefung.md) nachvollziehbar. Dort stehen auch die neue visuelle Prüfmatrix und die noch offenen Freigabeschritte. Die folgenden Tabellen bewahren den historischen Stand nach dem Profilwechsel; sie werden nicht nachträglich als ausgeführte Etappenprüfungen ausgegeben.
+
+## Historischer Status · 26. November 2026
 
 Stand der Website: Etappen 1 bis 5 des Wechsels auf das Fachstellen-Profil 2026.10.2
 (26. November 2026). Entscheide und geänderte Wortlaute: `_dev/PROFILWECHSEL-2026-10-2.md`.

@@ -1,0 +1,52 @@
+# Gegenprüfung und Umsetzung · 16. Dezember 2026
+
+**Projekt:** `christaegger-dot/angehoerige-bipolar-puk`  
+**Ausgangspunkt:** `b3eeecd474731c27dd74605ea1c95bdce52aa127`  
+**Arbeitsbranch:** `review/bipolar-gegenpruefung-2026-12-16`  
+**Stand dieses Zwischenberichts:** Inhaltliche Korrekturen und lokale Funktionsprüfungen abgeschlossen; GitHub-Browserlauf und Sichtprüfung der neuen Bildschirmaufnahmen werden anschliessend ergänzt. Keine Produktionsfreigabe.
+
+## Auftrag und Prüfumfang
+
+Gezielte fachliche, sprachliche, didaktische und visuelle Gegenprüfung der aktuellen Website im Fachstellen-Profil 2026.10.2. Drei unabhängige Prüfsitzungen haben ihre Befunde getrennt dokumentiert; die koordinierende Sitzung hat die Website bearbeitet. Dies ist keine institutionelle PUK-Freigabe und kein nachträglich ausgefülltes menschliches Screenreaderprotokoll.
+
+- [Fachliche Gegenprüfung](Fachpruefung.md): sieben Module, sechs Handouts, Schweigepflicht, Krisentexte und Quellenregister; 14 geänderte Profilformulierungen sowie 37 zentrale Aussagen mit Quellenumfang.
+- [Sprache und Kohärenz](Sprache-und-Kohaerenz.md): sichtbare Inhalte aller 14 Routen, neun Werkzeuge und sechs Handouts; 19 konkrete Befunde.
+- [Visualisierung und Code](Visualisierung-und-Code.md): Quellprüfung der Darstellungen, Interaktionen und Grenzen der verfügbaren Laufzeit.
+- [Aktueller Visualisierungsplan](Visualisierungsplan-2026-12-16.md): alle 62 Modulabschnitte, weitere Seiten, Werkzeuge und Handouts.
+
+## Bestätigte Korrekturen
+
+1. **Säulen-Check:** Punktwerte, Summen, Balkenhöhen und automatische Rangfolge entfallen. Acht eigene Antworten stehen in vier Bereichen nebeneinander. Eine gewünschte Vertiefung wird freiwillig selbst gewählt und beim Neustart gelöscht.
+2. **Eigene Belastung wahrnehmen:** Alle Fragen erlauben «Keine der Antworten passt für mich»; die letzte Frage enthält eine unbelastete Antwort. Es entsteht keine Einstufung aus der Ausweichantwort.
+3. **Einstiegsnavigation:** Beratung wird nach dem Wunsch nach Unterstützung angeboten. Jeder Ergebniszustand hat einen primären nächsten Schritt und nachgeordnete Alternativen; Antworten bleiben korrigierbar.
+4. **Gespräch und Schutz:** Freiwilligkeit und Sicherheit beim Ansprechen von Verletzungen, sofortiger Schutz bei Gefährdung unabhängig von einer langfristigen Beziehungsentscheidung, keine unbegründete Entwarnung im Gesprächsskript. Konkrete Beobachtungen dienen dem Verständlichmachen; die Gesprächsbereitschaft ersetzt starre Wartezeiten nach Episoden.
+5. **Kontakt und Angebote:** E-Mail-Einstieg zur Fachstelle, keine unbelegte E-Mail-Reaktionszeit; Stand by You Schweiz, direkte Pro-Mente-Sana-Beratung und präziser EQUILIBRIUM-Eintrag. Der regionale Name VASK Zürich bleibt erhalten.
+6. **Amtliche Orientierung:** Dienstjahr beim Betreuungsurlaub; gezielt aktualisierte BAG-, SECO-, Vorsorgeauftrag- und PUK-Formularnotizen. Das Vorsorge-Merkblatt bleibt als Ausgabe 2014 erkennbar. Die frühere Recherchebasis wird nicht pauschal auf Dezember umdatiert.
+7. **Erklärende Darstellungen:** Vergrösserbare HTML-Beschriftungen bei den zwei Linien, dem Loyalitätsknoten und dem Belastungsverlauf sowie im Zentrum der vier Aspekte. Die fiktiven Belastungsverläufe unterscheiden sich zusätzlich durch Linienarten. Die Langbeschreibungen bleiben sichtbar.
+8. **Transparenz:** Impressum beschreibt den geschützten Entwurf; Barrierefreiheitserklärung verspricht keine entfernte Notfallkarte und keine erledigten menschlichen Tests. Bearbeitungsdaten der geänderten Seiten und Materialien sind aktualisiert.
+
+Die sieben Module wurden nicht grundlegend neu geschrieben. Originale Zuständigkeitsverweise und die festgelegten Kontaktwege bleiben die fachliche Grundlage. Die ausführlichen Prüfregister enthalten Originale, Korrekturen, Quellen und Grenzen.
+
+## Tatsächlich ausgeführte lokale Prüfungen
+
+- Ausgangsstand: 338 Tests in 36 Dateien, Lint und Build erfolgreich.
+- Geänderter Stand: 349 Tests in 36 Dateien erfolgreich; bestehende Coverage-Schwellen bestanden (Statements 91,30 %, Branches 87,31 %, Functions 91,40 %, Lines 93,41 %).
+- 23 Tests des Release-Nachweisvalidators erfolgreich.
+- ESLint und Vite-Produktionsbuild erfolgreich. Der vorhandene Minifier-Hinweis zu `:target-current` ist kein neuer Laufzeitbefund.
+- Neue Funktionsfälle prüfen die unverrechnete Antwortdarstellung, freiwillige Bereichswahl, Zurücksetzen, neutrale Antworten und alle neun Endpfade des Einstiegs.
+
+Eine erste Gesamtprüfung meldete zwei veraltete Erwartungen an Namen und Adressen der Anbieter. Diese wurden nach dem Quellenabgleich auf die tatsächlich gewünschten Angebote aktualisiert; der anschliessende Gesamtprüflauf bestand.
+
+## Browserprüfung und visuelle Gegenkontrolle
+
+Die Arbeitsumgebung stellt keinen ausführbaren Chromium-Browser bereit. Die Installation über Playwright war mit HTTP 403 blockiert; die Cloud-Browserumgebung konnte den lokalen Vorschauport nicht erreichen. Deshalb werden Browserergebnisse aus dieser Umgebung nicht behauptet.
+
+Die bestehende GitHub-CI prüft die gebaute Anwendung im Browser, alle Werkzeuge und Druckausgaben. Der ergänzte Befehl `npm run audit:figures` erfasst sechs Modulabbildungen und geänderte Werkzeugzustände bei 320/360/768/1440 CSS-Pixeln, 100/200 % tatsächlicher HTML-Schriftvergrösserung sowie bei emulierten erzwungenen Farben. Er speichert Messwerte und Bildschirmaufnahmen. Die Bildschirmaufnahmen müssen anschliessend unabhängig betrachtet werden. Automatische Geometrieprüfung allein genügt nicht als visuelle oder Laienfreigabe.
+
+## Weiterhin offene Freigabeschritte
+
+- Tatsächlich ausgeführte menschliche Screenreader-Prüfungen mit VoiceOver/Safari und NVDA/Firefox oder Chrome, einschliesslich der dokumentierten Szenarien.
+- Fachliche Freigabe durch die zuständige Fachstelle; `editorial.approvedOn` bleibt leer.
+- Abschliessender Produktionsaudit und bewusste Veröffentlichung der freigegebenen Fassung. Die geschützte bisherige Netlify-Veröffentlichung wird mit diesem Arbeitsbranch nicht automatisch als aktualisiert ausgegeben.
+
+Die gezielte Quellenprüfung ist keine neu eingeführte externe juristische Freigabepflicht. Eine spätere Erprobung mit Angehörigen bleibt getrennt von der KI-gestützten sprachlichen und didaktischen Gegenprüfung.

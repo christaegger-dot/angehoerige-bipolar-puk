@@ -1,3 +1,5 @@
+> **Historische Grundlage, Stand Oktober 2026.** Für das Fachstellen-Profil gilt der [Abschnittsplan vom 16. Dezember 2026](review-2026-12-16/Visualisierungsplan-2026-12-16.md). Frühere Krisen-/Notfallwege in diesem Dokument sind kein Auftrag, entfernte Funktionen wiederherzustellen.
+
 # Visualisierungsplan und Langform-Abgleich
 
 Stand: **5. Oktober 2026**. Technische und redaktionelle Bestandsprüfung: **Codex**. Vorgesehene Inhaltsverantwortung: **Ch. Egger**, bereits im Projekt genannt. Fachliche Prüfung, Kommunikationsfreigabe der Sicherheitsvariante und Freigabe der Zeichnungen sind **nicht dokumentiert**. Dieser Plan und die technischen Anpassungen stellen keine solche Freigabe dar.

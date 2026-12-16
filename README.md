@@ -41,6 +41,12 @@ stehen in `_dev/PROFILWECHSEL-2026-10-2.md`; der Stand der Prüfstufen steht in
 statischen Starter des Profils umgebaut; dessen Regeln sind in Tests und Prüfskripten
 nachgebildet.
 
+## Gegenprüfung vom 16. Dezember 2026
+
+Die gezielte fachliche, sprachliche und visuelle Gegenprüfung sowie die daraus abgeleiteten Korrekturen sind in [_dev/review-2026-12-16/Umsetzung-und-Pruefung.md](_dev/review-2026-12-16/Umsetzung-und-Pruefung.md) dokumentiert. Der aktuelle Visualisierungsplan ist [_dev/review-2026-12-16/Visualisierungsplan-2026-12-16.md](_dev/review-2026-12-16/Visualisierungsplan-2026-12-16.md); der Oktoberplan bleibt eine historische Grundlage.
+
+`npm run audit:figures` ergänzt die bestehenden Browserprüfungen um sechs Modulabbildungen und die überarbeiteten Werkzeuge: Textvergrösserung, HTML-Beschriftung, Linienarten, 320/360/768/1440 px und emulierte erzwungene Farben. Messwerte und Bildschirmaufnahmen liegen unter `qa/output/figures/`. Das ist kein Ersatz für menschliche Screenreader- und Verständlichkeitsprüfungen.
+
 ## Voraussetzungen
 
 - Node.js 22 ab 22.13 oder Node.js 24 und neuer
@@ -136,7 +142,7 @@ Der Produktionslauf verlangt mindestens zwei bestandene reale Screenreader-Läuf
 - Historische Browser-Schlüssel, bestätigte Löschung, frühere Fristen und Exporte stehen in `public/website-data-policy.json`. Sichtbare Hinweise erklären den aktuellen flüchtigen Zustand und die Bereinigung alter Browser-Kopien.
 - Die 25 redaktionellen Fallbeispiele sind sichtbar als fiktiv gekennzeichnet und im `_dev/ZITATREGISTER-2026-10-05.md` einzeln erfasst. Sie sind keine belegten Angehörigenzitate.
 - Eine externe fachlich-rechtliche Freigabe der Schweigepflichtseite wird gemäss ausdrücklicher Projektentscheidung vom 6. Oktober 2026 nicht eingeholt und nicht als ausstehende Releasevoraussetzung geführt. `_dev/FREIGABE-SCHWEIGEPFLICHT.md` dokumentiert diese Entscheidung und archiviert die vorbereitete Anfrage. Eine institutionelle oder juristische Prüfung wird damit nicht bestätigt; der amtliche Quellen-/Formularabgleich ist davon getrennt.
-- Der anschliessende Quellenabgleich bestätigt das verlinkte PUK-Formular als PDF, Version 2026, und kennzeichnet die kantonale Patientenrechtsbroschüre als Ausgabe 2018. BAG und Zürcher Webseite waren nicht abrufbar; Umfang und Belege stehen in `_dev/SCHWEIGEPFLICHT-QUELLENABGLEICH-2026-10-06.md`. Die P3-Umsetzung und ihre technischen Prüfungen sind in `_dev/P3-RELEASE-POLISH-2026-10-06.md` dokumentiert.
+- Der anschliessende Quellenabgleich bestätigt das verlinkte PUK-Formular als PDF, Version 2026, und kennzeichnet die kantonale Patientenrechtsbroschüre als Ausgabe 2018. Beim damaligen Abgleich waren BAG und Zürcher Webseite nicht abrufbar; Umfang und Belege stehen in `_dev/SCHWEIGEPFLICHT-QUELLENABGLEICH-2026-10-06.md`. Am 16. Dezember wurden die BAG-Information, das PUK-Formular, das Stadt-Zürcher Vorsorge-Merkblatt und die SECO-Angaben zum Betreuungsurlaub gezielt erneut gelesen; Reichweite und Grenzen stehen im neuen Fachprüfbericht. Die P3-Umsetzung und ihre technischen Prüfungen sind in `_dev/P3-RELEASE-POLISH-2026-10-06.md` dokumentiert.
 - Das Evidenzaudit vom 7. Oktober ergänzt WHO-Angehörigenempfehlungen, aktuelle Swissmedic-Materialien, körperliche Kontrollen, freiwillige Sicherheitsabsprachen und Nachsorge (die damals ergänzten PUK-Kontakte nach Altersgruppe sind mit dem Fachstellen-Profil 2026.10.2 entfallen). Direkte Absatzbelege und Quellenarten machen Aussagen nachvollziehbarer. Geprüfte Originale, Umsetzung und weiterhin nicht zugängliche diagnostische bzw. rechtliche Nachweise stehen in [_dev/EVIDENZAUDIT-UMSETZUNG-2026-10-07.md](_dev/EVIDENZAUDIT-UMSETZUNG-2026-10-07.md); eine vollständige ICD-11-CDDR-Kriterienprüfung oder neue juristische Freigabe wird nicht behauptet.
 - Die anschliessende [Codeprüfung vom 7. Oktober](_dev/CODE-AUDIT-2026-10-07.md) dokumentiert fünf reproduzierte Fehler, ihre Korrekturen und die Regressionstests: frühe Importfehler, Doppelklick-Antworten, erste Atemanimation, Absatzdarstellung und fehlende Modulquellen.
 - Der frühere Editor für alternative Farbpaletten ist mit der Übernahme des festen PUK-Profils entfernt.

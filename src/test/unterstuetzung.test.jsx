@@ -43,9 +43,9 @@ describe('UnterstuetzungPage counselling and material boundaries', () => {
 
     expect(screen.getByRole('link', { name: /Fachstelle Angehörigenarbeit PUK Zürich — E-Mail schreiben/i }))
       .toHaveAttribute('href', `mailto:${SITE.sender.email}`);
-    // Von der Fachstelle am 26.11.2026 bestätigte Webadressen statt der früheren Telefonnummern.
-    expect(screen.getByRole('link', { name: /Pro Mente Sana — Beratungstelefon — Website öffnen \(promentesana\.ch\)/ }))
-      .toHaveAttribute('href', 'https://promentesana.ch/');
+    // Webzugänge ohne Telefonnummern; Pro-Mente-Sana-Angebotsseite am 16.12.2026 nachgeprüft.
+    expect(screen.getByRole('link', { name: /Pro Mente Sana — psychosoziale und rechtliche Beratung — Website öffnen \(promentesana\.ch\)/ }))
+      .toHaveAttribute('href', 'https://promentesana.ch/angebote/beratung/beratung-fuer-betroffene-nahestehende');
     expect(screen.getByRole('link', { name: /Opferhilfe Zürich — Website öffnen \(zh\.ch\)/ }))
       .toHaveAttribute('href', 'https://www.zh.ch/de/sicherheit-justiz/opferhilfe.html');
     for (const link of container.querySelectorAll('.resource-list a[target="_blank"]')) {
@@ -231,14 +231,17 @@ describe('SchweigepflichtPage follow-up paths', () => {
 });
 
 describe('UnterstuetzungPage external help offers', () => {
-  it('links the self-help organisations to the addresses confirmed on 26 November 2026', () => {
+  it('links reviewed self-help offers and the renamed national association to their official pages', () => {
     render(<UnterstuetzungPage onNavigate={() => {}} />);
 
     const equilibrium = screen.getByRole('link', { name: /EQUILIBRIUM — Website öffnen/ });
-    expect(equilibrium).toHaveAttribute('href', 'https://www.depressionen.ch/');
+    expect(equilibrium).toHaveAttribute('href', 'https://www.depressionen.ch/selbsthilfe');
     const selbsthilfe = screen.getByRole('link', { name: /Selbsthilfe Zürich — Website öffnen/ });
     expect(selbsthilfe).toHaveAttribute('href', 'https://www.selbsthilfezuerich.ch/');
-    for (const link of [equilibrium, selbsthilfe]) {
+    const national = screen.getByRole('link', { name: /Stand by You Schweiz — Website öffnen/ });
+    expect(national).toHaveAttribute('href', 'https://stand-by-you.ch/organisation/');
+    expect(screen.queryByRole('link', { name: /^VASK Schweiz/ })).not.toBeInTheDocument();
+    for (const link of [equilibrium, selbsthilfe, national]) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }

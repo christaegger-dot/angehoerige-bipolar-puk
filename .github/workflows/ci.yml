@@ -54,10 +54,13 @@ jobs:
       - name: Tool interaction audit
         run: npm run audit:tools
 
+      - name: Figure readability and visual evidence
+        run: npm run audit:figures
+
       - name: Install PDF inspection tools
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      - name: Print and wallet-card audit
+      - name: Print and handout audit
         run: npm run audit:print
 
       - name: Retain browser audit reports

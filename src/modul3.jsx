@@ -10,9 +10,8 @@ function ZweiLinien() {
   // Konzept: Zwei Linien beginnen ruhig parallel, geraten unter Druck,
   // kreuzen sich, finden teilweise wieder zusammen.
   // Editorial, monoline — gleiche Sprache wie Eisberg & Hypervigilanz.
-  const w = 560, h = 320;
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="zwei-linien-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="100%" viewBox="0 32 560 230" className="zwei-linien-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="line-a" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="var(--accent)" stopOpacity="0.9" />
@@ -23,13 +22,6 @@ function ZweiLinien() {
           <stop offset="1" stopColor="var(--ink)" stopOpacity="0.7" />
         </linearGradient>
       </defs>
-
-      <g fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">
-        <text x="80" y="28" textAnchor="middle">RUHE</text>
-        <text x="220" y="28" textAnchor="middle">EPISODE</text>
-        <text x="340" y="28" textAnchor="middle">DRUCK</text>
-        <text x="460" y="28" textAnchor="middle">ANNÄHERUNG</text>
-      </g>
 
       <g stroke="var(--paper-edge)" strokeWidth="1" strokeDasharray="2 4">
         <line x1="140" y1="44" x2="140" y2="248" />
@@ -57,8 +49,6 @@ function ZweiLinien() {
 
       <circle cx="40" cy="140" r="4" fill="var(--accent)" />
       <circle cx="40" cy="160" r="4" fill="var(--ink)" />
-      <text x="32" y="128" fontFamily="var(--serif-display)" fontSize="11" fill="var(--accent)" fontStyle="normal" textAnchor="start">erkrankte Person</text>
-      <text x="32" y="172" fontFamily="var(--serif-display)" fontSize="11" fill="var(--ink-soft)" fontStyle="normal" textAnchor="start">Sie</text>
 
       <circle cx="480" cy="140" r="4" fill="var(--accent)" />
       <circle cx="480" cy="168" r="4" fill="var(--ink)" />
@@ -67,16 +57,9 @@ function ZweiLinien() {
         <line x1="0" y1="-12" x2="0" y2="12" stroke="var(--ink-mute)" strokeWidth="0.6" />
         <line x1="-3" y1="-12" x2="3" y2="-12" stroke="var(--ink-mute)" strokeWidth="0.6" />
         <line x1="-3" y1="12" x2="3" y2="12" stroke="var(--ink-mute)" strokeWidth="0.6" />
-        <text x="6" y="3" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" fontStyle="normal">leichter</text>
-        <text x="6" y="14" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" fontStyle="normal">Versatz</text>
       </g>
 
-      <g transform="translate(40 282)">
-        <text fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">LESEN</text>
-        <text x="62" y="0" fontFamily="var(--serif-display)" fontSize="11" fill="var(--ink-soft)" fontStyle="normal">
-          Das Beispiel zeigt Veränderungen bei beiden Personen.
-        </text>
-      </g>
+
     </svg>
   );
 }
@@ -85,7 +68,15 @@ function ZweiLinienFigur() {
   return (
     <figure className="zwei-linien-figure" data-visual-id="m3-zwei-linien" data-visual-type="figure" aria-labelledby="m3-zwei-linien-title" aria-describedby="m3-zwei-linien-text">
       <div className="zwei-linien-stage">
+        <div className="figure-phase-labels" role="group" aria-label="Bildabschnitte von links nach rechts">
+          <span>Ruhe</span><span>Episode</span><span>Druck</span><span>Annäherung</span>
+        </div>
         <ZweiLinien />
+        <ul className="figure-legend" aria-label="Bedeutung der Linien">
+          <li><span className="figure-line figure-line-accent" aria-hidden="true" />Erkrankte Person: durchgezogen</li>
+          <li><span className="figure-line figure-line-dashed" aria-hidden="true" />Angehörige Person: gestrichelt</li>
+        </ul>
+        <p className="figure-label-note">Im Beispiel nähern sich die Linien wieder an und bleiben leicht versetzt.</p>
       </div>
       <figcaption><strong id="m3-zwei-linien-title">Zwei Personen, unterschiedliche Erfahrungen.</strong> Fiktives Beispiel während und nach einer Episode. Die Linien bilden weder einen typischen Verlauf noch eine Prognose ab.</figcaption>
       <FigureText visualId="m3-zwei-linien">
@@ -326,7 +317,7 @@ function Modul3Page({ onNavigate }) {
               <p>Wenn Sie beide das möchten, können Sie regelmässig Zeit miteinander verbringen, in der die Erkrankung kein Thema ist, zum Beispiel einmal pro Woche. Dabei geht es um gemeinsame Interessen und Erlebnisse, ohne Symptome oder Medikamente zu besprechen.</p>
 
               <h3>3. Über Verletzungen sprechen</h3>
-              <p>Wenn Sie sich durch Handlungen in einer Episode verletzt fühlen, dürfen Sie dies ansprechen. Wählen Sie einen geeigneten ruhigen Moment; bei Bedarf können Sie professionelle Begleitung nutzen.</p>
+              <p>Wenn Sie sich durch Handlungen in einer Episode verletzt fühlen und dies ansprechen möchten, wählen Sie einen ruhigen Moment, in dem Sie sich sicher fühlen. Bei Bedarf können Sie professionelle Begleitung nutzen.</p>
 
               <h3>4. Passende Unterstützung klären</h3>
               <p>Wenn Sie professionelle Unterstützung für Ihre Beziehung möchten, besprechen Sie mit einer Fachperson, welches Angebot zu Ihrer Situation passt. Klären Sie gemeinsam, wer teilnehmen soll und welche Ziele Sie haben.</p>

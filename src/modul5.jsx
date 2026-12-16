@@ -7,9 +7,8 @@ import { Icon } from './icon.jsx';
 import { ReadingProgress } from './shared.jsx';
 
 function KnotenFigur() {
-  const w = 560, h = 360;
   return (
-    <svg width="100%" viewBox={`0 0 ${w} ${h}`} className="knoten-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width="100%" viewBox="40 90 480 180" className="knoten-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <marker id="dotA" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="8" markerHeight="8">
           <circle cx="4" cy="4" r="3" fill="var(--ink)" />
@@ -19,24 +18,17 @@ function KnotenFigur() {
         </marker>
       </defs>
 
-      <text x="40" y="28" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0" fontWeight="500">NÄHE UND EIGENE BEDÜRFNISSE</text>
 
-      <text x="60" y="78" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="14" fill="var(--ink)">Verpflichtung</text>
-      <text x="60" y="96" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0">zur anderen Person</text>
       <path d="M 90,110 C 180,150 240,210 280,240" fill="none" stroke="var(--ink)" strokeWidth="1.5" markerStart="url(#dotA)" />
 
-      <text x="500" y="78" textAnchor="end" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="14" fill="var(--accent)">Selbstschutz</text>
-      <text x="500" y="96" textAnchor="end" fontFamily="var(--sans)" fontSize="10" fill="var(--ink-mute)" letterSpacing="0">für sich selbst</text>
-      <path d="M 470,110 C 380,150 320,210 280,240" fill="none" stroke="var(--accent)" strokeWidth="1.5" markerStart="url(#dotB)" />
+      <path d="M 470,110 C 380,150 320,210 280,240" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="7 4" markerStart="url(#dotB)" />
 
       <g transform="translate(280, 240)">
         <ellipse cx="0" cy="0" rx="34" ry="14" fill="none" stroke="var(--ink)" strokeWidth="1.2" transform="rotate(-22)" />
-        <ellipse cx="0" cy="0" rx="34" ry="14" fill="none" stroke="var(--accent)" strokeWidth="1.2" transform="rotate(22)" />
+        <ellipse cx="0" cy="0" rx="34" ry="14" fill="none" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="7 4" transform="rotate(22)" />
         <circle cx="0" cy="0" r="3" fill="var(--ink)" />
       </g>
 
-      <text x="280" y="290" textAnchor="middle" fontFamily="var(--serif-display)" fontStyle="normal" fontSize="13" fill="var(--ink-soft)">der Konflikt</text>
-      <text x="280" y="306" textAnchor="middle" fontFamily="var(--sans)" fontSize="9" fill="var(--ink-mute)" letterSpacing="0">beide Bedürfnisse sind berechtigt</text>
     </svg>
   );
 }
@@ -45,7 +37,12 @@ function KnotenFigurWrap() {
   return (
     <figure className="knoten-figure" data-visual-id="m5-loyalitaetsknoten" data-visual-type="illustration" aria-labelledby="m5-loyalitaetsknoten-title" aria-describedby="m5-loyalitaetsknoten-text">
       <div className="knoten-stage">
+        <div className="figure-pair-labels" role="group" aria-label="Zwei berechtigte Bedürfnisse">
+          <p><strong>Verpflichtung</strong><span>zur anderen Person</span><span className="figure-line" aria-hidden="true" /></p>
+          <p><strong>Selbstschutz</strong><span>für sich selbst</span><span className="figure-line figure-line-accent figure-line-dashed" aria-hidden="true" /></p>
+        </div>
         <KnotenFigur />
+        <p className="figure-label-note"><strong>Der Konflikt:</strong> Beide Bedürfnisse sind berechtigt.</p>
       </div>
       <figcaption>
         <strong id="m5-loyalitaetsknoten-title">Der Loyalitätsknoten.</strong>{' '}
@@ -150,7 +147,7 @@ function Modul5Page({ onNavigate }) {
     { id: 's2', label: 'Verpflichtung und Selbstschutz' },
     { id: 's3', label: 'Vier Aspekte der Belastung' },
     { id: 's4', label: 'Wiederholte Bestätigung' },
-    { id: 's5', label: 'Warum Grenzen schwer fallen' },
+    { id: 's5', label: 'Warum Grenzen schwerfallen' },
     { id: 's6', label: 'Wenn Vorurteile belasten' },
     { id: 's7', label: 'Eltern, Geschwister und Freundschaften' },
     { id: 's8', label: 'Formen von Abstand' },
@@ -269,7 +266,7 @@ function Modul5Page({ onNavigate }) {
             </section>
 
             <section id="s5">
-              <h2>Warum Grenzen setzen so schwer fällt</h2>
+              <h2>Warum es so schwerfällt, Grenzen zu setzen</h2>
               <p>Vielleicht fällt es Ihnen schwer, eine Grenze auszusprechen oder eine Aufgabe abzugeben. Die folgenden Beispiele können helfen, genauer zu benennen, was Sie beschäftigt. Sie sind keine Erklärung für jede Situation.</p>
 
               <h3>Vier mögliche Hürden</h3>
@@ -322,7 +319,7 @@ function Modul5Page({ onNavigate }) {
 
             <section id="s8">
               <h2>Bleiben, Abstand nehmen oder gehen</h2>
-              <p>Wenn Sie sich Abstand wünschen oder über eine Trennung nachdenken, nehmen Sie diese Gedanken ernst. Sie können sich Zeit nehmen und Beratung suchen, um herauszufinden, was Sie möchten. Die Seite nimmt Ihnen diese Entscheidung nicht ab.</p>
+              <p>Wenn Sie sich Abstand wünschen oder über eine Trennung nachdenken, nehmen Sie diese Gedanken ernst. Sie können sich Zeit nehmen und Beratung suchen, um herauszufinden, was Sie möchten. Die Seite nimmt Ihnen diese Entscheidung nicht ab. Wenn Ihre Sicherheit oder die eines Kindes gefährdet ist, hat Schutz Vorrang. Holen Sie dafür sofort geeignete Hilfe.</p>
               <p>Möglicherweise möchten Sie über Abstand, eine andere Aufgabenverteilung oder eine Entlastung für eine bestimmte Zeit sprechen. Vielleicht steht für Sie bereits eine Trennung im Raum. Sie müssen diese unterschiedlichen Fragen nicht alle gleichzeitig beantworten.</p>
 
               <aside className="callout">
