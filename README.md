@@ -45,6 +45,8 @@ nachgebildet.
 
 Die gezielte fachliche, sprachliche und visuelle Gegenprüfung sowie die daraus abgeleiteten Korrekturen sind in [_dev/review-2026-12-16/Umsetzung-und-Pruefung.md](_dev/review-2026-12-16/Umsetzung-und-Pruefung.md) dokumentiert. Der aktuelle Visualisierungsplan ist [_dev/review-2026-12-16/Visualisierungsplan-2026-12-16.md](_dev/review-2026-12-16/Visualisierungsplan-2026-12-16.md); der Oktoberplan bleibt eine historische Grundlage.
 
+Der [abschliessende CI-Lauf](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49734877056) besteht einschliesslich 703 Figuren- und 71 Druckprüfungen. Ausgewählte Browserbilder wurden unabhängig gegengeprüft. Die reale Screenreader-Prüfung und die fachliche Freigabe bleiben gesonderte Voraussetzungen der Veröffentlichung.
+
 `npm run audit:figures` ergänzt die bestehenden Browserprüfungen um sechs Modulabbildungen und die überarbeiteten Werkzeuge: Textvergrösserung, HTML-Beschriftung, Linienarten, 320/360/768/1440 px und emulierte erzwungene Farben. Messwerte und Bildschirmaufnahmen liegen unter `qa/output/figures/`. Das ist kein Ersatz für menschliche Screenreader- und Verständlichkeitsprüfungen.
 
 ## Voraussetzungen

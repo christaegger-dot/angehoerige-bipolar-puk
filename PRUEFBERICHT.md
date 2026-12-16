@@ -4,7 +4,7 @@ Gehört zur Website in diesem Repository. Aufbau nach der Vorlage des PUK Websit
 2026.10.2 (`psychoeducation-site-starter/PRUEFBERICHT.md`). Die Website ist eine
 React-Anwendung und nutzt den Starter des Profils nicht; `node tools/gate.mjs` gibt es
 hier nicht. Die Regeln der umgesetzten Abschnitte prüfen `npm test`,
-`npm run audit:website`, `npm run audit:tools` und `npm run audit:print`.
+`npm run audit:website`, `npm run audit:tools`, `npm run audit:figures` und `npm run audit:print`.
 
 **Regeln**
 
@@ -23,6 +23,8 @@ hier nicht. Die Regeln der umgesetzten Abschnitte prüfen `npm test`,
 ## Aktuelle Gegenprüfung · 16. Dezember 2026
 
 Die gezielte fachliche und sprachliche Gegenprüfung sowie bestätigte Korrekturen sind im [Umsetzungs- und Prüfbericht](./_dev/review-2026-12-16/Umsetzung-und-Pruefung.md) nachvollziehbar. Dort stehen auch die neue visuelle Prüfmatrix und die noch offenen Freigabeschritte. Die folgenden Tabellen bewahren den historischen Stand nach dem Profilwechsel; sie werden nicht nachträglich als ausgeführte Etappenprüfungen ausgegeben.
+
+**Technischer Abschluss:** [CI-Lauf 49734877056](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49734877056) vollständig bestanden: 349 Funktions-, 23 Validator-, 782 Website-, 225 Werkzeug-, 703 Figuren- und 71 Druckprüfungen; Lint, Build und Abhängigkeitsprüfung erfolgreich. Die gezielte fachliche Prüfung umfasst 37 zentrale Aussagen. Sie wird nicht als rückwirkender Nachweis von 20 Aussagen pro jeder früheren Umbauetappe ausgegeben. Menschliche Screenreader-Nachweise und das fachliche Freigabedatum bleiben offen.
 
 ## Historischer Status · 26. November 2026
 

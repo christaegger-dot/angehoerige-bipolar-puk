@@ -3,7 +3,7 @@
 **Projekt:** `christaegger-dot/angehoerige-bipolar-puk`  
 **Ausgangspunkt:** `b3eeecd474731c27dd74605ea1c95bdce52aa127`  
 **Arbeitsbranch:** `review/bipolar-gegenpruefung-2026-12-16`  
-**Stand dieses Zwischenberichts:** Inhaltliche Korrekturen und lokale Funktionsprüfungen abgeschlossen; GitHub-Browserlauf und Sichtprüfung der neuen Bildschirmaufnahmen werden anschliessend ergänzt. Keine Produktionsfreigabe.
+**Abschlussstand:** Die gezielte fachliche, sprachliche, didaktische und visuelle Gegenprüfung samt bestätigten Korrekturen ist abgeschlossen. Der vollständige CI-Lauf einschliesslich Figuren- und Druckprüfung besteht. Die Änderungen liegen in [PR #76](https://github.com/christaegger-dot/angehoerige-bipolar-puk/pull/76). Die bestehenden menschlichen Screenreader- und fachlichen Freigabeschritte bleiben offen; keine Produktionsfreigabe.
 
 ## Auftrag und Prüfumfang
 
@@ -13,6 +13,27 @@ Gezielte fachliche, sprachliche, didaktische und visuelle Gegenprüfung der aktu
 - [Sprache und Kohärenz](Sprache-und-Kohaerenz.md): sichtbare Inhalte aller 14 Routen, neun Werkzeuge und sechs Handouts; 19 konkrete Befunde.
 - [Visualisierung und Code](Visualisierung-und-Code.md): Quellprüfung der Darstellungen, Interaktionen und Grenzen der verfügbaren Laufzeit.
 - [Aktueller Visualisierungsplan](Visualisierungsplan-2026-12-16.md): alle 62 Modulabschnitte, weitere Seiten, Werkzeuge und Handouts.
+
+## Abschliessender technischer Nachweis
+
+Der [CI-Lauf 49734877056](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49734877056) am [Commit 416dfd37bddd58d0c082fd14cb86b7ecbdd6c9b5](https://github.com/christaegger-dot/angehoerige-bipolar-puk/commit/416dfd37bddd58d0c082fd14cb86b7ecbdd6c9b5) ist vollständig erfolgreich. Nachfolgende Änderungen dieser Prüfrunde ergänzen ausschliesslich die Dokumentation; Anwendung und Prüfscripts bleiben auf diesem geprüften Stand.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Funktionsprüfungen mit Coverage-Gate | 349 Tests in 36 Dateien bestanden |
+| Tests des Release-Nachweisvalidators | 23 von 23 bestanden |
+| Website im Browser | 782 von 782 bestanden |
+| Interaktion der neun Werkzeuge | 225 von 225 bestanden |
+| Figuren und ausgewählte Werkzeugzustände | 703 von 703 bestanden, keine Fehler |
+| Druckausgaben und Handouts | 71 von 71 bestanden |
+| ESLint und Produktionsbuild | bestanden |
+| Abhängigkeitsprüfung | keine bekannten Schwachstellen gemeldet |
+
+Die Figurenprüfung umfasst zwölf Zielzustände in zehn Kombinationen aus 320/360/768/1440 CSS-Pixeln, 100/200 % HTML-Schriftvergrösserung und emulierten erzwungenen Farben. Sämtliche 60 unabhängigen Nachweise der Schriftverdopplung bestehen. Die zusätzlich protokollierten 24 Beobachtungen dokumentieren berechnete Farb- und Linieneigenschaften bei erzwungenen Farben; sie sind keine Fehlerliste.
+
+Die unabhängige visuelle Gegenprüfung betrachtete zunächst 16 ausgewählte Aufnahmen und nach der Korrektur zwölf weitere. Sie bestätigt die beseitigten Wortzerstückelungen, die freien Verlaufslinien, lesbare Legenden und Auswahlfelder. Die koordinierende Sitzung prüfte die korrigierten Ansichten von Modul 3, Modul 5 und dem Belastungsverlauf zusätzlich. Es handelt sich um eine KI-gestützte Sichtung tatsächlicher Browserbilder, keine Erprobung mit Angehörigen oder reale Assistenztechnik.
+
+Der lokale vollständige Build und beide abschliessenden CI-Builds stimmen über alle 41 Dateien überein: SHA-256 `5494689a52a6aafa8567d07267f2d37878541bafc002092cdd5baf7547f946a1`. Der zugehörige Release-Fingerprint lautet `917efabe095efdbbf3c30814d0bb95619aaceb4bf0a195024bab28598cd94f8e`. Die begrenzte technische Datenschutzprüfung besteht für diesen Inhalt. Der vollständige Produktionsnachweis bleibt wegen der tatsächlich noch fehlenden menschlichen Screenreader-Prüfungen und des leeren fachlichen Freigabedatums negativ.
 
 ## Bestätigte Korrekturen
 
@@ -37,11 +58,11 @@ Die sieben Module wurden nicht grundlegend neu geschrieben. Originale Zuständig
 
 Eine erste Gesamtprüfung meldete zwei veraltete Erwartungen an Namen und Adressen der Anbieter. Diese wurden nach dem Quellenabgleich auf die tatsächlich gewünschten Angebote aktualisiert; der anschliessende Gesamtprüflauf bestand.
 
-## Browserprüfung und visuelle Gegenkontrolle
+## Browserumgebung und Aussagegrenzen
 
 Die Arbeitsumgebung stellt keinen ausführbaren Chromium-Browser bereit. Die Installation über Playwright war mit HTTP 403 blockiert; die Cloud-Browserumgebung konnte den lokalen Vorschauport nicht erreichen. Deshalb werden Browserergebnisse aus dieser Umgebung nicht behauptet.
 
-Die bestehende GitHub-CI prüft die gebaute Anwendung im Browser, alle Werkzeuge und Druckausgaben. Der ergänzte Befehl `npm run audit:figures` erfasst sechs Modulabbildungen und geänderte Werkzeugzustände bei 320/360/768/1440 CSS-Pixeln, 100/200 % tatsächlicher HTML-Schriftvergrösserung sowie bei emulierten erzwungenen Farben. Er speichert Messwerte und Bildschirmaufnahmen. Die Bildschirmaufnahmen müssen anschliessend unabhängig betrachtet werden. Automatische Geometrieprüfung allein genügt nicht als visuelle oder Laienfreigabe.
+Die GitHub-CI hat die gebaute Anwendung, alle Werkzeuge, ausgewählte Figuren und Druckausgaben tatsächlich geprüft. Der ergänzte Befehl `npm run audit:figures` speichert Messwerte und Bildschirmaufnahmen; die unabhängige Sichtung ist oben dokumentiert. Automatische Geometrieprüfung und KI-gestützte Bildsichtung begründen keine vollständige Barrierefreiheitskonformität, reale Geräteprüfung, Screenreader-Freigabe oder Verständlichkeitsprüfung mit Angehörigen. Die Druckprüfung betrifft erzeugte PDF-Ausgaben; ein physischer Probedruck wird nicht behauptet.
 
 ## Weiterhin offene Freigabeschritte
 
@@ -51,7 +72,9 @@ Die bestehende GitHub-CI prüft die gebaute Anwendung im Browser, alle Werkzeuge
 
 Die gezielte Quellenprüfung ist keine neu eingeführte externe juristische Freigabepflicht. Eine spätere Erprobung mit Angehörigen bleibt getrennt von der KI-gestützten sprachlichen und didaktischen Gegenprüfung.
 
-## Ergänzung: Abhängigkeiten und erster CI-Lauf
+## Historischer Prüfverlauf: Abhängigkeiten und erster CI-Lauf
+
+Die folgenden Abschnitte bewahren die beobachteten Zwischenstände. Die damals offenen technischen Nachprüfungen sind mit dem oben genannten erfolgreichen Abschlusslauf erledigt.
 
 Der erste [CI-Lauf 49730166693](https://github.com/christaegger-dot/angehoerige-bipolar-puk/actions/runs/49730166693) bestand Lint, 349 Tests, Release-Validator und Build. Die bestehende Abhängigkeitsprüfung stoppte anschliessend wegen inzwischen veröffentlichter Advisories; Browser- und Druckprüfungen wurden in diesem Lauf deshalb nicht ausgeführt.
 

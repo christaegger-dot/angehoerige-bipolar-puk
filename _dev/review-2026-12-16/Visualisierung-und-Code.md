@@ -1,10 +1,14 @@
 # Unabhängige Gegenprüfung: Visualisierung, Bedienung und Code
 
-**Datum:** 16. Dezember 2026  
-**Projekt:** `christaegger-dot/angehoerige-bipolar-puk`, React/Vite  
-**Ausgangspunkt:** `b3eeecd474731c27dd74605ea1c95bdce52aa127`  
-**Gegenstand:** aktueller Arbeitsstand nach Profilwechsel 2026.10.2 und die Korrekturen dieser Prüfrunde.  
+**Datum:** 16. Dezember 2026
+**Projekt:** `christaegger-dot/angehoerige-bipolar-puk`, React/Vite
+**Ausgangspunkt:** `b3eeecd474731c27dd74605ea1c95bdce52aa127`
+**Gegenstand:** Profilwechsel 2026.10.2 und die Korrekturen dieser Prüfrunde; abschliessend technisch geprüft am Commit `416dfd37bddd58d0c082fd14cb86b7ecbdd6c9b5`.
 **Rolle:** unabhängige Quell- und Didaktikprüfung; Website-Korrekturen durch die umsetzende Hauptsitzung. Dieses Review hat nur seine beiden Berichte und das gesondert beauftragte Browser-Prüfskript erstellt.
+
+**Abschliessender technischer Nachweisstand:** CI-Lauf **49734877056** am oben genannten Commit ist vollständig erfolgreich. Das Figuren-Audit besteht **703 von 703 Prüfungen**, darunter sämtliche **60 Schriftvergrösserungsnachweise** nach der präzisen Sichtbarkeitskorrektur. Zusätzlich bestehen 782 Website-, 225 Werkzeug- und 71 technische Druckprüfungen; die Hauptsitzung bestätigt 349 Tests und 23 Validator-Prüfungen. Der App-Build ist identisch mit dem bereits visuell gegengeprüften Stand aus CI-Lauf 49733272961. Die konkret beanstandeten Layoutstellen in Modul 3, Modul 5, Belastungsverlauf, Aspekte-Werkzeug und Säulen-Auswahl sind in dessen echten Bildern nachvollziehbar korrigiert. Einzelheiten und Herkunft: Abschnitt 9. **Fachliche Freigabe, reale Assistenztechnik und Laienprüfung bleiben offen.**
+
+**Lesehinweis zum Verlauf:** Die Befundbeschreibungen und Abschnitte 7 und 8 dokumentieren frühere Zwischenstände dieser Prüfrunde. Dort berichtete technische Fehler und ausstehende Nachläufe sind durch den Abschluss in Abschnitt 9 überholt. Die Historie bleibt zur Nachvollziehbarkeit der Messkorrekturen erhalten; sie bezeichnet keine weiterhin offenen technischen Fehler des abschliessend geprüften Builds.
 
 ## Ergebnis und Reichweite
 
@@ -12,9 +16,9 @@ Die Gegenprüfung bestätigte drei wesentliche Probleme im Ausgangsstand: berech
 
 Im bearbeiteten Stand sind die Säulen-Punktwerte, Ergebnisbalken und automatische Rangfolge entfernt. Modul 3, Modul 5 und Belastungsverlauf verwenden lesbar skalierende HTML-Beschriftungen; das Aspekte-Werkzeug hat keine kleinen zentralen SVG-Texte mehr. Der Belastungsverlauf besitzt eine sichtbare Legende und drei verschiedene Linienmuster. Der Navigator fragt ausdrücklich nach dem Wunsch nach Beratung und bietet je Ergebnis einen vorrangig gestalteten Einstieg mit ergänzenden Alternativen. Die Belastungsverlauf-Modusbuttons erhalten `aria-pressed`.
 
-**Diese Feststellungen sind zunächst eine Quellcode-Gegenprüfung, noch keine gerenderte Sichtfreigabe.** In dieser Review-Umgebung konnte kein verwendbarer Browser für die lokale Vorschau gestartet werden. Der reguläre Chromium-Download scheiterte an einer Zugriffsbeschränkung. Der Cloudbrowser erreichte die lokale Vorschau nicht; danach blockierte seine URL-Sicherheitsrichtlinie den Zugriff auf die Fehlerseite. Diese Grenzen wurden nicht umgangen. Die Erstfassung enthielt deshalb keine lokale Bildsichtung. Anschliessend bereitgestellte echte CI-Bilder wurden unabhängig gesichtet; Ergebnisse und neu bestätigte Layoutbefunde stehen in Abschnitt 7. Screenreader-Prüfungen wurden weiterhin nicht ausgeführt.
+**Die Quellcode-Gegenprüfung wurde durch gezielte Sichtung echter CI-Bilder ergänzt.** In dieser Review-Umgebung konnte kein verwendbarer Browser für die lokale Vorschau gestartet werden. Der reguläre Chromium-Download scheiterte an einer Zugriffsbeschränkung. Der Cloudbrowser erreichte die lokale Vorschau nicht; danach blockierte seine URL-Sicherheitsrichtlinie den Zugriff auf die Fehlerseite. Diese Grenzen wurden nicht umgangen. Die Erstfassung enthielt deshalb keine lokale Bildsichtung. Anschliessend bereitgestellte echte CI-Bilder wurden unabhängig gesichtet; Ergebnisse, neu bestätigte Layoutbefunde und deren Korrektur stehen in den Abschnitten 7 und 8. Screenreader-Prüfungen wurden weiterhin nicht ausgeführt.
 
-Für den CI-Lauf wurde `scripts/audit-figures.mjs` geschrieben und statisch geprüft. Der erste Figurenlauf lieferte Bilder und zeigte zugleich einen zu früh messenden Schriftvergrösserungsnachweis. Dieser Messablauf wird korrigiert, ohne Prüfschwellen zu senken; sein neuer Lauf steht noch aus. Reale Assistenztechnik und Laienverständlichkeit bleiben eigenständige Nachweise. Eine fachliche Freigabe oder Produktionsfreigabe wird mit diesem Bericht nicht erteilt.
+Für die CI-Läufe wurde `scripts/audit-figures.mjs` geschrieben und statisch geprüft. Die ersten Figurenläufe lieferten Bilder und zeigten zugleich zwei Fehler des Messablaufs: eine zu frühe Schriftmessung während kurzer Transitions und eine unzureichende Sichtbarkeitsbestimmung geschlossener Inhalte. Beide wurden bei unveränderten Prüfschwellen korrigiert und im abschliessenden Lauf bestätigt. Reale Assistenztechnik und Laienverständlichkeit bleiben eigenständige Nachweise. Eine fachliche Freigabe oder Produktionsfreigabe wird mit diesem Bericht nicht erteilt.
 
 ## 1. Geprüfter Umfang
 
@@ -31,6 +35,8 @@ Die aktuelle Site hat 14 Routen, sieben Module, neun Werkzeuge und sechs Handout
 Die Fachprüfung von medizinischen, rechtlichen und aktuellen operativen Aussagen liegt im parallelen Bericht `Fachpruefung.md`; sprachliche und inhaltliche Kohärenz in `Sprache-und-Kohaerenz.md`. Dieser Bericht ersetzt diese Prüfungen nicht.
 
 ## 2. Befunde und Gegenprüfung der Korrekturen
+
+Die folgenden Befunde beschreiben Ausgangsprobleme und deren damalige Gegenprüfung. Hinweise «noch nachzuweisen» nennen den Stand dieser ersten Bewertung. Die technischen und gezielten visuellen Nachweise liegen inzwischen gemäss Abschnitten 8 und 9 vor; die ausdrücklich genannten menschlichen Prüfungen bleiben gesondert offen.
 
 ### V01 — Säulen-Ergebnis berechnete eine scheinbare Bewertung
 
@@ -162,15 +168,16 @@ Datei: `scripts/audit-figures.mjs`. Es baut die Website nicht selbst, sondern pr
 
 **Lokal tatsächlich erfolgreich:** `node --check scripts/audit-figures.mjs` und ESLint für dieses Skript, einschliesslich der anschliessenden Messkorrektur. Ein lokaler Browserlauf dieses Skripts war weiterhin nicht möglich. Der externe erste CI-Figurenlauf ist in Abschnitt 7 dokumentiert. Die Hauptsitzung berichtete separat für den Ausgangsstand erfolgreiche Lint-/Build-Prüfungen und 338 bestandene Tests mit Coverage; diese Mitteilung wird nicht als eigener gerenderter Nachweis dieses Reviews umetikettiert. Die nach Änderungen gültigen Gesamtzahlen und CI-Artefakte werden von der Hauptsitzung dokumentiert.
 
-## 5. Offene Nachweise und gezielte nächste Prüfung
+## 5. Verbleibende Nachweise nach technischem Abschluss
 
-1. **CI-Browserlauf und Sichtung:** Skript auf dem neuen Build ausführen. Fehler und Beobachtungen beurteilen, insbesondere 320/360 px mit 200 % Schrift und Forced Colors. Ergebnisse nur mit passendem Commit/Buildhash übernehmen. Die Zahlen der HTML- und SVG-Schrift getrennt lesen.
-2. **Manuelle Betrachtung der neuen Figuren:** Sind die vier Phasen in Modul 3 zuzuordnen? Bleiben im Knoten beide Bedürfnisse gleich gut lesbar? Sind die drei Belastungslinien ohne Farbe unterscheidbar? Überdecken vergrösserte Ziffern wichtige Kurvenbereiche? Reflow allein beantwortet diese Fragen nicht.
-3. **Reale Assistenztechnik:** VoiceOver und NVDA mit dokumentierten Versionen und konkreten Aufgaben. Legenden dürfen nicht unverständlich doppelt oder in falscher Reihenfolge ausgegeben werden. Fokus, Status und Dialogende prüfen.
-4. **Laienverständlichkeit:** Angehörige sollen die Aussage der sechs zentralen Figuren und der beiden Verlauf-/Aspekte-Werkzeuge in eigenen Worten wiedergeben. Besonders auf vermeintliche Werte, Ursachen, Entwicklungsstufen, Schuldzuweisung und einen daraus abgeleiteten Handlungsdruck achten.
-5. **Betrieb:** Netlify-404 und alte Rechtsadressen am passenden neuen Deployment prüfen. Der Stand einer alten oder geschützten Live-Version ist kein Nachweis für den neuen Build.
+Der gezielte CI-Browserlauf, die Gegenprüfung der konkret beanstandeten Darstellungen und die technische Druckprüfung sind abgeschlossen; Herkunft und Grenzen stehen in Abschnitt 9. Weiter offen bleiben:
 
-Diese offenen Punkte sind präzise Prüfgrenzen. Sie sind kein Anlass, bereits autorisierte Quellkorrekturen oder den neuen Visualisierungsplan unvollendet zu lassen. Die hier überprüften Codeänderungen beseitigen die festgestellten Ursachen im Source; ihre gerenderte Wirkung und die echten menschlichen Freigaben bleiben nachzuweisen.
+1. **Reale Assistenztechnik:** VoiceOver und NVDA mit dokumentierten Versionen und konkreten Aufgaben. Legenden dürfen nicht unverständlich doppelt oder in falscher Reihenfolge ausgegeben werden. Fokus, Status und Dialogende prüfen.
+2. **Laienverständlichkeit:** Angehörige sollen die Aussage der sechs zentralen Figuren und der beiden Verlauf-/Aspekte-Werkzeuge in eigenen Worten wiedergeben. Besonders auf vermeintliche Werte, Ursachen, Entwicklungsstufen, Schuldzuweisung und einen daraus abgeleiteten Handlungsdruck achten.
+3. **Fachliche Freigabe:** Die dafür zuständige Fachstelle dokumentiert ihre tatsächliche Prüfung und Freigabe. Ein Agentenbericht oder ein technischer CI-Erfolg erzeugt kein Freigabedatum.
+4. **Betrieb:** Netlify-404 und alte Rechtsadressen am passenden neuen Deployment prüfen. Der Stand einer alten oder geschützten Live-Version ist kein Nachweis für den neuen Build.
+
+Diese Punkte sind präzise Prüfgrenzen. Die autorisierten Quellkorrekturen, ihr gezielter technischer Nachweis und die hier dokumentierte Bildgegenprüfung sind vollständig ausgeführt. Daraus wird keine vollständige Barrierefreiheit, menschliche Verständlichkeitsfreigabe oder Produktionsfreigabe abgeleitet.
 
 ## 6. Nachweise dieses Reviews
 
@@ -180,7 +187,9 @@ Diese offenen Punkte sind präzise Prüfgrenzen. Sie sind kein Anlass, bereits a
 - Website-Befunde beziehen sich auf die in diesem Bericht benannten lokalen Quelldateien und die von der Hauptsitzung eingearbeiteten Änderungen.
 - Zum Zeitpunkt der Erstfassung lagen aus dieser Review-Umgebung keine erfolgreichen Website-Screenshots vor. Die später extern erzeugten CI-Bilder sind in Abschnitt 7 mit ihrer Herkunft ergänzt. Screenreader-Protokolle und Laienprüfungen fehlen weiterhin.
 
-## 7. Nachtrag: tatsächliche CI-Bildsichtung und Messkorrektur
+## 7. Historischer Zwischenstand: erste CI-Bildsichtung und Messkorrektur
+
+Dieser Abschnitt hält den ersten verfügbaren Figurenlauf fest. Seine offenen technischen Punkte wurden später gemäss Abschnitten 8 und 9 bearbeitet und abgeschlossen.
 
 ### Herkunft und Ergebnis des ersten Figurenlaufs
 
@@ -235,3 +244,85 @@ Die Quellprognosen aus V06 wurden durch den ersten CI-Lauf bei 320 px und normal
 ### Stand nach dieser Sichtung
 
 Die echte Bildsichtung hat gezielte zusätzliche Layoutbefunde erbracht und zugleich gezeigt, warum der erste Messablauf korrigiert werden muss. Website-Korrekturen werden von der Hauptsitzung umgesetzt; dieses Review ändert ausschliesslich das Audit-Skript und seine Dokumentation. Der nächste Lauf ist eine konkrete Nachprüfung der genannten Fehlerursachen. Die fachliche Freigabe, reale Assistenztechnik und Prüfung mit Angehörigen werden dadurch weiterhin nicht ersetzt.
+
+## 8. Historischer Zwischenstand: überprüfte Layoutkorrekturen und Sichtbarkeit geschlossener Inhalte
+
+Dieser Abschnitt dokumentiert die zweite Bildsichtung und den damals letzten offenen Messfehler. Dessen anschliessend erfolgreicher CI-Nachweis steht in Abschnitt 9; die hier noch ausstehende Druckprüfung ist dort ebenfalls abgeschlossen.
+
+### Zweiter verfügbarer Figurenlauf
+
+Die Artefakte von CI-Lauf **49733272961** liegen unter `qa/output/ci-49733272961/figures/`. Der Figurenlauf verwendete wiederum Chromium 153.0.8010.12 und lief am 16. Dezember 2026 von 06:20:15 bis 06:23:21 UTC. Der Fingerprint blieb unverändert: `5494689a52a6aafa8567d07267f2d37878541bafc002092cdd5baf7547f946a1` bei 41 Dateien. Die Hauptsitzung bestätigte zusätzlich die Übereinstimmung mit ihrem lokalen Build.
+
+Von **703 Prüfungen** scheitern noch **30**, sämtlich `text-resize/verified`. Alle eigenen Prüfungen der Figuren-Schriftgrössen, Textfassungen, horizontalen Geometrie, Linienarten, Zustände und Laufzeitfehler bestehen. Die ursprünglichen Credit- und Eisberg-Geometriefehler treten nicht mehr auf. Damit ist die erste Messkorrektur zur Stabilisierung der CSS-Transitions anhand des Nachlaufs bestätigt. Nach Mitteilung der Hauptsitzung bestanden auch 782 allgemeine Website- und 225 Werkzeugprüfungen. Die Druckprüfung war in diesem Lauf durch den davor fehlgeschlagenen Figurenjob noch nicht ausgeführt; sie wird nicht als bestanden bezeichnet.
+
+### M03 — Geschlossene `details` sind keine sichtbaren Textinhalte
+
+Die restlichen Meldungen wiederholen sich bei den sechs Modulfiguren in den fünf 200%-Konfigurationen. Es gibt keine neuen ungeprüften Elemente. Die beanstandeten Texte stammen aus `ModuleQuickStart` in `src/module-guidance.jsx`: Der Absatz mit den unterschiedlichen Angehörigenrollen folgt einem `summary` in einem standardmässig geschlossenen `details`. Bei Modul 3 kommen in einzelnen breiten Ansichten Inhalte der ebenfalls geschlossenen Quellen-Details hinzu. Die sichtbaren Figuren und ihre Textfassungen sind davon nicht betroffen.
+
+`getClientRects()` allein ist für diesen Fall kein ausreichender Nachweis, dass ein Inhalt tatsächlich dargestellt wird. Der Browser kann für den geschlossenen Inhaltsbereich noch Rechtecke beziehungsweise berechnete Werte bereitstellen. Die bisherige Proof-Messung ordnete solche Inhalte deshalb fälschlich der sichtbaren Seite zu; die verlangten 38/42 beziehungsweise 26 px wurden an momentan nicht dargestellten Absätzen gemessen.
+
+**Begrenzte Korrektur im Audit:** Vor dem Vergleich wird für jedes Element durch alle Vorfahren geprüft, ob es im verborgenen Inhaltsbereich eines geschlossenen nativen `details` liegt. Sichtbar und vollständig im Audit bleibt das jeweils erste direkte `summary` samt seinen Nachkommen. Ein geöffnetes inneres `details` kann einen geschlossenen äusseren Bereich nicht umgehen. Geöffnete Inhalte werden weiterhin normal geprüft. Zusätzlich bleiben die bisherigen Bedingungen für vorhandene Layoutrechtecke und sichtbare CSS-Darstellung erhalten. `aria-hidden` wird nicht als visuelle Unsichtbarkeit behandelt; sichtbare dekorative Beschriftungen bleiben somit erfasst.
+
+Die ausgeschlossenen geschlossenen Inhalte werden im JSON mit Anzahl und Textbeispielen dokumentiert. Die Verdopplung, die Toleranz von 0,1 px, die Projekt-Mindestschriftgrössen und sämtliche Figuren-Reflowprüfungen ändern sich nicht. Diese Korrektur erklärt geschlossene Inhalte nicht zu erfolgreich geprüften geöffneten Ansichten. Das Figurenaudit behauptet weiterhin keine vollständige Prüfung sämtlicher Aufklappzustände der Website.
+
+**Nachweis:** ESLint und `node --check scripts/audit-figures.mjs` bestanden nach dieser Änderung. Ein neuer vollständiger CI-Lauf bleibt für den endgültigen grünen Proof erforderlich. Website-Code und Visualisierungsplan wurden dafür nicht geändert.
+
+### Zweite tatsächliche Bildsichtung: zwölf gezielte Aufnahmen
+
+Aus den neuen Artefakten wurden zwölf Bilder der korrigierten Stellen tatsächlich betrachtet: Modul 3 bei 360/200 normal und Forced Colors; die ersten beiden Teile der Knotenfigur bei 360/200; Belastungsverlauf mit Chart und Legende bei 360/200 sowie Chart in Forced Colors; Aspekte-Werkzeug mit Auswahl- und Hilfeansicht sowie Hilfe in Forced Colors; Säulen-Auswahl normal und Forced Colors bei 360/200.
+
+| Befund aus der ersten Sichtung | Ergebnis der neuen Bilder |
+|---|---|
+| V08, M3: zerstückelte Wörter in vier engen Phasenspalten | Native Nummerierung und umbrechende Folge geben den Wörtern genügend Platz. «Ruhe», «Druck» und «Annäherung» sind vollständig lesbar; die Leserichtung bleibt über die Nummern nachvollziehbar. Beide Linien bleiben auch ohne Farbe unterscheidbar. |
+| V08, M5: geteilte Hauptwörter | Verpflichtung und Selbstschutz stehen bei wenig Platz klar untereinander, mit den zugehörigen Linienmustern. Die sichtbare Textfassung benennt durchgezogene und gestrichelte Linie ausdrücklich. |
+| V09: Zahlkreise verdecken die kleine Kurvenfläche | Die redundanten Kreisziffern fehlen in der engen Kurvenfläche. A, B und C sind frei sichtbar; die nummerierten Auswahlbuttons bleiben unterhalb erhalten. |
+| V09: zu enge Legendenzeilen | Das Muster steht oberhalb des zugehörigen Textes. «Durchgezogen», «gestrichelt» und «gepunktet» sind in der betrachteten Ansicht ohne die früheren Wortzerstückelungen lesbar. Forced Colors erhält die Unterscheidung. |
+| V10: zerteilte Detail-Tabs | Die Tabs erhalten ausreichend Breite und stehen bei 200 % untereinander. «Mögliche Erfahrung» und «Was helfen kann» sind klar lesbar. Die aktive Ansicht ist zusätzlich unterstrichen und auch in Forced Colors erkennbar. |
+| V11: «Beziehung/en» im Radiolabel | «Beziehungen» steht nun vollständig auf einer eigenen Zeile, wenn Radio und Text zusammen nicht passen. Die gewählte Option bleibt über den nativen Radiobutton und den zugehörigen Text erkennbar. |
+| M02: mobile Navigation mitten im langen Exportbild | Die neuen aufeinanderfolgenden echten Viewport-Ausschnitte enthalten keine in die Figur versetzte Navigationsleiste. Die Bildsichtung kann Beschriftungen und Grafik dadurch unverdeckt vergleichen. |
+
+Bei 200 % Schrift bleiben lange Detailüberschriften und einzelne lange deutsche Wörter auf schmalem Raum mehrzeilig. Daraus wird weder eine vollständig wortumbruchfreie Darstellung noch eine Laienfreigabe behauptet. Die konkret gemeldeten Engstellen sind in den genannten Bildern behoben; die Sichtung begründet keine zusätzliche Ausweitung des vereinbarten Umfangs.
+
+**Abschluss dieses Arbeitsschritts:** Die Website-Korrekturen wurden anhand echter neuer Bilder gegengeprüft. Der verbliebene Messmethodenfehler wurde im gesonderten Audit-Skript korrigiert, ohne Website-CSS oder Grenzwerte zu ändern. Offen sind der letzte CI-Nachweis dieses Proofs, die noch nicht ausgeführte Druckprüfung und die bereits separat dokumentierten echten menschlichen Freigaben.
+
+## 9. Technischer Abschluss mit unverändertem App-Build
+
+**CI-Lauf:** 49734877056
+**Geprüfter Commit:** `416dfd37bddd58d0c082fd14cb86b7ecbdd6c9b5`
+**Artefakte:** `qa/output/ci-49734877056/`
+**Datum:** 16. Dezember 2026.
+
+Die bereits erzeugten Ergebnisdateien dieses abschliessenden Laufs wurden gelesen und mit dem vorangehenden Figurenlauf verglichen. Dafür wurden keine neuen Tests gestartet und keine weiteren Bilder benötigt: Die App ist gegenüber dem bereits visuell gegengeprüften Stand unverändert.
+
+| Nachweis | Abschliessendes Ergebnis | Beleg |
+|---|---|---|
+| Figuren-Audit | **703 Prüfungen, 0 Fehler** | `figures/figures.json` |
+| Tatsächliche HTML-Schriftvergrösserung | **60 von 60 Nachweisen bestanden**, kein fehlvergrössertes oder neu ungeprüftes sichtbares Element | `text-resize/verified` und `textResizeProofs` im Figurenbericht |
+| Allgemeine Website | **782 Prüfungen, 0 Fehler** | `website-audit.json` |
+| Werkzeuge | **225 Prüfungen, 0 Fehler** | `tools.json` |
+| Technische Druckprüfung | **71 Prüfungen, 0 Fehler; `passed: true`** | `print/report.json` |
+| Tests und Validator | **349 Tests und 23 Validator-Prüfungen bestanden** | Mitteilung der Hauptsitzung zum vollständig erfolgreichen CI-Lauf |
+
+### Korrigierte Sichtbarkeit im endgültigen Nachweis
+
+Das JSON protokolliert die ausgeblendeten Inhalte geschlossener `details`, während deren sichtbare Zusammenfassungen weiter in der Messung bleiben. Beispiel Modul 3 bei 1440 px/200 %: 275 dargestellte Elemente gemessen, null fehlerhafte Vergrösserungen, null neue ungeprüfte sichtbare Elemente und 28 dokumentierte, nicht dargestellte Elemente aus geschlossenen Inhaltsbereichen. Die Protokollbeispiele enthalten den zuvor fälschlich beanstandeten Rollenabsatz und die geschlossenen Quelleninhalte. Der Bericht bezeichnet diese nicht als erfolgreich geprüfte geöffnete Ansichten.
+
+Damit ist die gezielte Messkorrektur durch den tatsächlichen abschliessenden Lauf bestätigt. Die Verdopplung der HTML-Schrift, die Toleranz von 0,1 px und die übrigen Projektgrenzen wurden nicht gelockert. Sämtliche 703 Einzelprüfungen des Figuren-Audits bestehen auf dieser Grundlage.
+
+### Build-Identität und Gültigkeit der Bildgegenprüfung
+
+Das Figuren-Audit weist vor und nach dem Abschlusslauf denselben Fingerprint für 41 Build-Dateien aus:
+
+`5494689a52a6aafa8567d07267f2d37878541bafc002092cdd5baf7547f946a1`
+
+Dieser Wert stimmt exakt mit dem Fingerprint von CI-Lauf 49733272961 überein. Die zwölf dort tatsächlich betrachteten Aufnahmen belegen somit weiterhin die unveränderte App-Darstellung. Der Abschlusslauf ergänzt den erfolgreichen korrigierten Messnachweis und erfordert keine erneute Bildsichtung desselben App-Builds. Die Dokumentation behauptet weder eine lokale Browserausführung noch eine zusätzliche menschliche Prüfung.
+
+### Reichweite der abgeschlossenen Druckprüfung
+
+Die 71 erfolgreichen Druckprüfungen betreffen Chromium-A4-PDF-Exporte und Poppler-Textextraktion aus der gebauten App mit synthetischen Eingaben. Das ist ein konkreter technischer Exportnachweis. Es fand laut Protokoll weder ein physischer Ausdruck noch eine menschliche Assistenztechnik-Sitzung statt. Ein grünes Druckaudit ersetzt diese anderen Arten der Prüfung nicht.
+
+### Abschlussentscheidung dieses Reviews
+
+**Die beauftragte Quell-, Visualisierungs- und Code-Gegenprüfung samt den gezielten Korrekturen, der Sichtung echter Bilder und den automatisierten Nachweisen ist technisch abgeschlossen.** In den vorhandenen abschliessenden Auditberichten verbleiben keine Fehler. Die früheren offenen technischen Angaben in den historischen Zwischenständen dieses Dokuments sind damit erledigt.
+
+Weiter offen bleiben die reale VoiceOver-/NVDA-Prüfung, die Laienprüfung mit Angehörigen und die tatsächliche fachliche Freigabe der zuständigen Fachstelle sowie die Prüfung der HTTP-Regeln auf dem passenden späteren Deployment. Diese Grenzen bleiben ausdrücklich bestehen; der erfolgreiche CI-Lauf stellt keine fachliche, institutionelle oder Produktionsfreigabe aus.
