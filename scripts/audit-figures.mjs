@@ -148,7 +148,23 @@ async function enlargeAndVerify(page, target, scenario) {
   await settle(page);
   const proof = await page.evaluate(percent => {
     const baseline = window.__figureFontAuditBaseline;
-    const measurements = baseline.filter(({ element }) => element.isConnected && element.getClientRects().length)
+    const hiddenReason = element => {
+      if (!element.isConnected) return 'detached';
+      // Closed native details can retain layout rectangles/computed values
+      // for their undisplayed body. Only the first direct summary and its
+      // descendants are displayed. Keep that summary in the audit and walk
+      // every ancestor so an open inner details cannot bypass a closed outer.
+      for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor.tagName !== 'DETAILS' || ancestor.open) continue;
+        const summary = [...ancestor.children].find(child => child.tagName === 'SUMMARY');
+        if (!summary?.contains(element)) return 'closed-details';
+      }
+      if (!element.getClientRects().length) return 'no-layout-rectangle';
+      if (['hidden', 'collapse'].includes(getComputedStyle(element).visibility)) return 'css-visibility';
+      return null;
+    };
+    const excludedClosedDetails = baseline.filter(({ element }) => hiddenReason(element) === 'closed-details');
+    const measurements = baseline.filter(({ element }) => hiddenReason(element) === null)
       .map(({ element, original }) => ({
         tag: element.tagName, className: element.className,
         expected: original * percent / 100,
@@ -158,12 +174,14 @@ async function enlargeAndVerify(page, target, scenario) {
     const failures = measurements.filter(({ expected, actual }) => Math.abs(expected - actual) > .1);
     const known = new Set(baseline.map(({ element }) => element));
     const untrackedVisibleElements = [...document.querySelectorAll('body, body *')]
-      .filter(element => element instanceof HTMLElement && element.getClientRects().length && !known.has(element)).length;
+      .filter(element => element instanceof HTMLElement && hiddenReason(element) === null && !known.has(element)).length;
     delete window.__figureFontAuditBaseline;
     return {
-      method: 'Each computed HTML font doubled from an independent baseline; verification after finite CSS transitions and two quiet animation-frame passes; unchanged 0.1px tolerance',
+      method: 'Each computed HTML font doubled from an independent baseline; verification after finite CSS transitions and two quiet animation-frame passes; only displayed content, preserving first summaries of closed details; unchanged 0.1px tolerance',
       measuredElements: measurements.length, failedEnlargements: failures.length,
       untrackedVisibleElements, failures,
+      closedDetailsExcludedElements: excludedClosedDetails.length,
+      closedDetailsExcludedSamples: excludedClosedDetails.slice(0, 8).map(({ element }) => ({ tag: element.tagName, text: element.textContent.trim().replace(/\s+/g, ' ').slice(0, 120) })),
     };
   }, scenario.textZoom);
   report.textResizeProofs.push({ target: target.id, ...scenario, ...proof, immediateHelperMeasurement: immediate });

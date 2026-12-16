@@ -40,6 +40,7 @@ jobs:
         run: npm run test:release-evidence
 
       - name: Build
+        id: build
         run: npm run build
 
       - name: Dependency audit
@@ -58,9 +59,12 @@ jobs:
         run: npm run audit:figures
 
       - name: Install PDF inspection tools
+        id: pdf_tools
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
       - name: Print and handout audit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.pdf_tools.outcome == 'success' }}
         run: npm run audit:print
 
       - name: Retain browser audit reports
